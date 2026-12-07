@@ -2487,6 +2487,32 @@ body.dskin .ivfo:has(.ivfuel .menu), body.dskin .ivfo:has(.ivpop), body.dskin .i
 body.dskin .ivfuel .menu, body.dskin .ivpop, body.dskin .nkpicker{z-index:45;}
 body.dskin .ivfuel .menu > :not(.gh){font:400 14px/1.45 var(--sans); letter-spacing:0; text-transform:none; padding:8px 12px; border-radius:8px; color:#F2F2F0;}
 body.dskin .ivfuel .menu > .it.off{color:#A3A19C; opacity:.6;}
+
+
+/* ---------- 7 December (Michael): Inventory front page. The open inventory has a thin frame, the map field holds a drawn map ---------- */
+/* the list of inventories is drawn as bars (as .invbar and .ivfo elsewhere): one white card per inventory, the heading "Your inventories" stands free above them.
+   The open inventory has Daniel's highlight for the active bar: a 2 px frame in the colour for open. */
+body.dskin .ivhome .grp{background:none; border:0; border-radius:0; padding:0; gap:12px; margin-top:32px;}
+body.dskin .ivhome .grp .hd{margin-bottom:12px; align-items:flex-end;}
+body.dskin .ivhome .ir{background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 32px;}
+body.dskin .ivhome .ir .m .n .nm{font:500 24px/1.25 var(--sans); letter-spacing:-.01em;}
+body.dskin .ivhome .ir .m > span:last-child{font-size:14px; line-height:1.45; color:var(--grey); margin-top:6px;}
+body.dskin .ivhome .ir.isopen{border:2px solid var(--open); padding:27px 31px;}
+body.dskin .ivhome .ir .m{flex:0 1 620px;}
+body.dskin .ivhome .ir .m .n{gap:12px; flex-wrap:wrap;}
+body.dskin .ivhome .ir .m .n .nm{white-space:nowrap;}
+body.dskin .ivhome .ir .pg i{flex-basis:160px;}
+@media (max-width:999px){ body.dskin .ivhome .ir .m .n .nm{white-space:normal;} }
+body.dskin .ivhome .ivopenlab{font:400 12px/16px var(--mono); letter-spacing:.06em; color:var(--open); margin-left:10px; text-decoration:none;}
+body.dskin .ivhome .map.hasmap{position:relative; overflow:hidden; padding:0; background:#F2F2F0; display:block;}
+body.dskin .ivhome .map.hasmap .rvmap{position:absolute; inset:0; width:100%; height:100%; display:block;}
+body.dskin .ivhome .map.hasmap .cap{position:absolute; left:24px; bottom:18px; font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); background:#F2F2F0; padding:2px 8px; border-radius:4px; left:16px;}
+body.dskin .ivhome .map.hasmap{min-height:220px;}
+@media (max-width:699px){
+  body.dskin .ivhome .row1{flex-direction:column; height:auto;}
+  body.dskin .ivhome .kfc{width:auto;}
+  body.dskin .ivhome .map.hasmap{height:220px; flex:none; width:100%; align-self:stretch; box-sizing:border-box;}
+}
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -7967,7 +7993,7 @@ render();
     if (section && !seen('stepbar')) NQ.push(['stepbar', () => document.querySelector('#dtop .stepbar .seg.cur') || document.querySelector('.stepbar.down .seg.cur')]);
     if (route === '#/sec/profile' && !seen('edit')) NQ.push(['edit', () => document.querySelector('#view .val[data-k="p:pop"]')]);
     if (route === '#/home' && !seen('apps')) NQ.push(['apps', () => document.querySelector('#dtop .waffle') || document.querySelector('header.top .waffle')]);
-    if (route === '#/inventory' && !seen('inv')) NQ.push(['inv', () => document.querySelector('#view .ivhome .ir.go .m')]);
+    /* 7 December (Michael): the latest inventory is open on Your inventories, so the guide "Open an inventory to edit it" is gone */
     nudgeNext();
   };
   window.nudgeNext = function () {
@@ -8160,4 +8186,55 @@ render();
     <span style="position:absolute; left:${900 / 12.8}%; top:${166 / 6.1}%; width:min(330px, ${380 / 12.8}%); font-size:12px; line-height:17px; color:#666;">Direct = emissions within the city boundary. Grid = emissions from grid-supplied energy used in the city. IPPU and AFOLU are optional for GCoM, but they complete the picture.</span></div>`;
   };
 })();
+
+
+/* ================================================================== 7 December 2026 (Michael): Inventory front page.
+   1. The latest inventory (2026) is open by default: the tabs are live on Your inventories, nobody has to open an inventory first.
+   2. The open inventory's row has a thin frame and the label OPEN.
+   3. The map field holds a drawn fantasy map with Riverton placed. All names are invented.
+   The layout of the page is V3.5's, unchanged. */
+(function () {
+  ivBar = function (cur, dir) {
+    return `<nav class="stepbar ivbar ${dir}" aria-label="Inventory pages">${IV_TABS.map(([id, nm, r]) => {
+      if (id === cur) return `<span class="seg cur" aria-current="page">${nm}</span>`;
+      const [a, b] = ivBarLines(id);
+      return `<button class="seg" onclick="go('${r}')">${nm}<span class="segpanel"><span class="pn">${nm}</span>
+      <span class="pst"><span class="pl">${a}</span><span class="pl">${b}</span></span></span></button>`;
+    }).join('')}</nav>`;
+  };
+  const T = 'font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing=".7"';
+  const MAP = `<svg class="rvmap" viewBox="0 0 728 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+    <rect width="728" height="280" fill="#F2F2F0"/>
+    <path d="M250 90L310 45L390 60L450 35L510 95L495 150L550 206L505 228L470 246L380 232L300 248L240 190L262 135Z" fill="#E3E0DB"/>
+    <g stroke="#D6D2CB"><path d="M310 45L295 0"/><path d="M450 35L480 0"/><path d="M510 95L728 60"/><path d="M240 190L0 215"/><path d="M250 90L0 70"/><path d="M380 232L374 280"/></g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M370 150C280 160 140 150 0 172"/><path d="M370 150C440 128 580 120 728 96"/><path d="M370 150C350 200 330 250 322 280"/><path d="M370 150C390 100 410 40 420 0"/><path d="M370 150C420 175 450 215 480 240"/></g>
+    <g stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M300 100C340 118 400 110 450 85"/><path d="M290 200C340 185 400 195 450 212"/></g>
+    <path d="M728 120C680 140 610 170 560 200C520 222 490 250 478 280H728Z" fill="#A6CFDE" fill-opacity=".6"/>
+    <ellipse cx="668" cy="196" rx="15" ry="8" fill="#F2F2F0"/>
+    <path d="M0 130C90 124 180 140 266 110" stroke="#0076A1" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M120 0C140 50 220 70 270 105C310 132 340 135 370 150C410 170 460 180 500 205C515 213 530 214 546 208" stroke="#0076A1" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M500 205C506 222 508 232 505 240" stroke="#0076A1" stroke-width="3" stroke-linecap="round"/>
+    <path d="M250 90L310 45L390 60L450 35L510 95L495 150L550 206L505 228L470 246L380 232L300 248L240 190L262 135Z" stroke="#0C0C0C" stroke-width="1.5" stroke-dasharray="3 4" stroke-linejoin="round"/>
+    <g fill="#A3A19C"><circle cx="40" cy="36" r="3.5"/><circle cx="640" cy="34" r="3.5"/></g>
+    <g fill="#5F5E5A" ${T}><text x="52" y="40">ALDERMOOR</text><text x="556" y="38">HIGHFIELD</text></g>
+    <g fill="#0076A1" ${T}><text x="28" y="116">RIVER MERE</text><text x="588" y="244">BAY OF MERIDIA</text></g>
+    <circle cx="370" cy="150" r="9" fill="#fff"/><circle cx="370" cy="150" r="5.5" fill="#0C0C0C"/>
+    <text x="386" y="143" fill="#0C0C0C" font-family="Instrument Sans, system-ui, sans-serif" font-size="17" font-weight="500">Riverton</text>
+  </svg>`;
+  const base = views['#/inventory'];
+  views['#/inventory'] = () => {
+    let h = base();
+    h = h.replace('<div class="map">Map of Riverton — municipal boundary</div>', `<div class="map hasmap">${MAP}<span class="cap">Map of Riverton — municipal boundary</span></div>`);
+    const i = h.indexOf('class="ir go"');
+    if (i > -1) {
+      const j = h.indexOf('</span>\n      <span>', i);
+      if (j > -1) h = h.slice(0, j) + '<span class="ivopenlab">OPEN</span>' + h.slice(j);
+      h = h.slice(0, i) + 'class="ir go isopen"' + h.slice(i + 'class="ir go"'.length);
+    }
+    return h;
+  };
+})();
+
+/* 7 December: the first render ran before the overrides in this script were defined. Draw the page once more, so a page opened directly by its address (Inventory, Monitor) shows the demo's version at once. */
+try { render(); } catch (e) {}
 </script>
