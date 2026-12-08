@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
 <meta name="theme-color" content="#006DFF">
-<style id="demo-first">html{background-color:#006DFF;} html:not(.dready) body{visibility:hidden;} @media print{html{background-color:#fff !important;} html body{visibility:visible !important;}}</style>
+<style id="demo-first">html{background-color:#006DFF;} @media print{html{background-color:#fff !important;}}</style>
 <style id="demo-skin">
 /* ================================================================== [Demo December] the new design as a skin
    Daniel Winther-Korn's (1508) design on V3.5. Everything here is scoped to body.dskin, which demoFrame() sets on
@@ -1185,177 +1185,13 @@ body.dskin .ivhome .ivchip.grey{border-style:dotted; border-color:var(--ink); co
 /* 8 December: the name in the top is a button to the profile page */
 body.dskin #dtop button.dwho{background:none; border:0; padding:0; color:inherit; cursor:pointer; text-align:left;}
 body.dskin #dtop button.dwho:hover{text-decoration:underline; text-underline-offset:3px;}
+
+/* 8 December: a strip fixed to the top edge with a plain colour, for Safari 26 to read its toolbar colour from. The soft gradient is laid over it, so nothing changes to the eye. */
+#dtint{position:fixed; inset:0 0 auto 0; height:12px; z-index:21; pointer-events:none;}
+#dtint::before{content:""; position:absolute; inset:0; background:var(--sheen); background-attachment:fixed;}
+body:not(.dskin) #dtint{display:none;}
+@media print{ #dtint{display:none;} }
 </style>
-<script id="demo-skin-js">
-/* ================================================================== [Demo December] the new design as a skin: the frame
-   demoFrame() runs inside render(), right after the view is written. It changes no text, route or handler of V3.5:
-   it moves the top bar and the tabs into the top area, puts the rest of the page on the pane, and adds the city,
-   the app switch label and the user's name to the row. The Summary for decision makers is left as it is. */
-(function () {
-  const SYM = {"report": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9995C44 35.0452 35.0457 43.9995 24 43.9995C12.9543 43.9995 4 35.0452 4 23.9995C4 12.9538 12.9543 3.99951 24 3.99951C35.0457 3.99951 44 12.9538 44 23.9995Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M4.09961 26.0005H43.8996\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M6.85938 32.0005H6.86152M41.1394 32.0005H41.1372M9.7139 32.0005H9.71819M12.5706 32.0005H12.5749M15.4272 32.0005H15.4315M18.2839 32.0005H18.2882M21.1406 32.0005H21.1449M23.9972 32.0005H24.0015M26.8539 32.0005H26.8582M29.7106 32.0005H29.7149M32.5672 32.0005H32.5715M35.4239 32.0005H35.4282M38.2806 32.0005H38.2849\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M10.9199 38.0005H10.9221M37.0799 38.0005H37.0778M13.8244 38.0005H13.8287M16.7311 38.0005H16.7354M19.6378 38.0005H19.6421M22.5444 38.0005H22.5487M25.4511 38.0005H25.4554M28.3578 38.0005H28.3621M31.2644 38.0005H31.2687M34.1711 38.0005H34.1754\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 11.0005L29.2008 19.6005H18.8008L24.0008 11.0005Z\" fill=\"white\"/></svg>", "inventory": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9994C44 35.0451 35.0457 43.9994 24 43.9994C12.9543 43.9994 4 35.0451 4 23.9994C4 12.9537 12.9543 3.99944 24 3.99944C35.0457 3.99944 44 12.9537 44 23.9994Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 17.1992L24 12.1992L35 17.1992L24 22.1992L13 17.1992Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 23.5999L13.002 23.6008M24 28.5999L23.998 28.599M15.748 24.849L15.752 24.8508M18.498 26.099L18.502 26.1008M21.248 27.349L21.252 27.3508\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 28.5999L24.002 28.599M35 23.5999L34.998 23.6008M26.748 27.3508L26.752 27.349M29.498 26.1008L29.502 26.099M32.248 24.8508L32.252 24.849\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 30L13.002 30.0009M24 35L23.998 34.9991M15.748 31.2491L15.752 31.2509M18.498 32.4991L18.502 32.5009M21.248 33.7491L21.252 33.7509\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 35L24.002 34.9991M35 30L34.998 30.0009M26.748 33.7509L26.752 33.7491M29.498 32.5009L29.502 32.4991M32.248 31.2509L32.252 31.2491\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "monitor": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"10\" stroke=\"white\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 3.13\"/><path d=\"M24 23.9999L38.14 9.85986\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M12.6633 17.2865C14.2097 17.2865 15.4633 16.0329 15.4633 14.4865C15.4633 12.9401 14.2097 11.6865 12.6633 11.6865C11.1169 11.6865 9.86328 12.9401 9.86328 14.4865C9.86328 16.0329 11.1169 17.2865 12.6633 17.2865Z\" fill=\"white\"/></svg>", "knowledge": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M28 24C28 29.2467 23.7467 33.5 18.5 33.5C13.2533 33.5 9 29.2467 9 24C9 18.7533 13.2533 14.5 18.5 14.5C23.7467 14.5 28 18.7533 28 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"29.5\" cy=\"24\" r=\"9.5\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 4.97\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M16.4004 25.5C17.2288 25.5 17.9004 24.8284 17.9004 24C17.9004 23.1716 17.2288 22.5 16.4004 22.5C15.572 22.5 14.9004 23.1716 14.9004 24C14.9004 24.8284 15.572 25.5 16.4004 25.5Z\" fill=\"white\"/></svg>", "ds": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"16\" stroke=\"#006DFF\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7.42\" ry=\"15.71\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.35\"/><ellipse cx=\"24\" cy=\"24\" rx=\"14.4\" ry=\"7.85\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.24\"/><circle cx=\"24\" cy=\"24\" r=\"2.56\" fill=\"#006DFF\"/></svg>", "grid": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"1\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/></svg>", "chevron": "<svg class=\"chev\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 5.5L8 10.5L13 5.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "plan": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><path d=\"M14 27.5H18V23.5H22\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M22 23.5V23.4938M30 15.5H29.9938M22 19.5062V19.5H22.0062M25.9938 19.5H26V19.4938M26 15.5062V15.5H26.0062\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"22\" cy=\"23.5\" r=\"1.6\" fill=\"white\"/></svg>", "risk": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><g transform=\"translate(22 22) scale(0.68711) translate(-85.0007 -65.0002)\" stroke=\"white\" stroke-width=\"2.227\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M71.5 60.5C73.1877 57.5 76.5627 57.5 78.25 60.5C79.9377 63.5 83.3127 63.5 85 60.5C86.6877 57.5 90.0627 57.5 91.75 60.5C93.4377 63.5 96.8127 63.5 98.5 60.5\"/><path d=\"M71.5 69.5C71.7493 69.0568 72.0355 68.6791 72.3476 68.3668M78.25 69.5C78.4993 69.9432 78.7855 70.3209 79.0976 70.6332M85 69.5C85.2493 69.0568 85.5355 68.6791 85.8476 68.3668M91.75 69.5C91.9993 69.9432 92.2855 70.3209 92.5976 70.6332M74.875 67.25C75.7667 67.25 76.6584 67.6222 77.4025 68.3668M81.625 71.75C82.5167 71.75 83.4084 71.3778 84.1525 70.6332M88.375 67.25C89.2667 67.25 90.1584 67.6222 90.9025 68.3668M95.125 71.75C96.0167 71.75 96.9084 71.3778 97.6525 70.6332\"/></g></svg>"}; window.DEMO_SYM = SYM;
-  const NAME = { report: 'Report', inventory: 'Inventory', monitor: 'Monitor', knowledge: 'Knowledge', ds: 'Digital Service' };
-  const appOf = h => (h.startsWith('#/sec/') || ['#/report', '#/review', '#/submitted'].includes(h)) ? 'report'
-    : h.startsWith('#/inventory') ? 'inventory' : (h.startsWith('#/monitor') || h.startsWith('#/cities')) ? 'monitor'
-    : h === '#/knowledge' ? 'knowledge' : 'ds';
-  const metaOf = (app, h) => app === 'report' ? ['2027 Report', 'Deadline 30 September 2027']
-    : (app === 'inventory' && /\/2026/.test(h)) ? ['Emissions Inventory 2026'] : null;
-  const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
-
-  function row(top, app, hash) {
-    const lock = top.querySelector('.lockup'); if (!lock) return;
-    const pub = top.classList.contains('lotop') || top.classList.contains('pubtop');
-    const ds = app === 'ds';
-    const tile = lock.querySelector('.apptile, .mark');
-    if (tile) { const s = el('span', 'dsymbol'); s.innerHTML = SYM[app]; tile.replaceWith(s); }
-    if (ds && !pub) top.classList.add('dsrow');
-    if (!ds && !pub) {
-      let meta = metaOf(app, hash);
-      if (app === 'monitor') { const y = document.querySelector('#view .mpills .mpill.cur'), c = document.querySelector('#view .mstage .mchip'); if (y) meta = ['Report ' + y.textContent.trim()].concat(c ? [c.textContent.trim()] : []); }
-      const c = el('div', 'dcity');
-      c.innerHTML = `<span class="dsym">${SYM[app]}</span><span class="dappname">${NAME[app]}</span><span class="dcityname">Riverton</span>${meta ? `<span class="dmeta">${meta.join('<br>')}</span>` : ''}`;
-      top.insertBefore(c, top.firstChild);
-    }
-    const utils = top.querySelector('.utils'), waf = top.querySelector('.waffle'), av = top.querySelector('.avatar');
-    if (waf) { waf.innerHTML = `${SYM.grid}<span class="lbl">${ds ? 'Tools' : NAME[app]}</span>${SYM.chevron}`; if (utils) utils.insertBefore(waf, utils.firstChild); }
-    if (av && utils && !utils.querySelector('.dwho')) { /* the name opens the profile page, as the initials beside it do (Michael 8.12). One tab stop: the initials carry the label. */
-      const w = el('button', 'dwho'); w.type = 'button'; w.textContent = 'Elena Vidal'; w.tabIndex = -1; w.setAttribute('aria-hidden', 'true'); w.onclick = e => { e.stopPropagation(); go('#/profile'); }; utils.insertBefore(w, av); }
-  }
-  function tabsPrep(tabs, pane) {
-    if (!tabs) return;
-    const segs = [...tabs.children].filter(n => n.classList.contains('seg'));
-    segs.forEach((s, i) => {
-      /* the label is the segment's own text node: wrap it so it can be cut with an ellipsis */
-      const tn = [...s.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
-      if (tn) { const sp = el('span', 'dlabel'), inner = el('span'); inner.textContent = tn.textContent.replace(/\s*✓\s*$/, ''); sp.appendChild(inner); if (/✓/.test(tn.textContent)) s.dataset.done = '1'; s.replaceChild(sp, tn); s.style.setProperty('--w', inner.textContent.trim().length + 4); }
-      if (s.classList.contains('cur')) { if (i === 0) pane.classList.add('sq-l'); if (i === segs.length - 1) pane.classList.add('sq-r'); }
-    });
-  }
-
-  /* ---- the front page: "From plan to report" after Daniel's frame "paths light" (Figma 255:28163), the roll-out as drawn 4.12 (257:28119) */
-  const FSYM = { plan: 'plan', implement: 'inventory', showcase: 'monitor', report: 'report' };
-  const AKEY = { 'Inventory': 'inventory', 'Plan': 'plan', 'Risk Assessment': 'risk', 'Knowledge': 'knowledge', 'Monitor': 'monitor', 'Report': 'report' };
-  function paths(pane) {
-    const fields = pane.querySelector('.fields'); if (!fields || fields.dataset.d) return; fields.dataset.d = '1';
-    const head = el('div', 'dpaths');
-    head.innerHTML = '<span class="kicker">Six apps \u00b7 one guided path</span><h2>From plan to report</h2><p>Each step has its own app. Your data moves with you, from plan to report.</p>';
-    pane.insertBefore(head, fields);
-    fields.querySelectorAll('.field').forEach(f => {
-      const k = FSYM[f.dataset.f]; if (!k) return;
-      const s = el('span', 'dfsym'); s.innerHTML = SYM[k]; s.setAttribute('aria-hidden', 'true'); f.insertBefore(s, f.firstChild);
-      const g = f.querySelector('.fgfx'); if (g) g.innerHTML = SYM[k];
-      const names = [];
-      f.querySelectorAll('.appcol').forEach(c => { const n = c.querySelector('.anm'); const nm = n ? [...n.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : ''; names.push(nm);
-        const t = c.querySelector('.apptile'); if (t) { t.classList.add('dapptile'); if (AKEY[nm]) { t.innerHTML = SYM[AKEY[nm]]; t.dataset.app = AKEY[nm]; } else { t.innerHTML = ''; t.dataset.app = 'planned'; } } });
-      const l = el('div', 'dfapps'); l.textContent = names.join(' \u00b7 '); l.setAttribute('aria-hidden', 'true'); f.appendChild(l);
-    });
-  }
-
-  /* ---- the condensing top (Daniel's prototype "Condensing top", version of 4.12): two values drive it.
-     --p: 0 full, 1 slim. A trigger, not scroll-linked: slim once the page has moved 48 px, full again only at the very top.
-     --q: 0 slim, 1 peek. While slim, hover, scrolling up or keyboard focus lets the bar grow 44 px downward and the tabs show their status line.
-     Nothing moves sideways or up in a peek. */
-  const DOWN = 48, TOP = 8;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const H = { el: null, pane: null, tabs: null, p: 0, q: 0, atTop: true, peek: false, hover: false, focus: false, lastY: 0, up: 0, tIn: 0, tOut: 0, neckOk: true };
-  function compute() {
-    const h = H.el; if (!h || !h.isConnected) return;
-    const y = scrollY; if (y < TOP) H.atTop = true; else if (y >= DOWN) H.atTop = false;
-    h.classList.toggle('att', y < 4 && H.atTop); h.classList.toggle('float', y >= 4); h.classList.toggle('over', !H.atTop);
-  }
-  const setPeek = v => { H.peek = v; compute(); };
-  addEventListener('scroll', () => {
-    if (!H.el) return; const y = scrollY, dy = y - H.lastY; H.lastY = y;
-    if (y < TOP) { H.peek = false; H.up = 0; }
-    else if (dy < 0) { H.up -= dy; if (H.up >= 24 && !H.atTop) setPeek(true); }
-    else if (dy > 0) { H.up = 0; if (!H.hover && !H.focus && H.peek) setPeek(false); }
-    compute();
-  }, { passive: true });
-  /* the elastic tab: a neck above the pane under the current tab, so the tab never lets go when the page bounces at the top */
-  function neck() {
-    const h = H.el, pane = H.pane, tabs = H.tabs; if (!h || !pane || !tabs || !h.classList.contains('att')) return;
-    const all = [...tabs.children].filter(n => n.classList.contains('seg')), cur = all.find(n => n.classList.contains('cur')); if (!cur) return;
-    const first = all[0] === cur, last = all[all.length - 1] === cur;
-    const r = cur.getBoundingClientRect(), pr = pane.getBoundingClientRect(), lf = first ? 0 : 16, rf = last ? 0 : 16, tx = Math.round(r.left - pr.left), st = pane.style, rw = Math.round(r.width);
-    st.setProperty('--ex', (tx - lf - (lf ? 16 : 0)) + 'px'); st.setProperty('--ew', (rw + lf + rf + (lf ? 16 : 0) + (rf ? 16 : 0)) + 'px');
-    st.setProperty('--cx', (lf ? 16 : 0) + 'px'); st.setProperty('--cw', (rw + lf + rf) + 'px');
-    st.setProperty('--lfs', lf ? '16px' : '0px'); st.setProperty('--rfs', rf ? '16px' : '0px');
-  }
-  addEventListener('resize', neck); if (document.fonts && document.fonts.ready) document.fonts.ready.then(neck);
-  function mount(dtop, pane, tabs) {
-    clearTimeout(H.tIn); clearTimeout(H.tOut);
-    H.el = dtop; H.pane = pane; H.tabs = tabs; H.peek = false; H.hover = false; H.focus = false; H.up = 0; H.lastY = scrollY;
-    const zone = [dtop.querySelector('.bg'), dtop.querySelector('.top'), tabs].filter(Boolean);
-    zone.forEach(z => {
-      z.addEventListener('mouseenter', () => { H.hover = true; clearTimeout(H.tOut); clearTimeout(H.tIn); if (!H.atTop) H.tIn = setTimeout(() => setPeek(true), 150); });
-      z.addEventListener('mouseleave', e => { if (zone.some(o => o.contains(e.relatedTarget))) return; H.hover = false; clearTimeout(H.tIn); H.tOut = setTimeout(() => { if (!H.focus) setPeek(false); }, 600); });
-    });
-    dtop.addEventListener('focusin', e => { if (!(e.target.matches && e.target.matches(':focus-visible'))) return; H.focus = true; if (!H.atTop) setPeek(true); });
-    dtop.addEventListener('focusout', e => { if (dtop.contains(e.relatedTarget)) return; H.focus = false; if (!H.hover) H.tOut = setTimeout(() => setPeek(false), 600); });
-    compute(); H.p = H.atTop ? 0 : 1; H.q = 0; dtop.style.setProperty('--p', H.p.toFixed(4)); dtop.style.setProperty('--q', '0'); dtop.classList.toggle('slimx', H.p > .5);
-    /* narrow windows: the tab row scrolls sideways. Bring the current tab into view and keep the neck with it */
-    if (tabs) { tabs.addEventListener('scroll', neck, { passive: true }); requestAnimationFrame(() => { const c = tabs.querySelector('.seg.cur'); if (c && tabs.scrollWidth > tabs.clientWidth + 2) tabs.scrollLeft = c.offsetLeft - (tabs.clientWidth - c.offsetWidth) / 2; neck(); }); }
-    requestAnimationFrame(neck);
-  }
-  (function tick() {
-    const h = H.el;
-    if (h && h.isConnected) {
-      const pt = H.atTop ? 0 : 1, qt = (!H.atTop && H.peek && H.tabs) ? 1 : 0;
-      H.p += (pt - H.p) * (reduce ? 1 : .16); if (Math.abs(pt - H.p) < .002) H.p = pt;
-      H.q += (qt - H.q) * (reduce ? 1 : .2); if (Math.abs(qt - H.q) < .002) H.q = qt;
-      h.style.setProperty('--p', H.p.toFixed(4)); h.style.setProperty('--q', H.q.toFixed(4)); h.classList.toggle('slimx', H.p > .5);
-      if (H.p === 0 && !H.neckOk) { neck(); H.neckOk = true; } if (H.p > 0) H.neckOk = false;
-    }
-    requestAnimationFrame(tick);
-  })();
-
-  /* 8 December: the browser's own frame (Safari's toolbar, the status bar on a phone) takes the app colour.
-     Michael: it did from the file on disk, not online. A theme-color tag alone did not help in his Safari.
-     Second try: online the page is large and was painted before the scripts at its end had built the coloured frame, so Safari saw a pale page first.
-     Now the page background has the colour from the first paint (style "demo-first" in the head), the page stays hidden until the frame is built (class dready on html), and tag and background follow the app. */
-  const themeColour = () => {
-    let m = document.querySelector('meta[name="theme-color"]');
-    if (!m) { m = el('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
-    const cs = getComputedStyle(document.body);
-    const c = (document.body.classList.contains('dskin') && cs.getPropertyValue('--ground').trim()) || cs.backgroundColor || '#FFFFFF';
-    if (m.content !== c) m.content = c;
-    /* the page's own background carries the same colour. Safari reads the frame colour from the page, and it may read it at the first paint. */
-    if (document.documentElement.style.backgroundColor !== c) document.documentElement.style.backgroundColor = c;
-  };
-  window.demoThemeColour = themeColour;
-  window.demoFrame = function () {
-    requestAnimationFrame(themeColour);
-    /* long sentences: V3.5 breaks them by hand for its smaller type. With the large serif the line wraps first and the hand break leaves one word alone, so the hand break becomes a space and the lines are balanced by the browser */
-    requestAnimationFrame(() => document.querySelectorAll('.dpane .sent br, .dpane h2.fd br').forEach(b => b.replaceWith(' ')));
-    const view = document.getElementById('view'); if (!view || view.querySelector('#dtop')) return;
-    const hash = (typeof views !== 'undefined' && views[location.hash]) ? location.hash : '#/out';
-    const box = view.querySelector(':scope > .pub, :scope > .lo') || view;
-    const top = box.querySelector(':scope > header');
-    document.body.classList.toggle('dskin', !!top);
-    if (top) top.classList.add('top');
-    if (!top) { H.el = null; H.pane = null; H.tabs = null; delete document.body.dataset.app; return; }
-    const app = appOf(hash); document.body.dataset.app = app;
-    const tabs = box.querySelector(':scope > nav.stepbar.down');
-    const foot = box.querySelector(':scope > footer.foot2');
-    document.body.classList.toggle('notabs', !tabs);
-    const rest = [...box.children].filter(n => n !== top && n !== tabs && n !== foot);
-    const dtop = el('div'); dtop.id = 'dtop'; dtop.className = 'slim-app att';
-    const bg = el('div', 'bg'), wrap = el('div', 'wrap'); dtop.append(bg, wrap);
-    const main = el('div', 'dmain'), pane = el('div', 'dpane');
-    box.insertBefore(dtop, box.firstChild); wrap.appendChild(top); if (tabs) wrap.appendChild(tabs);
-    box.appendChild(main);
-    const hero = (app === 'ds' && rest[0] && (rest[0].classList.contains('hero') || rest[0].classList.contains('lotwo'))) ? rest.shift() : null;
-    if (hero) main.appendChild(hero);
-    main.appendChild(pane); rest.forEach(n => pane.appendChild(n)); if (foot) main.appendChild(foot);
-    if (hash === '#/knowledge') { const c = pane.querySelector(':scope > .content'); if (c && c.children.length > 2) { const kh = el('div', 'dhero dkn'); kh.append(c.children[0], c.children[1]); main.insertBefore(kh, pane); } }
-    main.querySelectorAll('.hmw .hmon .apptile').forEach(t => { t.innerHTML = SYM.monitor; }); main.querySelectorAll('.hmw .hinv .apptile').forEach(t => { t.innerHTML = SYM.inventory; });
-    document.body.dataset.route = hash;
-    if (hash === '#/out' || hash === '#/login') paths(pane);
-    row(top, app, hash); tabsPrep(tabs, pane);
-    mount(dtop, pane, tabs);
-  };
-})();
-</script>
-<script>setTimeout(function(){document.documentElement.classList.add("dready")},3000)</script>
 <style>
   /* ---------- [Shell] tokens, reset, the page frame (content capped at 1440, bands edge to edge) ---------- */
   :root{
@@ -2822,6 +2658,183 @@ body.dskin #dtop button.dwho:hover{text-decoration:underline; text-underline-off
 <div id="knhost"></div>
 <aside id="suite" aria-label="Digital Service apps"></aside>
 
+<script id="demo-skin-js">
+/* ================================================================== [Demo December] the new design as a skin: the frame
+   demoFrame() runs inside render(), right after the view is written. It changes no text, route or handler of V3.5:
+   it moves the top bar and the tabs into the top area, puts the rest of the page on the pane, and adds the city,
+   the app switch label and the user's name to the row. The Summary for decision makers is left as it is. */
+(function () {
+  const SYM = {"report": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9995C44 35.0452 35.0457 43.9995 24 43.9995C12.9543 43.9995 4 35.0452 4 23.9995C4 12.9538 12.9543 3.99951 24 3.99951C35.0457 3.99951 44 12.9538 44 23.9995Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M4.09961 26.0005H43.8996\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M6.85938 32.0005H6.86152M41.1394 32.0005H41.1372M9.7139 32.0005H9.71819M12.5706 32.0005H12.5749M15.4272 32.0005H15.4315M18.2839 32.0005H18.2882M21.1406 32.0005H21.1449M23.9972 32.0005H24.0015M26.8539 32.0005H26.8582M29.7106 32.0005H29.7149M32.5672 32.0005H32.5715M35.4239 32.0005H35.4282M38.2806 32.0005H38.2849\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M10.9199 38.0005H10.9221M37.0799 38.0005H37.0778M13.8244 38.0005H13.8287M16.7311 38.0005H16.7354M19.6378 38.0005H19.6421M22.5444 38.0005H22.5487M25.4511 38.0005H25.4554M28.3578 38.0005H28.3621M31.2644 38.0005H31.2687M34.1711 38.0005H34.1754\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 11.0005L29.2008 19.6005H18.8008L24.0008 11.0005Z\" fill=\"white\"/></svg>", "inventory": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9994C44 35.0451 35.0457 43.9994 24 43.9994C12.9543 43.9994 4 35.0451 4 23.9994C4 12.9537 12.9543 3.99944 24 3.99944C35.0457 3.99944 44 12.9537 44 23.9994Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 17.1992L24 12.1992L35 17.1992L24 22.1992L13 17.1992Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 23.5999L13.002 23.6008M24 28.5999L23.998 28.599M15.748 24.849L15.752 24.8508M18.498 26.099L18.502 26.1008M21.248 27.349L21.252 27.3508\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 28.5999L24.002 28.599M35 23.5999L34.998 23.6008M26.748 27.3508L26.752 27.349M29.498 26.1008L29.502 26.099M32.248 24.8508L32.252 24.849\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 30L13.002 30.0009M24 35L23.998 34.9991M15.748 31.2491L15.752 31.2509M18.498 32.4991L18.502 32.5009M21.248 33.7491L21.252 33.7509\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 35L24.002 34.9991M35 30L34.998 30.0009M26.748 33.7509L26.752 33.7491M29.498 32.5009L29.502 32.4991M32.248 31.2509L32.252 31.2491\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "monitor": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"10\" stroke=\"white\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 3.13\"/><path d=\"M24 23.9999L38.14 9.85986\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M12.6633 17.2865C14.2097 17.2865 15.4633 16.0329 15.4633 14.4865C15.4633 12.9401 14.2097 11.6865 12.6633 11.6865C11.1169 11.6865 9.86328 12.9401 9.86328 14.4865C9.86328 16.0329 11.1169 17.2865 12.6633 17.2865Z\" fill=\"white\"/></svg>", "knowledge": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M28 24C28 29.2467 23.7467 33.5 18.5 33.5C13.2533 33.5 9 29.2467 9 24C9 18.7533 13.2533 14.5 18.5 14.5C23.7467 14.5 28 18.7533 28 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"29.5\" cy=\"24\" r=\"9.5\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 4.97\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M16.4004 25.5C17.2288 25.5 17.9004 24.8284 17.9004 24C17.9004 23.1716 17.2288 22.5 16.4004 22.5C15.572 22.5 14.9004 23.1716 14.9004 24C14.9004 24.8284 15.572 25.5 16.4004 25.5Z\" fill=\"white\"/></svg>", "ds": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"16\" stroke=\"#006DFF\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7.42\" ry=\"15.71\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.35\"/><ellipse cx=\"24\" cy=\"24\" rx=\"14.4\" ry=\"7.85\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.24\"/><circle cx=\"24\" cy=\"24\" r=\"2.56\" fill=\"#006DFF\"/></svg>", "grid": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"1\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/></svg>", "chevron": "<svg class=\"chev\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 5.5L8 10.5L13 5.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "plan": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><path d=\"M14 27.5H18V23.5H22\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M22 23.5V23.4938M30 15.5H29.9938M22 19.5062V19.5H22.0062M25.9938 19.5H26V19.4938M26 15.5062V15.5H26.0062\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"22\" cy=\"23.5\" r=\"1.6\" fill=\"white\"/></svg>", "risk": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><g transform=\"translate(22 22) scale(0.68711) translate(-85.0007 -65.0002)\" stroke=\"white\" stroke-width=\"2.227\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M71.5 60.5C73.1877 57.5 76.5627 57.5 78.25 60.5C79.9377 63.5 83.3127 63.5 85 60.5C86.6877 57.5 90.0627 57.5 91.75 60.5C93.4377 63.5 96.8127 63.5 98.5 60.5\"/><path d=\"M71.5 69.5C71.7493 69.0568 72.0355 68.6791 72.3476 68.3668M78.25 69.5C78.4993 69.9432 78.7855 70.3209 79.0976 70.6332M85 69.5C85.2493 69.0568 85.5355 68.6791 85.8476 68.3668M91.75 69.5C91.9993 69.9432 92.2855 70.3209 92.5976 70.6332M74.875 67.25C75.7667 67.25 76.6584 67.6222 77.4025 68.3668M81.625 71.75C82.5167 71.75 83.4084 71.3778 84.1525 70.6332M88.375 67.25C89.2667 67.25 90.1584 67.6222 90.9025 68.3668M95.125 71.75C96.0167 71.75 96.9084 71.3778 97.6525 70.6332\"/></g></svg>"}; window.DEMO_SYM = SYM;
+  const NAME = { report: 'Report', inventory: 'Inventory', monitor: 'Monitor', knowledge: 'Knowledge', ds: 'Digital Service' };
+  const appOf = h => (h.startsWith('#/sec/') || ['#/report', '#/review', '#/submitted'].includes(h)) ? 'report'
+    : h.startsWith('#/inventory') ? 'inventory' : (h.startsWith('#/monitor') || h.startsWith('#/cities')) ? 'monitor'
+    : h === '#/knowledge' ? 'knowledge' : 'ds';
+  const metaOf = (app, h) => app === 'report' ? ['2027 Report', 'Deadline 30 September 2027']
+    : (app === 'inventory' && /\/2026/.test(h)) ? ['Emissions Inventory 2026'] : null;
+  const el = (tag, cls) => { const n = document.createElement(tag); if (cls) n.className = cls; return n; };
+
+  function row(top, app, hash) {
+    const lock = top.querySelector('.lockup'); if (!lock) return;
+    const pub = top.classList.contains('lotop') || top.classList.contains('pubtop');
+    const ds = app === 'ds';
+    const tile = lock.querySelector('.apptile, .mark');
+    if (tile) { const s = el('span', 'dsymbol'); s.innerHTML = SYM[app]; tile.replaceWith(s); }
+    if (ds && !pub) top.classList.add('dsrow');
+    if (!ds && !pub) {
+      let meta = metaOf(app, hash);
+      if (app === 'monitor') { const y = document.querySelector('#view .mpills .mpill.cur'), c = document.querySelector('#view .mstage .mchip'); if (y) meta = ['Report ' + y.textContent.trim()].concat(c ? [c.textContent.trim()] : []); }
+      const c = el('div', 'dcity');
+      c.innerHTML = `<span class="dsym">${SYM[app]}</span><span class="dappname">${NAME[app]}</span><span class="dcityname">Riverton</span>${meta ? `<span class="dmeta">${meta.join('<br>')}</span>` : ''}`;
+      top.insertBefore(c, top.firstChild);
+    }
+    const utils = top.querySelector('.utils'), waf = top.querySelector('.waffle'), av = top.querySelector('.avatar');
+    if (waf) { waf.innerHTML = `${SYM.grid}<span class="lbl">${ds ? 'Tools' : NAME[app]}</span>${SYM.chevron}`; if (utils) utils.insertBefore(waf, utils.firstChild); }
+    if (av && utils && !utils.querySelector('.dwho')) { /* the name opens the profile page, as the initials beside it do (Michael 8.12). One tab stop: the initials carry the label. */
+      const w = el('button', 'dwho'); w.type = 'button'; w.textContent = 'Elena Vidal'; w.tabIndex = -1; w.setAttribute('aria-hidden', 'true'); w.onclick = e => { e.stopPropagation(); go('#/profile'); }; utils.insertBefore(w, av); }
+  }
+  function tabsPrep(tabs, pane) {
+    if (!tabs) return;
+    const segs = [...tabs.children].filter(n => n.classList.contains('seg'));
+    segs.forEach((s, i) => {
+      /* the label is the segment's own text node: wrap it so it can be cut with an ellipsis */
+      const tn = [...s.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+      if (tn) { const sp = el('span', 'dlabel'), inner = el('span'); inner.textContent = tn.textContent.replace(/\s*✓\s*$/, ''); sp.appendChild(inner); if (/✓/.test(tn.textContent)) s.dataset.done = '1'; s.replaceChild(sp, tn); s.style.setProperty('--w', inner.textContent.trim().length + 4); }
+      if (s.classList.contains('cur')) { if (i === 0) pane.classList.add('sq-l'); if (i === segs.length - 1) pane.classList.add('sq-r'); }
+    });
+  }
+
+  /* ---- the front page: "From plan to report" after Daniel's frame "paths light" (Figma 255:28163), the roll-out as drawn 4.12 (257:28119) */
+  const FSYM = { plan: 'plan', implement: 'inventory', showcase: 'monitor', report: 'report' };
+  const AKEY = { 'Inventory': 'inventory', 'Plan': 'plan', 'Risk Assessment': 'risk', 'Knowledge': 'knowledge', 'Monitor': 'monitor', 'Report': 'report' };
+  function paths(pane) {
+    const fields = pane.querySelector('.fields'); if (!fields || fields.dataset.d) return; fields.dataset.d = '1';
+    const head = el('div', 'dpaths');
+    head.innerHTML = '<span class="kicker">Six apps \u00b7 one guided path</span><h2>From plan to report</h2><p>Each step has its own app. Your data moves with you, from plan to report.</p>';
+    pane.insertBefore(head, fields);
+    fields.querySelectorAll('.field').forEach(f => {
+      const k = FSYM[f.dataset.f]; if (!k) return;
+      const s = el('span', 'dfsym'); s.innerHTML = SYM[k]; s.setAttribute('aria-hidden', 'true'); f.insertBefore(s, f.firstChild);
+      const g = f.querySelector('.fgfx'); if (g) g.innerHTML = SYM[k];
+      const names = [];
+      f.querySelectorAll('.appcol').forEach(c => { const n = c.querySelector('.anm'); const nm = n ? [...n.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('').trim() : ''; names.push(nm);
+        const t = c.querySelector('.apptile'); if (t) { t.classList.add('dapptile'); if (AKEY[nm]) { t.innerHTML = SYM[AKEY[nm]]; t.dataset.app = AKEY[nm]; } else { t.innerHTML = ''; t.dataset.app = 'planned'; } } });
+      const l = el('div', 'dfapps'); l.textContent = names.join(' \u00b7 '); l.setAttribute('aria-hidden', 'true'); f.appendChild(l);
+    });
+  }
+
+  /* ---- the condensing top (Daniel's prototype "Condensing top", version of 4.12): two values drive it.
+     --p: 0 full, 1 slim. A trigger, not scroll-linked: slim once the page has moved 48 px, full again only at the very top.
+     --q: 0 slim, 1 peek. While slim, hover, scrolling up or keyboard focus lets the bar grow 44 px downward and the tabs show their status line.
+     Nothing moves sideways or up in a peek. */
+  const DOWN = 48, TOP = 8;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const H = { el: null, pane: null, tabs: null, p: 0, q: 0, atTop: true, peek: false, hover: false, focus: false, lastY: 0, up: 0, tIn: 0, tOut: 0, neckOk: true };
+  function compute() {
+    const h = H.el; if (!h || !h.isConnected) return;
+    const y = scrollY; if (y < TOP) H.atTop = true; else if (y >= DOWN) H.atTop = false;
+    h.classList.toggle('att', y < 4 && H.atTop); h.classList.toggle('float', y >= 4); h.classList.toggle('over', !H.atTop);
+  }
+  const setPeek = v => { H.peek = v; compute(); };
+  addEventListener('scroll', () => {
+    if (!H.el) return; const y = scrollY, dy = y - H.lastY; H.lastY = y;
+    if (y < TOP) { H.peek = false; H.up = 0; }
+    else if (dy < 0) { H.up -= dy; if (H.up >= 24 && !H.atTop) setPeek(true); }
+    else if (dy > 0) { H.up = 0; if (!H.hover && !H.focus && H.peek) setPeek(false); }
+    compute();
+  }, { passive: true });
+  /* the elastic tab: a neck above the pane under the current tab, so the tab never lets go when the page bounces at the top */
+  function neck() {
+    const h = H.el, pane = H.pane, tabs = H.tabs; if (!h || !pane || !tabs || !h.classList.contains('att')) return;
+    const all = [...tabs.children].filter(n => n.classList.contains('seg')), cur = all.find(n => n.classList.contains('cur')); if (!cur) return;
+    const first = all[0] === cur, last = all[all.length - 1] === cur;
+    const r = cur.getBoundingClientRect(), pr = pane.getBoundingClientRect(), lf = first ? 0 : 16, rf = last ? 0 : 16, tx = Math.round(r.left - pr.left), st = pane.style, rw = Math.round(r.width);
+    st.setProperty('--ex', (tx - lf - (lf ? 16 : 0)) + 'px'); st.setProperty('--ew', (rw + lf + rf + (lf ? 16 : 0) + (rf ? 16 : 0)) + 'px');
+    st.setProperty('--cx', (lf ? 16 : 0) + 'px'); st.setProperty('--cw', (rw + lf + rf) + 'px');
+    st.setProperty('--lfs', lf ? '16px' : '0px'); st.setProperty('--rfs', rf ? '16px' : '0px');
+  }
+  addEventListener('resize', neck); if (document.fonts && document.fonts.ready) document.fonts.ready.then(neck);
+  function mount(dtop, pane, tabs) {
+    clearTimeout(H.tIn); clearTimeout(H.tOut);
+    H.el = dtop; H.pane = pane; H.tabs = tabs; H.peek = false; H.hover = false; H.focus = false; H.up = 0; H.lastY = scrollY;
+    const zone = [dtop.querySelector('.bg'), dtop.querySelector('.top'), tabs].filter(Boolean);
+    zone.forEach(z => {
+      z.addEventListener('mouseenter', () => { H.hover = true; clearTimeout(H.tOut); clearTimeout(H.tIn); if (!H.atTop) H.tIn = setTimeout(() => setPeek(true), 150); });
+      z.addEventListener('mouseleave', e => { if (zone.some(o => o.contains(e.relatedTarget))) return; H.hover = false; clearTimeout(H.tIn); H.tOut = setTimeout(() => { if (!H.focus) setPeek(false); }, 600); });
+    });
+    dtop.addEventListener('focusin', e => { if (!(e.target.matches && e.target.matches(':focus-visible'))) return; H.focus = true; if (!H.atTop) setPeek(true); });
+    dtop.addEventListener('focusout', e => { if (dtop.contains(e.relatedTarget)) return; H.focus = false; if (!H.hover) H.tOut = setTimeout(() => setPeek(false), 600); });
+    compute(); H.p = H.atTop ? 0 : 1; H.q = 0; dtop.style.setProperty('--p', H.p.toFixed(4)); dtop.style.setProperty('--q', '0'); dtop.classList.toggle('slimx', H.p > .5);
+    /* narrow windows: the tab row scrolls sideways. Bring the current tab into view and keep the neck with it */
+    if (tabs) { tabs.addEventListener('scroll', neck, { passive: true }); requestAnimationFrame(() => { const c = tabs.querySelector('.seg.cur'); if (c && tabs.scrollWidth > tabs.clientWidth + 2) tabs.scrollLeft = c.offsetLeft - (tabs.clientWidth - c.offsetWidth) / 2; neck(); }); }
+    requestAnimationFrame(neck);
+  }
+  (function tick() {
+    const h = H.el;
+    if (h && h.isConnected) {
+      const pt = H.atTop ? 0 : 1, qt = (!H.atTop && H.peek && H.tabs) ? 1 : 0;
+      H.p += (pt - H.p) * (reduce ? 1 : .16); if (Math.abs(pt - H.p) < .002) H.p = pt;
+      H.q += (qt - H.q) * (reduce ? 1 : .2); if (Math.abs(qt - H.q) < .002) H.q = qt;
+      h.style.setProperty('--p', H.p.toFixed(4)); h.style.setProperty('--q', H.q.toFixed(4)); h.classList.toggle('slimx', H.p > .5);
+      if (H.p === 0 && !H.neckOk) { neck(); H.neckOk = true; } if (H.p > 0) H.neckOk = false;
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* 8 December: the browser's own frame (Safari's toolbar, the status bar on a phone) takes the app colour.
+     Michael: it did from the file on disk, not online. A theme-color tag alone did not help in his Safari.
+     Second try: online the page is large and was painted before the scripts at its end had built the coloured frame, so Safari saw a pale page first.
+     Second try (page background from the first paint, page hidden until built) did not help either, the hiding is taken out again.
+     Third try: the strip #dtint below. */
+  const themeColour = () => {
+    let m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = el('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    const cs = getComputedStyle(document.body);
+    const c = (document.body.classList.contains('dskin') && cs.getPropertyValue('--ground').trim()) || cs.backgroundColor || '#FFFFFF';
+    if (m.content !== c) m.content = c;
+    /* the page's own background carries the same colour. Safari reads the frame colour from the page, and it may read it at the first paint. */
+    if (document.documentElement.style.backgroundColor !== c) document.documentElement.style.backgroundColor = c;
+    /* Safari 26 does not use theme-color for its toolbar. It reads the colour from an element fixed to the top edge that is nearly as wide as the window,
+       at least 11 px high and has a plain background colour (WebKit bugs 301756 and 319479, and the test page safari-color-tinting.pages.dev, which tints for Michael).
+       Our top area is a fixed box without a colour of its own, the colour and the soft gradient sit on a child. So a thin strip of its own carries the plain colour.
+       The strip is made anew when the colour changes: Safari can hold on to the colour of an element it has already read. */
+    const skin = document.body.classList.contains('dskin'); let t = document.getElementById('dtint');
+    if (!skin) { if (t) t.remove(); }
+    else if (!t || t.dataset.c !== c) { if (t) t.remove(); t = el('div'); t.id = 'dtint'; t.dataset.c = c; t.setAttribute('aria-hidden', 'true'); t.style.backgroundColor = c; document.body.appendChild(t); }
+  };
+  window.demoThemeColour = themeColour;
+  window.demoFrame = function () {
+    requestAnimationFrame(themeColour);
+    /* long sentences: V3.5 breaks them by hand for its smaller type. With the large serif the line wraps first and the hand break leaves one word alone, so the hand break becomes a space and the lines are balanced by the browser */
+    requestAnimationFrame(() => document.querySelectorAll('.dpane .sent br, .dpane h2.fd br').forEach(b => b.replaceWith(' ')));
+    const view = document.getElementById('view'); if (!view || view.querySelector('#dtop')) return;
+    const hash = (typeof views !== 'undefined' && views[location.hash]) ? location.hash : '#/out';
+    const box = view.querySelector(':scope > .pub, :scope > .lo') || view;
+    const top = box.querySelector(':scope > header');
+    document.body.classList.toggle('dskin', !!top);
+    if (top) top.classList.add('top');
+    if (!top) { H.el = null; H.pane = null; H.tabs = null; delete document.body.dataset.app; return; }
+    const app = appOf(hash); document.body.dataset.app = app;
+    const tabs = box.querySelector(':scope > nav.stepbar.down');
+    const foot = box.querySelector(':scope > footer.foot2');
+    document.body.classList.toggle('notabs', !tabs);
+    const rest = [...box.children].filter(n => n !== top && n !== tabs && n !== foot);
+    const dtop = el('div'); dtop.id = 'dtop'; dtop.className = 'slim-app att';
+    const bg = el('div', 'bg'), wrap = el('div', 'wrap'); dtop.append(bg, wrap);
+    const main = el('div', 'dmain'), pane = el('div', 'dpane');
+    box.insertBefore(dtop, box.firstChild); wrap.appendChild(top); if (tabs) wrap.appendChild(tabs);
+    box.appendChild(main);
+    const hero = (app === 'ds' && rest[0] && (rest[0].classList.contains('hero') || rest[0].classList.contains('lotwo'))) ? rest.shift() : null;
+    if (hero) main.appendChild(hero);
+    main.appendChild(pane); rest.forEach(n => pane.appendChild(n)); if (foot) main.appendChild(foot);
+    if (hash === '#/knowledge') { const c = pane.querySelector(':scope > .content'); if (c && c.children.length > 2) { const kh = el('div', 'dhero dkn'); kh.append(c.children[0], c.children[1]); main.insertBefore(kh, pane); } }
+    main.querySelectorAll('.hmw .hmon .apptile').forEach(t => { t.innerHTML = SYM.monitor; }); main.querySelectorAll('.hmw .hinv .apptile').forEach(t => { t.innerHTML = SYM.inventory; });
+    document.body.dataset.route = hash;
+    if (hash === '#/out' || hash === '#/login') paths(pane);
+    row(top, app, hash); tabsPrep(tabs, pane);
+    mount(dtop, pane, tabs);
+  };
+})();
+</script>
 <script>
 /* ------------------------------------------------------------------ [Shell] state */
 const S = { scenario: 'riverton', lang: 'en' }; /* V3.5 §18.1: the switch of V3.4.6 is gone, there is one behaviour */
@@ -8482,7 +8495,5 @@ render();
 
 /* 7 December: the first render ran before the overrides in this script were defined. Draw the page once more, so a page opened directly by its address (Inventory, Monitor) shows the demo's version at once. */
 try { render(); } catch (e) {}
-/* the frame is built: set the colour and show the page (see "demo-first" in the head) */
 try { demoThemeColour(); } catch (e) {}
-document.documentElement.classList.add('dready');
 </script>
