@@ -2,6 +2,7 @@
 <title>Digital Service Prototype</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<meta name="theme-color" content="#006DFF">
 <style>
   /* ---------- [Shell] tokens, reset, the page frame (content capped at 1440, bands edge to edge) ---------- */
   :root{
@@ -2638,6 +2639,10 @@ body.dskin .ivtop .sx .lg .ne::before{content:""; flex:none; width:12px; height:
 body.dskin .ivchip.work{border-color:transparent;}
 body.dskin .ivchip.work svg rect{rx:2px; ry:2px; stroke:var(--ink); stroke-width:1px; stroke-linecap:round; stroke-dasharray:.01 2.6;}
 body.dskin .ivhome .ivchip.grey{border-style:dotted; border-color:var(--ink); color:var(--ink);}
+
+/* 8 December: the name in the top is a button to the profile page */
+body.dskin #dtop button.dwho{background:none; border:0; padding:0; color:inherit; cursor:pointer; text-align:left;}
+body.dskin #dtop button.dwho:hover{text-decoration:underline; text-underline-offset:3px;}
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -2677,7 +2682,8 @@ body.dskin .ivhome .ivchip.grey{border-style:dotted; border-color:var(--ink); co
     }
     const utils = top.querySelector('.utils'), waf = top.querySelector('.waffle'), av = top.querySelector('.avatar');
     if (waf) { waf.innerHTML = `${SYM.grid}<span class="lbl">${ds ? 'Tools' : NAME[app]}</span>${SYM.chevron}`; if (utils) utils.insertBefore(waf, utils.firstChild); }
-    if (av && utils && !utils.querySelector('.dwho')) { const w = el('span', 'dwho'); w.textContent = 'Elena Vidal'; utils.insertBefore(w, av); }
+    if (av && utils && !utils.querySelector('.dwho')) { /* the name opens the profile page, as the initials beside it do (Michael 8.12). One tab stop: the initials carry the label. */
+      const w = el('button', 'dwho'); w.type = 'button'; w.textContent = 'Elena Vidal'; w.tabIndex = -1; w.setAttribute('aria-hidden', 'true'); w.onclick = e => { e.stopPropagation(); go('#/profile'); }; utils.insertBefore(w, av); }
   }
   function tabsPrep(tabs, pane) {
     if (!tabs) return;
@@ -2767,7 +2773,17 @@ body.dskin .ivhome .ivchip.grey{border-style:dotted; border-color:var(--ink); co
     requestAnimationFrame(tick);
   })();
 
+  /* 8 December: the browser's own frame (Safari's tab bar, the status bar on a phone) takes the app colour through a theme-color tag that follows the page.
+     Without the tag Safari reads the colour from the page once, which worked for the file on disk but not for the page online. */
+  const themeColour = () => {
+    let m = document.querySelector('meta[name="theme-color"]');
+    if (!m) { m = el('meta'); m.name = 'theme-color'; document.head.appendChild(m); }
+    const cs = getComputedStyle(document.body);
+    const c = (document.body.classList.contains('dskin') && cs.getPropertyValue('--ground').trim()) || cs.backgroundColor || '#FFFFFF';
+    if (m.content !== c) m.content = c;
+  };
   window.demoFrame = function () {
+    requestAnimationFrame(themeColour);
     /* long sentences: V3.5 breaks them by hand for its smaller type. With the large serif the line wraps first and the hand break leaves one word alone, so the hand break becomes a space and the lines are balanced by the browser */
     requestAnimationFrame(() => document.querySelectorAll('.dpane .sent br, .dpane h2.fd br').forEach(b => b.replaceWith(' ')));
     const view = document.getElementById('view'); if (!view || view.querySelector('#dtop')) return;
@@ -8073,7 +8089,7 @@ render();
   /* the scenarios. name and note are V3.5's own words from its log-in page (the names without "Elena Vidal —"). */
   window.DEMO_SCENARIOS = [
     { id: 'riverton', name: 'Riverton, day 2', email: 'elena.vidal@riverton.gov', pass: 'riverton',
-      note: 'City Manager. Inventory imported, City Profile confirmed, Maria has been busy in Risk Assessment.' },
+      note: 'City Manager. Inventory imported, City Profile confirmed.' }, /* Michael 8.12: V3.5's last part, "Maria has been busy in Risk Assessment", is left out */
     { id: 'firsttime', name: 'Riverton, the first time', email: 'elena.vidal@riverton.gov', pass: 'riverton',
       note: 'Same city, reporting for the first time. Empty report, no earlier reports — the apps still hold Riverton’s data.' },
   ];
