@@ -1191,6 +1191,11 @@ body.dskin #dtop button.dwho:hover{text-decoration:underline; text-underline-off
 #dtint::before{content:""; position:absolute; inset:0; background:var(--sheen); background-attachment:fixed;}
 body:not(.dskin) #dtint{display:none;}
 @media print{ #dtint{display:none;} }
+/* 8 December, fourth try for Safari's toolbar colour: V3.5's #dimmer is a see-through box fixed over the whole window (opacity 0, z-index 40), always there.
+   It lies over the top edge, above the coloured strip, and Safari reads the top edge from the fixed element it finds there. An invisible one gives no colour.
+   The demo draws its own scrim (#view::after), so the dimmer is only needed to catch the click that closes the app menu: it is taken away when the menu is closed, and starts under the strip when open. */
+body.dskin:not(.menu-open) #dimmer{display:none;}
+body.dskin.menu-open #dimmer{top:12px;}
 </style>
 <style>
   /* ---------- [Shell] tokens, reset, the page frame (content capped at 1440, bands edge to edge) ---------- */
