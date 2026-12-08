@@ -2489,31 +2489,96 @@ body.dskin .ivfuel .menu > :not(.gh){font:400 14px/1.45 var(--sans); letter-spac
 body.dskin .ivfuel .menu > .it.off{color:#A3A19C; opacity:.6;}
 
 
-/* ---------- 7 December (Michael): Inventory front page. The open inventory has a thin frame, the map field holds a drawn map ---------- */
-/* the list of inventories is drawn as bars (as .invbar and .ivfo elsewhere): one white card per inventory, the heading "Your inventories" stands free above them.
-   The open inventory has Daniel's highlight for the active bar: a 2 px frame in the colour for open. */
-body.dskin .ivhome .grp{background:none; border:0; border-radius:0; padding:0; gap:12px; margin-top:32px;}
-body.dskin .ivhome .grp .hd{margin-bottom:12px; align-items:flex-end;}
-body.dskin .ivhome .ir{background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px 32px;}
-body.dskin .ivhome .ir .m .n .nm{font:500 24px/1.25 var(--sans); letter-spacing:-.01em;}
-body.dskin .ivhome .ir .m > span:last-child{font-size:14px; line-height:1.45; color:var(--grey); margin-top:6px;}
-body.dskin .ivhome .ir.isopen{border:2px solid var(--open); padding:27px 31px;}
-body.dskin .ivhome .ir .m{flex:0 1 620px;}
-body.dskin .ivhome .ir .m .n{gap:12px; flex-wrap:wrap;}
-body.dskin .ivhome .ir .m .n .nm{white-space:nowrap;}
-body.dskin .ivhome .ir .pg i{flex-basis:160px;}
-@media (max-width:999px){ body.dskin .ivhome .ir .m .n .nm{white-space:normal;} }
-body.dskin .ivhome .ivopenlab{font:400 12px/16px var(--mono); letter-spacing:.06em; color:var(--open); margin-left:10px; text-decoration:none;}
-body.dskin .ivhome .map.hasmap{position:relative; overflow:hidden; padding:0; background:#F2F2F0; display:block;}
+/* ---------- Inventory front page. 8 December (Michael): Daniel's layout (Figma 335:39408), with our drawn map and the frame round the open inventory.
+   The 7 December version (V3.5's layout, bars) is replaced. ---------- */
+body.dskin .ivhome .ivk, body.dskin .ivhome .grp .hd b{display:block; font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey);}
+body.dskin .ivhome .ivk::before, body.dskin .ivhome .grp .hd b::before{content:""; display:inline-block; width:6px; height:6px; background:var(--grey); margin-right:8px; vertical-align:1px;}
+body.dskin .ivhome .ivsh h2, body.dskin .ivhome .grp .hd h2{font:400 72px/1 var(--serif); letter-spacing:-.01em; color:var(--ink); margin-top:16px;}
+body.dskin .ivhome .row1{gap:24px; margin-top:40px; height:565px; align-items:stretch;}
+body.dskin .ivhome .map.hasmap{position:relative; overflow:hidden; padding:0; background:#F2F2F0; display:block; flex:1 1 auto; min-width:0; height:auto; min-height:220px;}
 body.dskin .ivhome .map.hasmap .rvmap{position:absolute; inset:0; width:100%; height:100%; display:block;}
-body.dskin .ivhome .map.hasmap .cap{position:absolute; left:24px; bottom:18px; font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); background:#F2F2F0; padding:2px 8px; border-radius:4px; left:16px;}
-body.dskin .ivhome .map.hasmap{min-height:220px;}
-@media (max-width:699px){
+body.dskin .ivhome .map.hasmap .cap{position:absolute; left:24px; bottom:24px; font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); background:#F2F2F0; padding:2px 8px; border-radius:4px;}
+body.dskin .ivhome .kfc{flex:0 0 408px; width:408px; box-sizing:border-box; background:#0C0C0C; border:0; color:var(--pane); padding:32px; display:flex; flex-direction:column; gap:0;}
+body.dskin .ivhome .kfc h3{font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:0 0 16px;}
+body.dskin .ivhome .kfc .kfg{display:flex; flex-direction:column; gap:0; flex:1;}
+body.dskin .ivhome .kfc .kfg > div{display:flex; flex-direction:column; gap:2px; padding:0 0 14px; margin:0 0 14px; border-bottom:1px solid rgba(242,242,240,.16);}
+body.dskin .ivhome .kfc .kfg > div:last-child{border-bottom:0; margin-bottom:0;}
+body.dskin .ivhome .kfc .kfg span{font:400 14px/1.45 var(--sans); color:var(--pane);}
+body.dskin .ivhome .kfc .kfg b{font:500 52px/1.05 var(--sans); letter-spacing:-.02em; color:#fff; display:flex; align-items:baseline; gap:8px; white-space:nowrap;}
+body.dskin .ivhome .kfc .kfg b i{font:400 12px/16px var(--mono); letter-spacing:.06em; font-style:normal; color:var(--muted);}
+body.dskin .ivhome .kfc .src{font:400 14px/1.45 var(--sans); color:var(--muted);}
+body.dskin .ivhome .grp{background:none; border:0; border-radius:0; padding:0; margin-top:56px; gap:0;}
+body.dskin .ivhome .grp .hd{align-items:flex-end; margin-bottom:24px;}
+body.dskin .ivhome .grp .hd > div > span{display:block; font:400 16px/1.5 var(--sans); color:var(--grey); margin-top:12px;}
+body.dskin .ivhome .grp .hd .btn2s{background:var(--sun); border-color:var(--sun); color:var(--ink); height:44px; padding:0 24px; border-radius:999px; font:500 16px var(--sans); display:inline-flex; align-items:center; white-space:nowrap;}
+body.dskin .ivhome .ivlist{background:#fff; border:1px solid var(--line); border-radius:14px; padding:8px 32px;}
+body.dskin .ivhome .ir{background:none; border:0; border-top:1px solid var(--line); border-radius:0; padding:24px 0 24px 36px; position:relative; gap:16px;}
+body.dskin .ivhome .ivlist > .ir:first-child, body.dskin .ivhome .ir.isopen + .ir{border-top-color:transparent;}
+body.dskin .ivhome .ir::before{content:""; position:absolute; left:0; top:50%; width:20px; height:20px; margin-top:-10px;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9.25' stroke='%230C0C0C' stroke-width='1.5'/%3E%3Cpath d='M6.5 10.2l2.4 2.4 4.6-5' stroke='%230C0C0C' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat;}
+body.dskin .ivhome .ir:has(.ivchip.grey)::before, body.dskin .ivhome .ir:has(.ivchip.work)::before{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='none'%3E%3Ccircle cx='10' cy='10' r='9.25' stroke='%230C0C0C' stroke-width='1.2' stroke-linecap='round' stroke-dasharray='0.01 2.6'/%3E%3C/svg%3E");}
+body.dskin .ivhome .ir .m{flex:1 1 auto; min-width:0;}
+body.dskin .ivhome .ir .m .n{gap:12px; flex-wrap:wrap;}
+body.dskin .ivhome .ir .m .n .nm{font:500 16px/1.5 var(--sans);}
+body.dskin .ivhome .ir .m > span:last-child{font:400 14px/1.45 var(--sans); color:var(--grey); margin-top:4px;}
+body.dskin .ivhome .ir .pg{flex:0 0 208px; min-width:0; gap:12px; font:400 12px/16px var(--mono); letter-spacing:.03em; justify-content:flex-end;}
+body.dskin .ivhome .ir .pg i{flex:0 0 160px; height:4px; border-radius:2px; background:var(--line);}
+body.dskin .ivhome .ir .pg i b{background:var(--ground);}
+body.dskin .ivhome .ir .ac{gap:16px; padding-left:8px;}
+body.dskin .ivhome .ir .ac > *{font:500 14px/1.45 var(--sans); text-decoration:none;}
+body.dskin .ivhome .ir.isopen::after{content:""; position:absolute; inset:4px -16px; border:1px solid var(--open); border-radius:8px; pointer-events:none;}
+body.dskin .ivhome .ivopenlab{font:400 12px/16px var(--mono); letter-spacing:.06em; color:var(--open); text-decoration:none;}
+@media (max-width:1199px){
+  body.dskin .ivhome .ivsh h2, body.dskin .ivhome .grp .hd h2{font-size:clamp(40px, 5.4vw, 72px);}
+  body.dskin .ivhome .row1{height:480px;}
+  body.dskin .ivhome .kfc{flex-basis:340px; width:340px; padding:24px;}
+  body.dskin .ivhome .kfc .kfg b{font-size:40px;}
+  body.dskin .ivhome .kfc .kfg > div{padding-bottom:14px; margin-bottom:14px;}
+}
+@media (max-width:999px){
   body.dskin .ivhome .row1{flex-direction:column; height:auto;}
-  body.dskin .ivhome .kfc{width:auto;}
-  body.dskin .ivhome .map.hasmap{height:220px; flex:none; width:100%; align-self:stretch; box-sizing:border-box;}
+  body.dskin .ivhome .map.hasmap{height:320px; flex:none; width:100%; box-sizing:border-box;}
+  body.dskin .ivhome .kfc{flex:none; width:auto;}
+  body.dskin .ivhome .ir{flex-wrap:wrap;}
+  body.dskin .ivhome .ir .m{flex-basis:100%;}
+  body.dskin .ivhome .ir .pg{justify-content:flex-start;}
+}
+@media (max-width:699px){
+  body.dskin .ivhome .map.hasmap{height:240px;}
+  body.dskin .ivhome .ivlist{padding:4px 20px;}
+  body.dskin .ivhome .grp .hd{flex-direction:column; align-items:flex-start; gap:16px;}
 }
 
+/* the status control on a row: the chip with a chevron opens a list box (Daniel 08: radius 12, padding 6, rows 8 / 12). A popover (radius 18, padding 24) says what the change does. */
+body.dskin .ivhome .ivstw{position:relative; display:inline-flex;}
+body.dskin .ivhome .ivst{display:inline-flex; align-items:center; gap:6px; border:0; border-radius:4px; padding:0 6px 0 0; background:none; color:var(--ink); line-height:1;}
+body.dskin .ivhome .ivst.btn{cursor:pointer;}
+body.dskin .ivhome .ivst.btn:hover, body.dskin .ivhome .ivst.btn[aria-expanded="true"]{background:var(--pane);}
+body.dskin .ivhome .ivst.btn:focus-visible{outline:2px solid var(--open); outline-offset:2px;}
+body.dskin .ivhome .ivst.off{color:var(--muted);}
+body.dskin .ivhome .ivst .cv{flex:none;}
+body.dskin .ivhome .ir:has(.ivstmenu), body.dskin .ivhome .ir:has(.ivstpop){z-index:46;}
+body.dskin .ivhome .ivstmenu, body.dskin .ivhome .ivstpop{position:absolute; left:0; top:calc(100% + 8px); z-index:46; background:#0C0C0C; color:#F2F2F0; box-shadow:var(--zpop); display:flex; flex-direction:column; text-align:left; cursor:default;}
+body.dskin .ivhome .ivstmenu{width:320px; border-radius:12px; padding:6px;}
+body.dskin .ivhome .ivstmenu .lb, body.dskin .ivhome .ivstpop .lb{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#A3A19C;}
+body.dskin .ivhome .ivstmenu .lb{padding:10px 12px 4px;}
+body.dskin .ivhome .ivstmenu .o{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; padding:8px 12px; border-radius:8px; color:#F2F2F0; text-align:left; width:100%;}
+body.dskin .ivhome .ivstmenu .o:hover, body.dskin .ivhome .ivstmenu .o:focus-visible{background:#37393B; outline:0;}
+body.dskin .ivhome .ivstmenu .o span{display:flex; flex-direction:column; gap:2px;}
+body.dskin .ivhome .ivstmenu .o b{font:400 14px/1.45 var(--sans); color:#F2F2F0;}
+body.dskin .ivhome .ivstmenu .o em{font:400 14px/1.45 var(--sans); font-style:normal; color:#A3A19C;}
+body.dskin .ivhome .ivstmenu .o svg{flex:none; margin-top:3px;}
+body.dskin .ivhome .ivstpop{width:380px; border-radius:18px; padding:24px; gap:12px;}
+body.dskin .ivhome .ivstpop b{font:500 16px/1.5 var(--sans); color:#F2F2F0;}
+body.dskin .ivhome .ivstpop .tx{font:400 14px/1.45 var(--sans); color:#A3A19C;}
+body.dskin .ivhome .ivstpop .bt{display:flex; gap:8px; margin-top:8px;}
+body.dskin .ivhome .ivstpop button{height:36px; padding:0 16px; border-radius:999px; font:500 14px var(--sans);}
+body.dskin .ivhome .ivstpop .go{background:var(--sun); color:var(--ink);}
+body.dskin .ivhome .ivstpop .no{border:1px solid rgba(242,242,240,.32); color:#F2F2F0;}
+body.dskin .ivhome .ivstpop button:focus-visible{outline:2px solid var(--open); outline-offset:2px;}
+body.dskin .ivhome .ivlist, body.dskin .ivhome .grp{overflow:visible;}
+@media (max-width:699px){ body.dskin .ivhome .ivstmenu, body.dskin .ivhome .ivstpop{width:min(320px, calc(100vw - 96px));} }
 
 /* ---------- 8 December (Michael): scenario chooser on the log-in panel ---------- */
 body.dskin .dlogin .dl-sc{display:flex; flex-direction:column; gap:8px; padding-bottom:24px; border-bottom:1px solid rgba(242,242,240,.16);}
@@ -2533,6 +2598,46 @@ body.dskin .dlogin .dl-sc p{font-size:14px; line-height:1.45; color:var(--muted)
 }
 /* the first-time scenario's empty tile on city home ("Nothing here yet") was still V3.5's bold */
 body.dskin .lsec .tile .big{font-weight:500; letter-spacing:-.01em;}
+
+
+/* ================================================================== eighteenth pass, 8 December 2026: Daniel's updated component list ("Components", Figma 335:39756)
+   01 Colour: Monitor's accent is the ground, #547400, with white text (was #75A300 with Rich Black).
+   08 Tooltips and popovers: tooltip 312 wide, shown on hover after 400 ms. Menu (picks an action): radius 18, padding 8, rows radius 12 with 12 / 16.
+      Listbox (picks a value) stays radius 12, padding 6, rows 8 / 12. Popover stays radius 18, padding 24.
+   Log-in: "Forgot password?" in Medium. */
+body.dskin[data-app="monitor"]{--accent:#547400; --onaccent:#FFFFFF;}
+body.dskin .helpbox, body.dskin .nudge{width:312px; box-sizing:border-box;}
+@media (max-width:699px){ body.dskin .nudge, body.dskin .helpbox{width:min(312px, calc(100vw - 48px));} }
+@keyframes dhelp-in{from{opacity:0;} to{opacity:1;}}
+body.dskin .helpbox{opacity:0; animation:dhelp-in .12s ease-out .1s forwards;}
+body.dskin .mdlm, body.dskin .ivmenu, body.dskin .dotmenu{border-radius:18px; padding:8px;}
+body.dskin .mdlm .mi, body.dskin .ivmenu .it, body.dskin .dotmenu .mi{padding:12px 16px; border-radius:12px;}
+body.dskin .mdlm .mi b, body.dskin .ivmenu .it b, body.dskin .dotmenu .mi{font:400 16px/1.5 var(--sans); color:#F2F2F0;}
+body.dskin .mdlm .mi span, body.dskin .ivmenu .it span, body.dskin .dotmenu .mi span{font:400 14px/1.45 var(--sans); color:#A3A19C;}
+body.dskin .dlogin label .dl-row span:last-child{font-weight:500;}
+body.dskin .dlogin .dl-sc .dl-row span.dl-proto{font-weight:400;}
+
+
+/* ---------- 8 December: Inventory Overview keeps the prototype's charts, set after Daniel's guidelines ("prototype graph layouts", Figma 335:47820):
+   pill labels under figures, the "since" figures as a card of their own, 26 px squares in the completeness matrix, a stippled key for the parts not estimated ---------- */
+body.dskin svg .dv-pill{fill:var(--dvg); fill-opacity:.14;} body.dskin svg .dv-pill2{fill:#0C0C0C; fill-opacity:.07;}
+body.dskin .ivsec > div:has(> .dv-two){background:none; border:0; padding:0; border-radius:0; box-shadow:none;}
+body.dskin .dv-two{display:grid; grid-template-columns:minmax(0, 1fr) 360px; gap:24px; align-items:stretch;}
+body.dskin .dv-two > svg.ch{background:#fff; border:1px solid var(--line); border-radius:14px; padding:32px; box-sizing:border-box; width:100%; height:auto;}
+body.dskin .dv-aside{background:#fff; border:1px solid var(--line); border-radius:14px; padding:32px; display:flex; flex-direction:column; gap:8px;}
+body.dskin .dv-aside .l{font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey);}
+body.dskin .dv-aside b{font:500 52px/1.1 var(--sans); letter-spacing:-.02em; color:var(--ink); display:flex; align-items:baseline; gap:8px; white-space:nowrap;}
+body.dskin .dv-aside b i{font:400 12px/16px var(--mono); letter-spacing:.06em; font-style:normal; color:var(--grey);}
+body.dskin .dv-aside .s{font:400 14px/1.45 var(--sans); color:var(--grey);}
+body.dskin .dv-aside p{font:400 16px/1.5 var(--sans); color:var(--ink); margin-top:8px;}
+@media (max-width:999px){ body.dskin .dv-two{grid-template-columns:1fr;} body.dskin .dv-aside b{font-size:40px;} }
+body.dskin .ivtop .sx .lg .ne{display:flex; align-items:center; gap:12px;}
+body.dskin .ivtop .sx .lg .ne::before{content:""; flex:none; width:12px; height:12px; border-radius:50%; box-sizing:border-box; border:1px dotted var(--ink);}
+
+/* 8 December: the Working chip had two edges, the skin's solid line and V3.5's dashed frame with round corners. Now one stippled edge, as "still to come" is drawn elsewhere (Daniel 09). */
+body.dskin .ivchip.work{border-color:transparent;}
+body.dskin .ivchip.work svg rect{rx:2px; ry:2px; stroke:var(--ink); stroke-width:1px; stroke-linecap:round; stroke-dasharray:.01 2.6;}
+body.dskin .ivhome .ivchip.grey{border-style:dotted; border-color:var(--ink); color:var(--ink);}
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -2547,7 +2652,7 @@ body.dskin .lsec .tile .big{font-weight:500; letter-spacing:-.01em;}
    it moves the top bar and the tabs into the top area, puts the rest of the page on the pane, and adds the city,
    the app switch label and the user's name to the row. The Summary for decision makers is left as it is. */
 (function () {
-  const SYM = {"report": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9995C44 35.0452 35.0457 43.9995 24 43.9995C12.9543 43.9995 4 35.0452 4 23.9995C4 12.9538 12.9543 3.99951 24 3.99951C35.0457 3.99951 44 12.9538 44 23.9995Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M4.09961 26.0005H43.8996\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M6.85938 32.0005H6.86152M41.1394 32.0005H41.1372M9.7139 32.0005H9.71819M12.5706 32.0005H12.5749M15.4272 32.0005H15.4315M18.2839 32.0005H18.2882M21.1406 32.0005H21.1449M23.9972 32.0005H24.0015M26.8539 32.0005H26.8582M29.7106 32.0005H29.7149M32.5672 32.0005H32.5715M35.4239 32.0005H35.4282M38.2806 32.0005H38.2849\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M10.9199 38.0005H10.9221M37.0799 38.0005H37.0778M13.8244 38.0005H13.8287M16.7311 38.0005H16.7354M19.6378 38.0005H19.6421M22.5444 38.0005H22.5487M25.4511 38.0005H25.4554M28.3578 38.0005H28.3621M31.2644 38.0005H31.2687M34.1711 38.0005H34.1754\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 11.0005L29.2008 19.6005H18.8008L24.0008 11.0005Z\" fill=\"white\"/></svg>", "inventory": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9994C44 35.0451 35.0457 43.9994 24 43.9994C12.9543 43.9994 4 35.0451 4 23.9994C4 12.9537 12.9543 3.99944 24 3.99944C35.0457 3.99944 44 12.9537 44 23.9994Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 17.1992L24 12.1992L35 17.1992L24 22.1992L13 17.1992Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 23.5999L13.002 23.6008M24 28.5999L23.998 28.599M15.748 24.849L15.752 24.8508M18.498 26.099L18.502 26.1008M21.248 27.349L21.252 27.3508\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 28.5999L24.002 28.599M35 23.5999L34.998 23.6008M26.748 27.3508L26.752 27.349M29.498 26.1008L29.502 26.099M32.248 24.8508L32.252 24.849\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 30L13.002 30.0009M24 35L23.998 34.9991M15.748 31.2491L15.752 31.2509M18.498 32.4991L18.502 32.5009M21.248 33.7491L21.252 33.7509\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 35L24.002 34.9991M35 30L34.998 30.0009M26.748 33.7509L26.752 33.7491M29.498 32.5009L29.502 32.4991M32.248 31.2509L32.252 31.2491\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "monitor": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"10\" stroke=\"white\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 3.13\"/><path d=\"M24 23.9999L38.14 9.85986\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M12.6633 17.2865C14.2097 17.2865 15.4633 16.0329 15.4633 14.4865C15.4633 12.9401 14.2097 11.6865 12.6633 11.6865C11.1169 11.6865 9.86328 12.9401 9.86328 14.4865C9.86328 16.0329 11.1169 17.2865 12.6633 17.2865Z\" fill=\"white\"/></svg>", "knowledge": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M28 24C28 29.2467 23.7467 33.5 18.5 33.5C13.2533 33.5 9 29.2467 9 24C9 18.7533 13.2533 14.5 18.5 14.5C23.7467 14.5 28 18.7533 28 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"29.5\" cy=\"24\" r=\"9.5\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 4.97\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M16.4004 25.5C17.2288 25.5 17.9004 24.8284 17.9004 24C17.9004 23.1716 17.2288 22.5 16.4004 22.5C15.572 22.5 14.9004 23.1716 14.9004 24C14.9004 24.8284 15.572 25.5 16.4004 25.5Z\" fill=\"white\"/></svg>", "ds": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"16\" stroke=\"#006DFF\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7.42\" ry=\"15.71\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.35\"/><ellipse cx=\"24\" cy=\"24\" rx=\"14.4\" ry=\"7.85\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.24\"/><circle cx=\"24\" cy=\"24\" r=\"2.56\" fill=\"#006DFF\"/></svg>", "grid": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"1\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/></svg>", "chevron": "<svg class=\"chev\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 5.5L8 10.5L13 5.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "plan": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><path d=\"M14 27.5H18V23.5H22\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M22 23.5V23.4938M30 15.5H29.9938M22 19.5062V19.5H22.0062M25.9938 19.5H26V19.4938M26 15.5062V15.5H26.0062\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"22\" cy=\"23.5\" r=\"1.6\" fill=\"white\"/></svg>", "risk": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><path d=\"M13 19C14.125 17 16.375 17 17.5 19C18.625 21 20.875 21 22 19C23.125 17 25.375 17 26.5 19C27.625 21 29.875 21 31 19\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 25C14.125 23 16.375 23 17.5 25C18.625 27 20.875 27 22 25C23.125 23 25.375 23 26.5 25C27.625 27 29.875 27 31 25\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.6\" stroke=\"white\"/></svg>"}; window.DEMO_SYM = SYM;
+  const SYM = {"report": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9995C44 35.0452 35.0457 43.9995 24 43.9995C12.9543 43.9995 4 35.0452 4 23.9995C4 12.9538 12.9543 3.99951 24 3.99951C35.0457 3.99951 44 12.9538 44 23.9995Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M4.09961 26.0005H43.8996\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M6.85938 32.0005H6.86152M41.1394 32.0005H41.1372M9.7139 32.0005H9.71819M12.5706 32.0005H12.5749M15.4272 32.0005H15.4315M18.2839 32.0005H18.2882M21.1406 32.0005H21.1449M23.9972 32.0005H24.0015M26.8539 32.0005H26.8582M29.7106 32.0005H29.7149M32.5672 32.0005H32.5715M35.4239 32.0005H35.4282M38.2806 32.0005H38.2849\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M10.9199 38.0005H10.9221M37.0799 38.0005H37.0778M13.8244 38.0005H13.8287M16.7311 38.0005H16.7354M19.6378 38.0005H19.6421M22.5444 38.0005H22.5487M25.4511 38.0005H25.4554M28.3578 38.0005H28.3621M31.2644 38.0005H31.2687M34.1711 38.0005H34.1754\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 11.0005L29.2008 19.6005H18.8008L24.0008 11.0005Z\" fill=\"white\"/></svg>", "inventory": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 23.9994C44 35.0451 35.0457 43.9994 24 43.9994C12.9543 43.9994 4 35.0451 4 23.9994C4 12.9537 12.9543 3.99944 24 3.99944C35.0457 3.99944 44 12.9537 44 23.9994Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 17.1992L24 12.1992L35 17.1992L24 22.1992L13 17.1992Z\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 23.5999L13.002 23.6008M24 28.5999L23.998 28.599M15.748 24.849L15.752 24.8508M18.498 26.099L18.502 26.1008M21.248 27.349L21.252 27.3508\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 28.5999L24.002 28.599M35 23.5999L34.998 23.6008M26.748 27.3508L26.752 27.349M29.498 26.1008L29.502 26.099M32.248 24.8508L32.252 24.849\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M13 30L13.002 30.0009M24 35L23.998 34.9991M15.748 31.2491L15.752 31.2509M18.498 32.4991L18.502 32.5009M21.248 33.7491L21.252 33.7509\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24 35L24.002 34.9991M35 30L34.998 30.0009M26.748 33.7509L26.752 33.7491M29.498 32.5009L29.502 32.4991M32.248 31.2509L32.252 31.2491\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "monitor": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"10\" stroke=\"white\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 3.13\"/><path d=\"M24 23.9999L38.14 9.85986\" stroke-width=\"1.53333\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M12.6633 17.2865C14.2097 17.2865 15.4633 16.0329 15.4633 14.4865C15.4633 12.9401 14.2097 11.6865 12.6633 11.6865C11.1169 11.6865 9.86328 12.9401 9.86328 14.4865C9.86328 16.0329 11.1169 17.2865 12.6633 17.2865Z\" fill=\"white\"/></svg>", "knowledge": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M44 24C44 35.0457 35.0457 44 24 44C12.9543 44 4 35.0457 4 24C4 12.9543 12.9543 4 24 4C35.0457 4 44 12.9543 44 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M28 24C28 29.2467 23.7467 33.5 18.5 33.5C13.2533 33.5 9 29.2467 9 24C9 18.7533 13.2533 14.5 18.5 14.5C23.7467 14.5 28 18.7533 28 24Z\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"29.5\" cy=\"24\" r=\"9.5\" stroke=\"white\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 4.97\"/><path d=\"M24.0008 26.1998C25.2158 26.1998 26.2008 25.2148 26.2008 23.9998C26.2008 22.7848 25.2158 21.7998 24.0008 21.7998C22.7858 21.7998 21.8008 22.7848 21.8008 23.9998C21.8008 25.2148 22.7858 26.1998 24.0008 26.1998Z\" fill=\"white\"/><path d=\"M16.4004 25.5C17.2288 25.5 17.9004 24.8284 17.9004 24C17.9004 23.1716 17.2288 22.5 16.4004 22.5C15.572 22.5 14.9004 23.1716 14.9004 24C14.9004 24.8284 15.572 25.5 16.4004 25.5Z\" fill=\"white\"/></svg>", "ds": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"16\" stroke=\"#006DFF\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7.42\" ry=\"15.71\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.35\"/><ellipse cx=\"24\" cy=\"24\" rx=\"14.4\" ry=\"7.85\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.24\"/><circle cx=\"24\" cy=\"24\" r=\"2.56\" fill=\"#006DFF\"/></svg>", "grid": "<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect x=\"1\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"1\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"1\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\" rx=\"1.5\" fill=\"white\"/></svg>", "chevron": "<svg class=\"chev\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M3 5.5L8 10.5L13 5.5\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/></svg>", "plan": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><path d=\"M14 27.5H18V23.5H22\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><path d=\"M22 23.5V23.4938M30 15.5H29.9938M22 19.5062V19.5H22.0062M25.9938 19.5H26V19.4938M26 15.5062V15.5H26.0062\" stroke-width=\"1.53\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke=\"white\"/><circle cx=\"22\" cy=\"23.5\" r=\"1.6\" fill=\"white\"/></svg>", "risk": "<svg width=\"44\" height=\"44\" viewBox=\"6 6 32 32\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx=\"22\" cy=\"22\" r=\"13.33\" stroke-width=\"1.53\" stroke=\"white\"/><g transform=\"translate(22 22) scale(0.68711) translate(-85.0007 -65.0002)\" stroke=\"white\" stroke-width=\"2.227\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M71.5 60.5C73.1877 57.5 76.5627 57.5 78.25 60.5C79.9377 63.5 83.3127 63.5 85 60.5C86.6877 57.5 90.0627 57.5 91.75 60.5C93.4377 63.5 96.8127 63.5 98.5 60.5\"/><path d=\"M71.5 69.5C71.7493 69.0568 72.0355 68.6791 72.3476 68.3668M78.25 69.5C78.4993 69.9432 78.7855 70.3209 79.0976 70.6332M85 69.5C85.2493 69.0568 85.5355 68.6791 85.8476 68.3668M91.75 69.5C91.9993 69.9432 92.2855 70.3209 92.5976 70.6332M74.875 67.25C75.7667 67.25 76.6584 67.6222 77.4025 68.3668M81.625 71.75C82.5167 71.75 83.4084 71.3778 84.1525 70.6332M88.375 67.25C89.2667 67.25 90.1584 67.6222 90.9025 68.3668M95.125 71.75C96.0167 71.75 96.9084 71.3778 97.6525 70.6332\"/></g></svg>"}; window.DEMO_SYM = SYM;
   const NAME = { report: 'Report', inventory: 'Inventory', monitor: 'Monitor', knowledge: 'Knowledge', ds: 'Digital Service' };
   const appOf = h => (h.startsWith('#/sec/') || ['#/report', '#/review', '#/submitted'].includes(h)) ? 'report'
     : h.startsWith('#/inventory') ? 'inventory' : (h.startsWith('#/monitor') || h.startsWith('#/cities')) ? 'monitor'
@@ -8137,6 +8242,9 @@ render();
     const top = Math.max(o.base.total, o.t23, o.t25, o.tot, T ? T.t2030.total : 0, T ? T.t2035.total : 0), fits = top <= 1800000, step = fits ? 500000 : chartNice(top / 3);
     const Y = fits ? v => 380 - v / 1e6 * 200 : v => 380 - Math.max(0, v) / (3 * step) * 300;
     let s = '', pl = '';
+    /* Daniel 09, pill label: mono 10 in a full pill under a figure. The app colour at 14% for reported data, ink at 7% for targets */
+    const pill = (cx, top, txt, cls) => { const w = String(txt).length * 6.3 + 16; return R(cx - w / 2, top - 3, w, 17, cls || 'dv-pill', 8.5) + mono(tx(cx, top, 10, 400, txt, { a: 'c', f: '#0C0C0C' })); };
+    const pillL = (x, top, txt, cls) => { const w = String(txt).length * 6.3 + 16; return pill(x + w / 2, top, txt, cls); };
     [0, step, 2 * step, 3 * step].forEach(v => { s += R(70, Y(v), T ? 1170 : 570, 1, v ? 'dv-tr' : 'dv-ax') + mono(tx(62, Y(v) - 6, 10, 400, fmt(v), { a: 'r', f: '#5F5E5A' })); });
     [[2019, 400, '#0C0C0C'], [2023, 400, '#0C0C0C'], [2024, 400, '#5F5E5A'], [2025, 400, '#0C0C0C'], [2026, 500, '#0C0C0C']].concat(T ? [[2030, 400, '#0C0C0C'], [2035, 400, '#0C0C0C']] : [])
       .forEach(([y, w, c]) => { s += tx(X(y), 392, 12, w, y, { a: 'c', f: c }); });
@@ -8153,16 +8261,23 @@ render();
       pl += C(X(2019), Y(o.base.total), 6, 'dv-t') + C(X(2023), Y(t23), 6, 'dv-st dv-cardfill') + C(X(2025), Y(t25), 6, 'dv-f') + C(X(2026), Y(o.tot), 8, 'dv-f')
         + `<line class="dv-gap" x1="${r2(X(2024))}" y1="${r2(Y(3 * step))}" x2="${r2(X(2024))}" y2="${r2(Y(0))}"/>`;
     }
-    s += tx(X(2019), Y(o.base.total) - 54, 14, 500, fmt(o.base.total), { a: 'c' }) + mono(tx(X(2019), Y(o.base.total) - 33, 10, 400, 'base year', { a: 'c', f: '#5F5E5A' }))
+    s += tx(X(2019), Y(o.base.total) - 54, 14, 500, fmt(o.base.total), { a: 'c' }) + pill(X(2019), Y(o.base.total) - 34, 'base year')
       + tx(X(2023), Y(t23) - 36, 14, 500, fmt(t23), { a: 'c' })
       + tx(X(2025) - 40, Y(t25) - 36, 14, 500, fmt(t25), { a: 'c' })
-      + tx(X(2026), Y(o.tot) - 56, 18, 500, fmt(o.tot), { a: 'c' }) + mono(tx(X(2026), Y(o.tot) - 33, 10, 400, `${cut}%`, { a: 'c', f: '#5F5E5A' }));
+      + tx(X(2026), Y(o.tot) - 56, 18, 500, fmt(o.tot), { a: 'c' }) + pill(X(2026), Y(o.tot) - 34, `${cut}%`);
     if (T) {
-      s += tx(X(2030) + 16, Y(T.t2030.total) - 18, 14, 500, fmt(T.t2030.total)) + mono(tx(X(2030) + 16, Y(T.t2030.total) + 3, 10, 400, `target −${T.t2030.pct}%`, { f: '#5F5E5A' }))
-        + tx(X(2035), Y(T.t2035.total) - 54, 14, 500, fmt(T.t2035.total), { a: 'c' }) + mono(tx(X(2035), Y(T.t2035.total) - 33, 10, 400, `target −${T.t2035.pct}%`, { a: 'c', f: '#5F5E5A' }));
+      s += tx(X(2030) + 16, Y(T.t2030.total) - 18, 14, 500, fmt(T.t2030.total)) + pillL(X(2030) + 16, Y(T.t2030.total) + 3, `target −${T.t2030.pct}%`, 'dv-pill2')
+        + tx(X(2035), Y(T.t2035.total) - 54, 14, 500, fmt(T.t2035.total), { a: 'c' }) + pill(X(2035), Y(T.t2035.total) - 34, `target −${T.t2035.pct}%`, 'dv-pill2');
       const bx = X(2030) - 34, y0 = Y(o.tot), y1 = Y(T.t2030.total);
       if (T.toGo > 0) pl += `<path class="dv-brk" d="M${r2(X(2026) + 14)} ${r2(y0)}H${r2(bx + 5)}M${r2(bx)} ${r2(y0)}V${r2(y1)}M${r2(bx - 5)} ${r2(y1)}H${r2(bx + 24)}"/>`;
       if (T.toGo > 0) s += tx(bx - 12, y1 + 14, 14, 500, `${fmt(T.toGo)} t to go`, { a: 'r' }) + mono(tx(bx - 12, y1 + 35, 10, 400, `from the ${T.invYear} level`, { a: 'r', f: '#5F5E5A' }));
+    }
+    if (!T && o.aside) {
+      /* Inventory: the chart and the "since" figures are two cards (Daniel, "Inventory / Overview - prototype graph layouts", Figma 335:47820) */
+      const a = [...o.aside.matchAll(/>([^<>]+)<\/text>/g)].map(m => m[1]);
+      const fig = (a[1] || '').replace(/\s*tCO₂e$/, '');
+      return `<div class="dv-two">${svgc(680, 420, s + chartClip(0, 0, 680, 400, pl)).replace('class="ch"', 'class="ch dv"')}`
+        + `<div class="dv-aside"><span class="l">${a[0] || ''}</span><b>${fig}<i>tCO₂e</i></b><span class="s">${a[2] || ''}</span><p>${[a[3], a[4]].filter(Boolean).join(' ')}</p></div></div>`;
     }
     return svgc(1280, 420, s + chartClip(0, 0, 1280, 400, pl) + (o.aside || '')).replace('class="ch"', 'class="ch dv"');
   };
@@ -8199,32 +8314,34 @@ render();
   window.chartMatrix = function (o) {
     let s = '', y = 58;
     const idx = o.only || o.cols.map((_, i) => i);
-    const cell = (x, yy, c) => c === 'E' ? R(x, yy, 20, 20, 'dv-f', 4)
-      : c === 'N' ? R(x + .5, yy + .5, 19, 19, 'dv-st', 4) + mono(tx(x + 10, yy + 5.5, 8, 500, 'NE', { a: 'c' }))
-      : c === 'O' ? R(x + .5, yy + .5, 19, 19, 'dv-hair', 4) + mono(tx(x + 10, yy + 5.5, 8, 500, 'NO', { a: 'c', f: '#5F5E5A' }))
-      : R(x + 8, yy + 10, 4, 1, 'dv-gd');
+    const cell = (x, yy, c) => c === 'E' ? R(x, yy, 26, 26, 'dv-f', 5)
+      : c === 'N' ? R(x + .5, yy + .5, 25, 25, 'dv-st', 5) + mono(tx(x + 13, yy + 8, 9, 500, 'NE', { a: 'c' }))
+      : c === 'O' ? R(x + .5, yy + .5, 25, 25, 'dv-hair', 5) + mono(tx(x + 13, yy + 8, 9, 500, 'NO', { a: 'c', f: '#5F5E5A' }))
+      : R(x + 11, yy + 13, 4, 1, 'dv-gd');
     idx.forEach((ci2, i) => {
       const [t, st] = o.cols[ci2], x = 250 + i * 180;
-      s += tx(x, 0, 13, 500, t) + mono(tx(x, 19, 10, 400, st, { f: '#5F5E5A' })) + mono(tx(x, 37, 10, 400, 'direct', { f: '#5F5E5A' })) + mono(tx(x + 44, 37, 10, 400, 'grid', { f: '#5F5E5A' }))
-        + tx(x, 588, 22, 500, `${o.est[ci2]} of ${o.parts}`) + mono(tx(x, 617, 10, 400, 'estimated', { f: '#5F5E5A' }));
+      s += tx(x, 0, 13, 500, t) + mono(tx(x, 19, 10, 400, st, { f: '#5F5E5A' })) + mono(tx(x, 37, 10, 400, 'direct', { f: '#5F5E5A' })) + mono(tx(x + 48, 37, 10, 400, 'grid', { f: '#5F5E5A' }))
     });
     o.matrix.forEach(([g, items], gi) => {
       if (gi) y += 1;
-      s += tx(0, y, 13, 500, g); y += 25;
+      s += tx(0, y, 13, 500, g); y += 27;
       items.forEach(([nm, code]) => {
-        s += tx(14, y, 13, 400, esc(nm));
+        s += tx(14, y + 3, 13, 400, esc(nm));
         const pairs = code.split(' ');
         idx.forEach((ci2, i) => {
-          const pair = pairs[ci2], x = 250 + i * 180, g2 = cell(x, y - 3, pair[0]) + cell(x + 28, y - 3, pair[1]), r = o.link && ci2 === o.cols.length - 1 ? o.link(nm, g) : null;
-          s += r ? `<a href="${r}" class="mxl" aria-label="${esc(nm)}: open its sector page"><rect x="${x - 4}" y="${y - 7}" width="56" height="28" fill="transparent"/>${g2}</a>` : g2;
+          const pair = pairs[ci2], x = 250 + i * 180, g2 = cell(x, y - 3, pair[0]) + cell(x + 32, y - 3, pair[1]), r = o.link && ci2 === o.cols.length - 1 ? o.link(nm, g) : null;
+          s += r ? `<a href="${r}" class="mxl" aria-label="${esc(nm)}: open its sector page"><rect x="${x - 4}" y="${y - 7}" width="66" height="34" fill="transparent"/>${g2}</a>` : g2;
         });
-        y += 26;
+        y += 32;
       });
     });
-    s += cell(900, 54, 'E') + tx(932, 56, 13, 400, 'Estimated') + cell(900, 88, 'N') + tx(932, 90, 13, 400, 'Not estimated (NE)')
-      + cell(900, 122, '-') + tx(932, 124, 13, 400, 'Not part of this sector');
-    return `<div style="position:relative;">${svgc(1280, 610, s).replace('class="ch"', 'class="ch dv"')}
-    <span style="position:absolute; left:${900 / 12.8}%; top:${166 / 6.1}%; width:min(330px, ${380 / 12.8}%); font-size:12px; line-height:17px; color:#666;">Direct = emissions within the city boundary. Grid = emissions from grid-supplied energy used in the city. IPPU and AFOLU are optional for GCoM, but they complete the picture.</span></div>`;
+    const yt = y + 14;
+    idx.forEach((ci2, i) => { const x = 250 + i * 180; s += tx(x, yt, 22, 500, `${o.est[ci2]} of ${o.parts}`) + mono(tx(x, yt + 29, 10, 400, 'estimated', { f: '#5F5E5A' })); });
+    const H = yt + 52;
+    s += cell(900, 54, 'E') + tx(938, 60, 13, 400, 'Estimated') + cell(900, 92, 'N') + tx(938, 98, 13, 400, 'Not estimated (NE)')
+      + cell(900, 130, '-') + tx(938, 136, 13, 400, 'Not part of this sector');
+    return `<div style="position:relative;">${svgc(1280, H, s).replace('class="ch"', 'class="ch dv"')}
+    <span style="position:absolute; left:${900 / 12.8}%; top:${180 / H * 100}%; width:min(330px, ${380 / 12.8}%); font-size:12px; line-height:17px; color:#666;">Direct = emissions within the city boundary. Grid = emissions from grid-supplied energy used in the city. IPPU and AFOLU are optional for GCoM, but they complete the picture.</span></div>`;
   };
 })();
 
@@ -8243,35 +8360,99 @@ render();
       <span class="pst"><span class="pl">${a}</span><span class="pl">${b}</span></span></span></button>`;
     }).join('')}</nav>`;
   };
-  const T = 'font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing=".7"';
-  const MAP = `<svg class="rvmap" viewBox="0 0 728 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
-    <rect width="728" height="280" fill="#F2F2F0"/>
-    <path d="M250 90L310 45L390 60L450 35L510 95L495 150L550 206L505 228L470 246L380 232L300 248L240 190L262 135Z" fill="#E3E0DB"/>
-    <g stroke="#D6D2CB"><path d="M310 45L295 0"/><path d="M450 35L480 0"/><path d="M510 95L728 60"/><path d="M240 190L0 215"/><path d="M250 90L0 70"/><path d="M380 232L374 280"/></g>
-    <g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M370 150C280 160 140 150 0 172"/><path d="M370 150C440 128 580 120 728 96"/><path d="M370 150C350 200 330 250 322 280"/><path d="M370 150C390 100 410 40 420 0"/><path d="M370 150C420 175 450 215 480 240"/></g>
-    <g stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M300 100C340 118 400 110 450 85"/><path d="M290 200C340 185 400 195 450 212"/></g>
-    <path d="M728 120C680 140 610 170 560 200C520 222 490 250 478 280H728Z" fill="#A6CFDE" fill-opacity=".6"/>
-    <ellipse cx="668" cy="196" rx="15" ry="8" fill="#F2F2F0"/>
-    <path d="M0 130C90 124 180 140 266 110" stroke="#0076A1" stroke-width="2.5" stroke-linecap="round"/>
-    <path d="M120 0C140 50 220 70 270 105C310 132 340 135 370 150C410 170 460 180 500 205C515 213 530 214 546 208" stroke="#0076A1" stroke-width="4.5" stroke-linecap="round"/>
-    <path d="M500 205C506 222 508 232 505 240" stroke="#0076A1" stroke-width="3" stroke-linecap="round"/>
-    <path d="M250 90L310 45L390 60L450 35L510 95L495 150L550 206L505 228L470 246L380 232L300 248L240 190L262 135Z" stroke="#0C0C0C" stroke-width="1.5" stroke-dasharray="3 4" stroke-linejoin="round"/>
-    <g fill="#A3A19C"><circle cx="40" cy="36" r="3.5"/><circle cx="640" cy="34" r="3.5"/></g>
-    <g fill="#5F5E5A" ${T}><text x="52" y="40">ALDERMOOR</text><text x="556" y="38">HIGHFIELD</text></g>
-    <g fill="#0076A1" ${T}><text x="28" y="116">RIVER MERE</text><text x="588" y="244">BAY OF MERIDIA</text></g>
-    <circle cx="370" cy="150" r="9" fill="#fff"/><circle cx="370" cy="150" r="5.5" fill="#0C0C0C"/>
-    <text x="386" y="143" fill="#0C0C0C" font-family="Instrument Sans, system-ui, sans-serif" font-size="17" font-weight="500">Riverton</text>
+  const T = 'font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" letter-spacing=".7"';
+  /* the map, 816 x 565 as the map field in Daniel's frame (Figma 340:28894). All names are invented. */
+  const BOUND = 'M270 170L360 120L470 140L560 110L640 200L620 290L698 396L640 432L586 470L560 472L430 450L330 470L260 380L290 280Z';
+  const MAP = `<svg class="rvmap" viewBox="0 0 816 565" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+    <rect width="816" height="565" fill="#F2F2F0"/>
+    <path d="${BOUND}" fill="#E3E0DB"/>
+    <g stroke="#D6D2CB"><path d="M360 120L340 0"/><path d="M560 110L600 0"/><path d="M640 200L816 150"/><path d="M260 380L0 420"/><path d="M270 170L0 140"/><path d="M430 450L420 565"/></g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M444 284C340 300 180 270 0 310"/><path d="M444 284C520 250 660 260 780 232"/><path d="M444 284C420 380 380 470 360 565"/><path d="M444 284C470 190 500 90 520 0"/><path d="M444 284C500 330 540 400 590 462"/></g>
+    <g stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M360 200C400 230 480 220 540 180"/><path d="M340 380C400 350 470 370 540 400"/><path d="M380 180C370 260 390 340 420 420"/><path d="M520 170C540 240 520 320 560 380"/></g>
+    <path d="M816 290C770 312 728 372 672 412C612 456 566 500 544 565H816Z" fill="#A6CFDE" fill-opacity=".6"/>
+    <ellipse cx="742" cy="452" rx="20" ry="11" fill="#F2F2F0"/>
+    <path d="M0 248C120 238 220 262 322 196" stroke="#0076A1" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M150 0C168 84 250 110 300 172C350 232 400 250 440 300C478 340 556 356 600 398" stroke="#0076A1" stroke-width="5" stroke-linecap="round"/>
+    <path d="M600 398C624 412 644 420 664 418" stroke="#0076A1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M600 398C606 426 612 440 608 452" stroke="#0076A1" stroke-width="3" stroke-linecap="round"/>
+    <path d="${BOUND}" stroke="#0C0C0C" stroke-width="1.5" stroke-dasharray="3 4" stroke-linejoin="round"/>
+    <g fill="#A3A19C"><circle cx="128" cy="92" r="3.5"/><circle cx="704" cy="88" r="3.5"/><circle cx="150" cy="462" r="3.5"/><circle cx="748" cy="236" r="3.5"/></g>
+    <g fill="#5F5E5A" ${T}><text x="44" y="96">ALDERMOOR</text><text x="616" y="92">HIGHFIELD</text><text x="162" y="466">SELE</text><text x="678" y="218">EASTMERE</text><text x="686" y="520">10 KM</text></g>
+    <g fill="#0076A1" ${T}><text x="56" y="228">RIVER MERE</text><text x="640" y="492">BAY OF MERIDIA</text></g>
+    <path d="M664 532H744M664 527V537M744 527V537" stroke="#0C0C0C" stroke-width="1.5"/>
+    <circle cx="444" cy="284" r="9" fill="#fff"/><circle cx="444" cy="284" r="5.5" fill="#0C0C0C"/>
+    <text x="460" y="283" fill="#0C0C0C" font-family="Instrument Sans, system-ui, sans-serif" font-size="20" font-weight="500">Riverton</text>
   </svg>`;
+  /* 8 December (Michael): the page follows Daniel's layout ("Inventory / Your inventories - design", Figma 335:39408):
+     a headline over a large map and a black figures card, a headline over one list card. Ours on top: the drawn map and the frame round the open inventory. */
+  const NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
+  /* ---- the status control on the row of the open inventory.
+     V3.5 has no status you set by hand: an inventory is Working when it has changes since the last version, else Ready for Report.
+     Ready to Working sets a mark (IV().demoWork). Working to Ready with changes makes a version (V3.5's ivMakeReady), without changes it takes the mark away. */
+  const CHEV = '<svg class="cv" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const _chip = ivChip;
+  ivChip = function () { return IV().demoWork && !ivChanges().length ? '<span class="ivchip work">WORKING<svg aria-hidden="true"><rect/></svg></span>' : _chip(); };
+  const stIsWork = () => ivChanges().length > 0 || !!IV().demoWork;
+  window.demoSt = function (a) {
+    const iv = IV();
+    if (a === 'menu') { iv.stMenu = !iv.stMenu; iv.stPop = null; }
+    else if (a === 'work' || a === 'ready') { iv.stMenu = false; iv.stPop = (a === 'work') === stIsWork() ? null : a; }
+    else if (a === 'close') { iv.stMenu = false; iv.stPop = null; }
+    else if (a === 'go') {
+      const to = iv.stPop; iv.stMenu = false; iv.stPop = null;
+      if (to === 'work') iv.demoWork = true;
+      else if (to === 'ready') { iv.demoWork = false; if (ivChanges().length) { ivMakeReady(); return; } }
+    }
+    render();
+    const f = document.querySelector(a === 'menu' && iv.stMenu ? '.ivstmenu [aria-selected="true"]' : iv.stPop ? '.ivstpop .go' : '.ivst.btn');
+    if (f && a !== 'close') f.focus();
+  };
+  document.addEventListener('click', () => { if (typeof ST !== 'undefined' && ST && ST.iv && (ST.iv.stMenu || ST.iv.stPop)) demoSt('close'); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && typeof ST !== 'undefined' && ST && ST.iv && (ST.iv.stMenu || ST.iv.stPop)) demoSt('close'); });
+  addEventListener('hashchange', () => { if (typeof ST !== 'undefined' && ST && ST.iv) { ST.iv.stMenu = false; ST.iv.stPop = null; } });
+  function stControl() {
+    const iv = IV(), w = stIsWork(), n = ivChanges().length, L = ivLatest(), used = iv.used;
+    const keeps = used ? `Report 2027 keeps using the ${ivUsedL()} version.` : 'No report uses this inventory yet.';
+    const opt = (id, t, d, on) => `<button class="o" role="option" aria-selected="${on}" onclick="event.stopPropagation(); demoSt('${id}')"><span><b>${t}</b><em>${d}</em></span>${on ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.7 2.7L11 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`;
+    const menu = iv.stMenu ? `<span class="ivstmenu" role="listbox" aria-label="Status of Emissions Inventory 2026" onclick="event.stopPropagation()"><span class="lb">Status</span>`
+      + opt('work', 'Working', 'You are still editing. Report keeps the version it has.', w)
+      + opt('ready', 'Ready for Report', 'A version that Report can import.', !w) + `</span>` : '';
+    const P = iv.stPop === 'work' ? ['Set to Working', 'Emissions Inventory 2026 becomes a working copy.',
+        `${keeps} What you change here reaches Report only when you make the inventory ready again and import it there.`, 'Set to Working']
+      : iv.stPop === 'ready' ? (n ? ['Make ready for Report', 'A new version is made, as the inventory stands now.',
+        `${ivPlural(n, 'change')} since the ${ivVL(L)} version. Report 2027 does not change by itself. It gets the new version when you import it in Report.`, 'Make ready for Report']
+        : ['Make ready for Report', 'Emissions Inventory 2026 is ready for Report again.',
+        `Nothing has changed since the ${ivVL(L)} version, so no new version is made. ${used ? `Report 2027 keeps using the ${ivUsedL()} version.` : 'No report uses this inventory yet.'}`, 'Make ready for Report'])
+      : null;
+    const pop = P ? `<span class="ivstpop" role="dialog" aria-label="${P[0]}" onclick="event.stopPropagation()"><span class="lb">${P[0]}</span><b>${P[1]}</b><span class="tx">${P[2]}</span>
+      <span class="bt"><button class="go" onclick="event.stopPropagation(); demoSt('go')">${P[3]}</button><button class="no" onclick="event.stopPropagation(); demoSt('close')">Cancel</button></span></span>` : '';
+    return `<span class="ivstw"><button class="ivst btn" aria-haspopup="listbox" aria-expanded="${!!iv.stMenu}" aria-label="Status: ${w ? 'Working' : 'Ready for Report'}. Change status" onclick="event.stopPropagation(); demoSt('menu')" onkeydown="event.stopPropagation()">${ivChip()}${CHEV}</button>${menu}${pop}</span>`;
+  }
   const base = views['#/inventory'];
   views['#/inventory'] = () => {
     let h = base();
+    const list = D().invList, working = ivChanges().length > 0 || !!IV().demoWork;
+    const ready = list.filter(([y, st]) => y === '2026' ? !working : st === 'READY').length, tot = list.length;
+    const head = ready === tot ? (tot === 1 ? 'Your inventory is ready for Report.' : `All ${NUM[tot].toLowerCase()} are ready for Report.`)
+      : `${NUM[ready]} of ${NUM[tot].toLowerCase()} ${ready === 1 ? 'is' : 'are'} ready for Report.`;
+    /* Michael 8.12, 12:38: no kicker and headline over the map. They take up room on a page where you need to reach your inventories fast. */
     h = h.replace('<div class="map">Map of Riverton — municipal boundary</div>', `<div class="map hasmap">${MAP}<span class="cap">Map of Riverton — municipal boundary</span></div>`);
+    h = h.replace(/<b>([\d.,]+) (tCO₂e|TJ|GJ)<\/b>/g, '<b>$1<i>$2</i></b>');
+    h = h.replace('<div class="hd"><div><b>Your inventories</b><span>', `<div class="hd"><div><b>Your inventories</b><h2>${head}</h2><span>`);
+    /* the status of an inventory is changed on its row: the chip is a small list box (Working, Ready for Report), and a popover says what the change does before it is made */
+    h = h.replace(/<span class="ivchip[^"]*">(?:READY FOR REPORT|WORKING)(?:<svg[^>]*><rect\/><\/svg>)?<\/span>/g, m => `<span class="ivst off">${m}${CHEV}</span>`);
     const i = h.indexOf('class="ir go"');
     if (i > -1) {
       const j = h.indexOf('</span>\n      <span>', i);
       if (j > -1) h = h.slice(0, j) + '<span class="ivopenlab">OPEN</span>' + h.slice(j);
       h = h.slice(0, i) + 'class="ir go isopen"' + h.slice(i + 'class="ir go"'.length);
+      const k = h.indexOf('<span class="ivst off">', i), k2 = h.indexOf(CHEV + '</span>', k) + (CHEV + '</span>').length;
+      if (k > -1) h = h.slice(0, k) + stControl() + h.slice(k2);
+      if (IV().demoWork && !ivChanges().length) { const L = ivLatest(), m0 = h.indexOf('<span>', h.indexOf('</span>\n      <span>', i)), m1 = h.indexOf('</span></div>', m0);
+        if (m0 > -1 && m1 > m0) h = h.slice(0, m0) + `<span>No changes since the ${ivVL(L)} version · ` + (IV().used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version` : 'not used in a report yet') + h.slice(m1); }
     }
+    const r0 = h.indexOf('<div class="ir'), r1 = h.indexOf('</div>\n  </div>\n  <div class="footgap"');
+    if (r0 > -1 && r1 > r0) h = h.slice(0, r0) + '<div class="ivlist">' + h.slice(r0, r1) + '</div>' + h.slice(r1);
     return h;
   };
 })();
