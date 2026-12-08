@@ -2513,6 +2513,26 @@ body.dskin .ivhome .map.hasmap{min-height:220px;}
   body.dskin .ivhome .kfc{width:auto;}
   body.dskin .ivhome .map.hasmap{height:220px; flex:none; width:100%; align-self:stretch; box-sizing:border-box;}
 }
+
+
+/* ---------- 8 December (Michael): scenario chooser on the log-in panel ---------- */
+body.dskin .dlogin .dl-sc{display:flex; flex-direction:column; gap:8px; padding-bottom:24px; border-bottom:1px solid rgba(242,242,240,.16);}
+body.dskin .dlogin .dl-sc .dl-row span.dl-proto{font:400 10px var(--mono); letter-spacing:.06em; color:var(--muted); text-decoration:none; align-self:center;}
+body.dskin .dlogin .dl-sel{position:relative; display:block;}
+body.dskin .dlogin .dl-sel::after{content:""; position:absolute; right:18px; top:50%; width:8px; height:8px; border-right:1.5px solid var(--pane); border-bottom:1.5px solid var(--pane); transform:translateY(-70%) rotate(45deg); pointer-events:none;}
+body.dskin .dlogin select{width:100%; height:48px; background:var(--dark); border:1px solid rgba(242,242,240,.16); border-radius:8px; padding:0 44px 0 16px; font:400 16px var(--sans); color:var(--pane); appearance:none; -webkit-appearance:none; cursor:pointer;}
+body.dskin .dlogin select option{background:var(--dark); color:var(--pane);}
+body.dskin .dlogin .dl-sc p{font-size:14px; line-height:1.45; color:var(--muted); min-height:41px;}
+@media (max-height:960px){
+  body.dskin .dlogin h1{font-size:56px; margin-top:12px;}
+  body.dskin .dlogin .dl-form{gap:16px;}
+  body.dskin .dlogin .dl-sc{padding-bottom:16px;}
+  body.dskin .dlogin .dl-sc p{min-height:0;}
+  body.dskin .dlogin input, body.dskin .dlogin select{height:44px;}
+  body.dskin .dlogin .dl-go, body.dskin .dlogin .dl-sso{height:48px;}
+}
+/* the first-time scenario's empty tile on city home ("Nothing here yet") was still V3.5's bold */
+body.dskin .lsec .tile .big{font-weight:500; letter-spacing:-.01em;}
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -7940,9 +7960,25 @@ render();
 </script>
 <script id="demo-skin-late">
 /* ================================================================== [Demo December] log-in: an overlay on the front page (Figma 218:44443)
-   Michael 3.12: the demo signs in as Elena Vidal in the scenario "Riverton, day 2". The scenario chooser of V3.5 is not shown. */
+   Michael 3.12: the demo signs in as Elena Vidal in the scenario "Riverton, day 2".
+   Michael 8.12: a scenario chooser on the log-in panel, as a dropdown. Choosing a scenario fills in the credentials for it.
+   To add a scenario: one more entry in DEMO_SCENARIOS (id = the key in V3.5's DATA and S.scenario). */
 (function () {
   const DS = "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\" fill=\"none\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"48\" height=\"48\" rx=\"12\" fill=\"white\"/><circle cx=\"24\" cy=\"24\" r=\"16\" stroke=\"#006DFF\" stroke-linecap=\"round\"/><ellipse cx=\"24\" cy=\"24\" rx=\"7.42\" ry=\"15.71\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.35\"/><ellipse cx=\"24\" cy=\"24\" rx=\"14.4\" ry=\"7.85\" stroke=\"#006DFF\" stroke-linecap=\"round\" stroke-dasharray=\"0.01 2.24\"/><circle cx=\"24\" cy=\"24\" r=\"2.56\" fill=\"#006DFF\"/></svg>";
+  /* the scenarios. name and note are V3.5's own words from its log-in page (the names without "Elena Vidal —"). */
+  window.DEMO_SCENARIOS = [
+    { id: 'riverton', name: 'Riverton, day 2', email: 'elena.vidal@riverton.gov', pass: 'riverton',
+      note: 'City Manager. Inventory imported, City Profile confirmed, Maria has been busy in Risk Assessment.' },
+    { id: 'firsttime', name: 'Riverton, the first time', email: 'elena.vidal@riverton.gov', pass: 'riverton',
+      note: 'Same city, reporting for the first time. Empty report, no earlier reports — the apps still hold Riverton’s data.' },
+  ];
+  window.DEMO_SC = 'riverton';
+  window.demoSc = () => DEMO_SCENARIOS.find(o => o.id === DEMO_SC) || DEMO_SCENARIOS[0];
+  window.demoScenario = function (id) {
+    DEMO_SC = id; const o = demoSc();
+    const e = document.getElementById('dl-email'), p = document.getElementById('dl-pass'), n = document.getElementById('dl-scnote');
+    if (e) e.value = o.email; if (p) p.value = o.pass; if (n) n.textContent = o.note;
+  };
   views['#/login'] = () => views['#/out']() + `
   <div class="dlogin-back" onclick="go('#/out')"></div>
   <div class="dlogin" role="dialog" aria-modal="true" aria-label="Log in to Digital Service">
@@ -7952,9 +7988,14 @@ render();
       <button class="dl-close" aria-label="Close" onclick="go('#/out')">✕</button>
     </div>
     <div class="dl-form" onkeydown="if(event.key==='Enter'){event.preventDefault();demoLogin();}">
+      <div class="dl-sc">
+        <label><span class="dl-row"><span>Scenario</span><span class="dl-proto">PROTOTYPE</span></span>
+          <span class="dl-sel"><select id="dl-scenario" aria-describedby="dl-scnote" onchange="demoScenario(this.value)">${DEMO_SCENARIOS.map(o => `<option value="${o.id}"${o.id === DEMO_SC ? ' selected' : ''}>${o.name}</option>`).join('')}</select></span></label>
+        <p id="dl-scnote">${demoSc().note}</p>
+      </div>
       <p>Enter your email and password to continue.</p>
-      <label>Email<input type="email" value="elena.vidal@riverton.gov" autocomplete="off"></label>
-      <label><span class="dl-row"><span>Password</span><span>Forgot password?</span></span><input type="password" value="riverton" autocomplete="off"></label>
+      <label>Email<input id="dl-email" type="email" value="${demoSc().email}" autocomplete="off"></label>
+      <label><span class="dl-row"><span>Password</span><span>Forgot password?</span></span><input id="dl-pass" type="password" value="${demoSc().pass}" autocomplete="off"></label>
       <button class="dl-go" type="button" onclick="demoLogin()">Log in →</button>
       <div class="dl-or">OR CONTINUE WITH</div>
       <button class="dl-sso" type="button">SSO · Enterprise sign-in</button>
@@ -7962,7 +8003,7 @@ render();
     </div>
   </div>`;
   /* no <form>: a sandboxed preview blocks form submission, so the button and Enter call this directly */
-  window.demoLogin = function () { if (window.demoGuidesReset) demoGuidesReset(); S.scenario = 'riverton'; initState(); goNext(); };
+  window.demoLogin = function () { if (window.demoGuidesReset) demoGuidesReset(); S.scenario = demoSc().id; initState(); goNext(); };
   /* the app menu: Daniel's symbols on the app colours */
   const ORDER = ['report', 'inventory', 'plan', 'risk', 'monitor', 'knowledge'];
   const _rs = renderSuite;
