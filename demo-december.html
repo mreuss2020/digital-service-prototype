@@ -2631,7 +2631,8 @@ body.v4 .dlogin .dl-sc .dl-row span.dl-proto{font-weight:400;}
 body.v4 svg .dv-pill{fill:var(--dvg); fill-opacity:.14;} body.v4 svg .dv-pill2{fill:#0C0C0C; fill-opacity:.07;}
 body.v4 .ivsec > div:has(> .dv-two){background:none; border:0; padding:0; border-radius:0; box-shadow:none;}
 body.v4 .dv-two{display:grid; grid-template-columns:minmax(0, 1fr) 360px; gap:24px; align-items:stretch;}
-body.v4 .dv-two > svg.ch{background:#fff; border:1px solid var(--line); border-radius:14px; padding:32px; box-sizing:border-box; width:100%; height:auto;}
+body.v4 .dv-two > .dv-card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:32px; box-sizing:border-box; min-width:0;}
+body.v4 .dv-two > .dv-card svg.ch{display:block; width:100%; height:auto; overflow:visible;}
 body.v4 .dv-aside{background:#fff; border:1px solid var(--line); border-radius:14px; padding:32px; display:flex; flex-direction:column; gap:8px;}
 body.v4 .dv-aside .l{font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey);}
 body.v4 .dv-aside b{font:500 52px/1.1 var(--sans); letter-spacing:-.02em; color:var(--ink); display:flex; align-items:baseline; gap:8px; white-space:nowrap;}
@@ -8152,7 +8153,8 @@ addEventListener('hashchange', render);
       /* Inventory: the chart and the "since" figures are two cards (Daniel, "Inventory / Overview - prototype graph layouts", Figma 335:47820) */
       const a = [...o.aside.matchAll(/>([^<>]+)<\/text>/g)].map(m => m[1]);
       const fig = (a[1] || '').replace(/\s*tCO₂e$/, '');
-      return `<div class="dv-two">${svgc(680, 420, s + chartClip(0, 0, 680, 400, pl)).replace('class="ch"', 'class="ch dv"')}`
+      /* the chart sits in a card of its own element. A card drawn on the svg itself (padding on the svg) is laid out differently in Safari, where the top figure was cut off (Michael 8.12) */
+      return `<div class="dv-two"><div class="dv-card">${svgc(680, 420, s + chartClip(0, 0, 680, 400, pl)).replace('class="ch"', 'class="ch dv"')}</div>`
         + `<div class="dv-aside"><span class="l">${a[0] || ''}</span><b>${fig}<i>tCO₂e</i></b><span class="s">${a[2] || ''}</span><p>${[a[3], a[4]].filter(Boolean).join(' ')}</p></div></div>`;
     }
     return svgc(1280, 420, s + chartClip(0, 0, 1280, 400, pl) + (o.aside || '')).replace('class="ch"', 'class="ch dv"');
