@@ -1470,7 +1470,8 @@
    The Summary for decision makers has no top bar and keeps V3.5's black and white, 1:1.
    Still to do: take out the V3.5 rules that the design has replaced, and the !important marks that came with the layering.
    ================================================================================================================== */
-html{background-color:#006DFF;} @media print{html{background-color:#fff !important;}}
+/* No background on the html element (taken out 9 December 2026). With one, the body's ground is no longer the page's ground: it ends one window down,
+   and the rest of a long page shows the plain colour, with a line across where the sheen stops. It was one of the tries for Safari's toolbar colour (8 December) and did not help. */
 /* ================================================================== [Demo December] the new design as a skin
    Daniel Winther-Korn's (1508) design on V3.5. Everything here is scoped to body.v4, which layoutFrame() sets on
    every page it frames. Pages it does not frame (the Summary for decision makers) keep the look of V3.5.
@@ -2821,8 +2822,6 @@ const GCOM_MARK = "<svg class=\"gcom-mark\" aria-hidden=\"true\" width=\"48\" he
     const cs = getComputedStyle(document.body);
     const c = (document.body.classList.contains('v4') && cs.getPropertyValue('--ground').trim()) || cs.backgroundColor || '#FFFFFF';
     if (m.content !== c) m.content = c;
-    /* the page's own background carries the same colour. Safari reads the frame colour from the page, and it may read it at the first paint. */
-    if (document.documentElement.style.backgroundColor !== c) document.documentElement.style.backgroundColor = c;
     /* Safari 26 does not use theme-color for its toolbar. It reads the colour from an element fixed to the top edge that is nearly as wide as the window,
        at least 11 px high and has a plain background colour (WebKit bugs 301756 and 319479, and the test page safari-color-tinting.pages.dev, which tints for Michael).
        Our top area is a fixed box without a colour of its own, the colour and the soft gradient sit on a child. So a thin strip of its own carries the plain colour.
