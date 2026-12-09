@@ -2086,6 +2086,8 @@ body.v4.menu-open #view::after{content:""; position:fixed; inset:0; background:r
 body.v4 #dimmer{background:none;}
 /* the panel: one shadow as drawn on every overlay (0 16 42 -20, navy at 35%). Widths 1036 (import, upload), 1280 (article), 536 (log in), 520 (app menu) */
 body.v4 .modal, body.v4 .knsheet, body.v4 .dlogin, body.v4 #suite, body.v4 .dhero.dkn .card{box-shadow:var(--zov);}
+/* the dark card on the front page sits 8 px under the top bar: its shadow must not reach upwards, or the bar cuts it off as a hard line across the page (9 December 2026) */
+body.v4 .lo .half.r{box-shadow:0 40px 80px -40px rgba(0,13,64,.55), 0 16px 32px -16px rgba(0,13,64,.4);}
 body.v4 .modal{padding:0; border-radius:32px;}
 body.v4 .modal.wide{width:1036px;}
 /* the sender band: 73 high, 16 / 24 / 16 / 32. The sending app as a tile in its own colour */
