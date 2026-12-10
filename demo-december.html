@@ -2300,6 +2300,114 @@ body.v4 .foot2 .row.end img{content:url("data:image/png;base64,iVBORw0KGgoAAAANS
 body.v4 .dpane > .mon .minst > .ic:first-child > .n, body.v4 .dpane > .mon .minst > .ic:first-child > .c, body.v4 .dpane .mon .minst > .ic:first-child > .n, body.v4 .dpane .mon .minst > .ic:first-child > .c{left:32px;}
 /* the tiles have 32 padding at the top in the new design, V3.5 had none: the figure and its line move down by the same 32, the tile grows with them */
 body.v4 .dpane .mon .minst{height:auto;}
+/* home with the Monitor window alone (a city whose Inventory app is not built): the window takes the full width, its instruments stand in one row */
+body.v4 .hmw.solo{display:block;}
+body.v4 .hmw.solo .hwin{width:auto; max-width:none;}
+@media (min-width:1000px){ body.v4 .hmw.solo .minst{grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-rows:300px;} body.v4 .hmw.solo .minst::after{display:none;} }
+/* ---- Report follows the design file: Emissions Inventory against Daniel's frame 335:35045 (Part A, 10 December 2026) ---- */
+body.v4 .rhead{display:flex; flex-direction:column; align-items:flex-start; margin-bottom:40px;}
+body.v4 .rchip{display:inline-flex; align-items:center; height:36px; padding:0 12px; border-radius:8px; background:#1B3566; color:#fff; font:500 14px/20px var(--sans); text-transform:uppercase; margin-bottom:24px;}
+body.v4 .dpane .content.sec .rhead h1{white-space:nowrap;}
+body.v4 .dpane .content.sec .rhead .rrow{display:flex; justify-content:space-between; align-items:flex-end; gap:32px; width:100%; margin-top:24px;}
+body.v4 .dpane .content.sec .rhead .rrow .sub{margin:0; max-width:930px; font:500 18px/1.3 var(--sans); color:#37393B;}
+body.v4 .rhead .importcta{flex:none; align-self:flex-end; display:inline-flex; align-items:center; gap:10px;}
+body.v4 #dtop .seg.cur .curst{display:block; font:400 10px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); margin-top:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+body.v4 .un{font:400 12px/16px var(--mono); letter-spacing:0; color:var(--grey); margin-left:8px; white-space:nowrap;}
+body.v4 .seccol div[style*="border:1px solid var(--ink)"] .un{color:#fff;}
+body.v4 .u.yl{color:var(--ink); font:500 14px/20px var(--sans); text-decoration:underline; text-decoration-color:#FFE50E; text-decoration-thickness:2px; text-underline-offset:4px; margin-left:4px;}
+body.v4 .invpanel .notes > span{display:block;}
+body.v4 .dpane .invpanel table.sub td{font-size:16px;}
+@media (min-width:1000px){
+  body.v4 .dpane .content.sec .invpanel table.sub{width:100%; max-width:none; table-layout:fixed;} /* the rule for the intro (.sub) held the table at 760 */
+  body.v4 .dpane .invpanel table.sub th:nth-child(2), body.v4 .dpane .invpanel table.sub td:nth-child(2){width:174px;}
+  body.v4 .dpane .invpanel table.sub th:nth-child(3), body.v4 .dpane .invpanel table.sub td:nth-child(3){width:214px;}
+  body.v4 .dpane .invpanel table.sub th:nth-child(4), body.v4 .dpane .invpanel table.sub td:nth-child(4){width:194px;}
+  body.v4 .dpane .invpanel table.sub th:nth-child(5), body.v4 .dpane .invpanel table.sub td:nth-child(5){width:174px;}
+  body.v4 .dpane .invpanel table.sub td{height:68px; padding-top:0; padding-bottom:0; vertical-align:middle;}
+  body.v4 .dpane .invpanel table.sub th{white-space:nowrap;}
+}
+@media (max-width:999px){
+  body.v4 .dpane .content.sec .rhead h1{white-space:normal;}
+  body.v4 .dpane .content.sec .rhead .rrow{flex-direction:column; align-items:flex-start; gap:20px;}
+  body.v4 .rhead .importcta{align-self:flex-start;}
+}
+@media (max-width:699px){ body.v4 .seccol div[style*="border:1px solid var(--ink)"] span[style*="font-size:22px"]{font-size:40px !important;} }
+/* ---- Report / Emissions Inventory, expanded (Part C, 10 December 2026; sketch 393:25131) ---- */
+body.v4 .qx-chip{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:8px; background:#0C0C0C; color:#fff; font:400 12px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; flex:none;}
+body.v4 .qx-chip.dash{background:none; color:var(--ink); border:1px dashed #5F5E5A;}
+body.v4 .qx-saving{display:flex; align-items:center; gap:16px; flex-wrap:wrap; font:400 16px/1.5 var(--sans); color:var(--ink);}
+body.v4 .qx-hint{display:block;}
+body.v4 .dpane .invpanel table.sub tr.qx-row{cursor:pointer;}
+body.v4 .dpane .invpanel table.sub tr.qx-row:hover td, body.v4 .dpane .invpanel table.sub tr.qx-row.on td{background:var(--pane);}
+body.v4 .qx-rowb{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:10px; font:inherit; color:inherit;}
+body.v4 .qx-rowb i{font-style:normal; color:var(--grey); transition:transform .15s;}
+body.v4 .qx-row.on .qx-rowb i{transform:rotate(180deg);}
+body.v4 .qx-rowb:focus-visible{outline:2px solid var(--blue, #006DFF); outline-offset:4px; border-radius:4px;}
+body.v4 .dpane .invpanel table.sub tr.qx-open td{height:auto; padding:8px 0 24px; border-bottom:1px solid var(--line);}
+body.v4 .qx-box{background:var(--pane); border-radius:8px; padding:24px; display:flex; flex-direction:column; gap:12px; text-align:left; min-width:0;}
+body.v4 .qx-boxh{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
+body.v4 .qx-mono, body.v4 .qx-eye{font:400 12px/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey);}
+body.v4 .qx-box > b{font:500 16px/1.4 var(--sans); margin-top:8px;}
+body.v4 .qx-scroll{overflow-x:auto; max-width:100%;}
+body.v4 table.qx-t{width:100%; border-collapse:collapse; font:400 14px/1.4 var(--sans); min-width:560px;}
+body.v4 table.qx-t th{font:400 11px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); text-align:right; padding:8px 12px; border-bottom:1px solid var(--ink); white-space:nowrap;}
+body.v4 table.qx-t th:first-child, body.v4 table.qx-t td:first-child{text-align:left; padding-left:0;}
+body.v4 .dpane .invpanel table.sub table.qx-t td{height:auto; padding:10px 12px; font-size:14px; border-bottom:1px solid #E3E0DB; text-align:right; background:none;}
+body.v4 .dpane .invpanel table.sub table.qx-t td:first-child{text-align:left; padding-left:0;}
+body.v4 table.qx-t td.t{font-weight:500;} body.v4 table.qx-t td.none{color:var(--grey);}
+body.v4 .qx-panel{gap:20px;}
+body.v4 .dpane .content.sec .qx-intro{font:500 18px/1.4 var(--sans); color:#37393B; max-width:820px; margin:0;}
+body.v4 table.qx-e{width:100%; border-collapse:collapse; font:400 16px/1.4 var(--sans);}
+body.v4 table.qx-e th{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); text-align:left; padding:14px 16px; border-bottom:1px solid var(--ink);}
+body.v4 table.qx-e th:last-child, body.v4 table.qx-e td.num{text-align:right;}
+body.v4 table.qx-e td{padding:0 16px; height:56px; border-bottom:1px solid #E3E0DB; vertical-align:middle;}
+body.v4 table.qx-e td.from{color:var(--grey);}
+body.v4 table.qx-e tr.qx-govrow td{background:var(--pane); height:84px;}
+body.v4 table.qx-e tr.qx-govrow td .micro{display:block; margin-top:2px;}
+body.v4 .qx-st{display:inline-flex; align-items:center; gap:8px; font:400 12px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink);}
+body.v4 .qx-st i{width:8px; height:8px; border-radius:50%; background:#FFE50E; flex:none;}
+body.v4 .qx-f{display:inline-flex; align-items:center; gap:8px; position:relative; width:100%; max-width:640px;}
+body.v4 .qx-f input, body.v4 .qx-f textarea, body.v4 .qx-f select{width:100%; box-sizing:border-box; min-height:48px; height:48px; padding:11px 16px; border:1px solid #0C0C0C; border-radius:8px; background:#fff; font:400 16px/24px var(--sans); color:var(--ink); resize:none; appearance:none; -webkit-appearance:none;}
+body.v4 .qx-f textarea{overflow-y:auto; display:block;}
+body.v4 .qx-f select{padding-right:44px; text-overflow:ellipsis; cursor:pointer;}
+body.v4 .qx-f.sel i{position:absolute; right:16px; top:12px; font-style:normal; pointer-events:none;}
+body.v4 .qx-f input:focus-visible, body.v4 .qx-f textarea:focus-visible, body.v4 .qx-f select:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .qx-f input:disabled, body.v4 .qx-f textarea:disabled, body.v4 .qx-f select:disabled{background:var(--pane); border-color:#A3A19C; color:var(--grey);}
+body.v4 .qx-f em{font:400 12px/1 var(--mono); font-style:normal; color:var(--grey); white-space:nowrap;}
+body.v4 table.qx-e .qx-f{width:220px; justify-content:flex-end;}
+body.v4 table.qx-e .qx-f input{height:40px; min-height:40px; padding:7px 12px; text-align:right;}
+body.v4 .qx-foot{display:flex; justify-content:space-between; align-items:center; gap:24px; flex-wrap:wrap;}
+body.v4 .qx-foot .micro{max-width:640px;}
+body.v4 .qx-btns{display:inline-flex; gap:12px; flex-wrap:wrap;}
+body.v4 .qx-b2{height:44px; padding:0 24px; border-radius:999px; border:1px solid #0C0C0C; background:#fff; color:var(--ink); font:500 16px var(--sans); cursor:pointer; white-space:nowrap;}
+body.v4 .qx-q{display:flex; flex-direction:column; align-items:flex-start; gap:10px; padding:20px 0; border-top:1px solid #E3E0DB;}
+body.v4 .dpane .content.sec .qx-q .qq{font:500 18px/1.4 var(--sans); color:var(--ink); margin:0; max-width:820px;}
+body.v4 .qx-two{display:flex; gap:24px; flex-wrap:wrap; width:100%;}
+body.v4 .qx-two label{display:flex; flex-direction:column; gap:6px; font:400 14px/1.4 var(--sans); color:var(--grey); flex:0 1 300px;}
+body.v4 .qx-q.done, body.v4 .qx-q.from{flex-direction:row; align-items:center; gap:16px; padding:14px 0; flex-wrap:wrap;}
+body.v4 .qx-q.done .ck{display:inline-flex; flex:none; width:24px; height:24px;}
+body.v4 .qx-q.done .ck.ring{border:1px dashed #5F5E5A; border-radius:50%; box-sizing:border-box;}
+body.v4 .qx-q.done b{font:500 16px/1.4 var(--sans);}
+body.v4 .qx-q.done .ans{flex:1 1 240px; min-width:0; color:var(--grey); font:400 14px/1.4 var(--sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+body.v4 .qx-q.from > span:not(.qx-chip){flex:1 1 300px; font:400 16px/1.4 var(--sans);}
+body.v4 .qx-eye{display:block; padding-top:20px; border-top:1px solid var(--ink); color:var(--ink);}
+body.v4 .modal .qx-drop{width:100%; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:8px; padding:40px 24px; cursor:pointer; font:inherit;}
+body.v4 .modal .qx-drop.over, body.v4 .modal .qx-drop:hover{border-color:var(--sun, #FFE50E);}
+body.v4 .qx-file{display:inline-flex; align-items:center; gap:16px; flex-wrap:wrap;}
+body.v4 .dpane .qx-reward{padding:0; margin:0; width:100%; max-width:none; box-sizing:border-box;}
+body.v4 .qx-reward .al{box-shadow:none;}
+@media (max-width:699px){
+  body.v4 table.qx-e, body.v4 table.qx-e tbody, body.v4 table.qx-e tr, body.v4 table.qx-e td{display:block; width:auto; height:auto; text-align:left !important;}
+  body.v4 table.qx-e thead{display:none;}
+  body.v4 table.qx-e tr{padding:12px 0; border-bottom:1px solid #E3E0DB;}
+  body.v4 table.qx-e td{border:0; padding:2px 12px;}
+  body.v4 table.qx-e tr.qx-govrow td{height:auto; padding:6px 12px;}
+  body.v4 table.qx-e .qx-f{width:100%; justify-content:flex-start;}
+  body.v4 .qx-q.done .ans{white-space:normal;}
+  body.v4 .qx-foot .qx-btns{width:100%;}
+}
+/* three instruments where the organisation has no Recognition page (a C40 city, 10 December 2026) */
+@media (min-width:1100px){ body.v4 .dpane .mon .minst.three{grid-template-columns:repeat(3, minmax(0, 1fr));} }
 body.v4 .dpane .mon .minst > .ic{height:348px;}
 html body.v4 .dpane .mon .minst > button.ic{min-height:348px;}
 body.v4 .dpane .mon .minst > .ic > .n{top:246px;}
@@ -2713,7 +2821,211 @@ const SYMBOLS = {"report": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\
 
 
 /* ------------------------------------------------------------------ [Shell] state */
-const S = { scenario: 'riverton', lang: 'en' }; /* V3.5 §18.1: the switch of V3.4.6 is gone, there is one behaviour */
+/* ================================================================== [City] the city, the user and the organisation (10 December 2026)
+   What a user is shown depends on the profile: the city it belongs to, and the organisation the city reports to.
+   - CITIES: one data set per city. SCENARIO_CITY says which city a log-in scenario belongs to.
+   - ORGS: what an organisation's cities get (the Report sections today; tabs, questions and wordings as they come).
+     Ask with orgHas('section', 'ge') and ORG().short, never with the city's name.
+   - cityHas(app): which apps are built for the city in this prototype. A prototype limit, not a rule of the organisation.
+   - Riverton's fiction is still written into many templates and constants. For another city the words are exchanged where a page is written
+     (cityOut), from the pairs in "say". Interim: a template that is rewritten to read CITY() directly needs no pair. */
+const CITIES = {
+  riverton: {
+    name: 'Riverton', country: 'Meridia', org: 'gcom', pop: 342000, base: { year: 2019, total: 1690000 },
+    apps: ['report', 'inventory', 'monitor', 'knowledge', 'summary'], /* summary: the Summary for decision makers, written for Riverton only */
+    user: { name: 'Elena Vidal', initials: 'EV', role: 'Climate Officer', email: 'elena.vidal@riverton.gov', org: 'City of Riverton — Environment & Sustainability Department' },
+    prof: { city: 'Riverton', country: 'Meridia', gov: 'City of Riverton', pop: '342.000', popWas: '338.500', area: '187 km²',
+            boundary: 'Municipal boundary of Riverton — same as your inventory boundary',
+            geo: 'River delta city, 12 km of river frontage, low-lying eastern districts',
+            contact: 'Elena Vidal, Climate Officer', lang: 'English', flood: '18%' },
+    say: { name: 'Riverton', country: 'Meridia', user: 'Elena Vidal', mail: 'riverton.gov', risk: 'Maria Keller', colleague: 'Jonas Berg', place: 'Lowmoor',
+           pop: '342.000', popWas: '338.500', area: '187 km²', hazard: 'River flooding',
+           target: '−55% by 2035 vs. 2019', goal1: 'flood protection by 2032', goal2: 'heat-related admissions −40% by 2030',
+           base: '1.690.000', baseVs: 'vs. 2019', baseYear: '(2019)', cut: '−12,5%', districts: 'riverside districts', gridGen: '96.500', warn: 'flood early warning',
+           goal1Long: 'Riverside districts protected to 1-in-100-year flood standard by 2032', goal1Base: 'Baseline 2024: 34% of at-risk properties protected',
+           goal2Long: 'Heat-related excess hospital admissions −40% by 2030', goal2Short: '−40% heat-related admissions by 2030', goal2Base: '310/yr' },
+    /* rows, actions and targets are taken from RAW_ROWS, ACTIONS and ADD_TARGETS below, where V3.5 wrote them */
+  },
+  /* Puerto Sonrisa: a C40 member city (Michael, 10 December 2026). Fiction: see "Eksempelby - Puerto Sonrisa (indholdspakke).md". No real city's figures. */
+  sonrisa: {
+    name: 'Puerto Sonrisa', country: 'Valdorada', org: 'c40', pop: 6940000, base: { year: 2015, total: 21400000 },
+    apps: ['report', 'monitor', 'knowledge'],
+    user: { name: 'Camila Rojas', initials: 'CR', role: 'Climate Officer', email: 'camila.rojas@puertosonrisa.gob.vd', org: 'City of Puerto Sonrisa — Environment & Sustainability Department' },
+    prof: { city: 'Puerto Sonrisa', country: 'Valdorada', gov: 'City of Puerto Sonrisa', pop: '6.940.000', popWas: '6.870.000', area: '1.320 km²',
+            boundary: 'Municipal boundary of Puerto Sonrisa — same as your inventory boundary',
+            geo: 'Port city on a wide bay, 38 km of coast, low-lying harbour districts and hillside neighbourhoods to the south',
+            contact: 'Camila Rojas, Climate Officer', lang: 'English', flood: '11%' },
+    say: { name: 'Puerto Sonrisa', country: 'Valdorada', user: 'Camila Rojas', mail: 'puertosonrisa.gob.vd', risk: 'Diego Herrera', colleague: 'Lucía Paredes', place: 'Bajo Hondo',
+           pop: '6.940.000', popWas: '6.870.000', area: '1.320 km²', hazard: 'Coastal flooding',
+           target: '−50% by 2035 vs. 2015', goal1: 'coastal flood protection by 2034', goal2: 'heat-related admissions −30% by 2030',
+           base: '21.400.000', baseVs: 'vs. 2015', baseYear: '(2015)', cut: '−19,1%', districts: 'harbour districts', gridGen: '1.240.000', warn: 'storm surge early warning',
+           goal1Long: 'Harbour districts protected to 1-in-100-year coastal flood standard by 2034', goal1Base: 'Baseline 2024: 22% of at-risk homes protected',
+           goal2Long: 'Heat-related excess hospital admissions −30% by 2030', goal2Short: '−30% heat-related admissions by 2030', goal2Base: '4.900/yr' },
+    /* tCO₂e 2026: 17.320.000 in all, 2,5 per person. Transportation 48%, stationary energy 30%, waste 22%. A grid with much hydropower. */
+    rows: {
+      sta: [['Residential buildings', 820000, 760000, null],
+            ['Commercial & institutional buildings', 340000, 870000, null],
+            ['Industrial buildings & facilities', 1480000, 690000, null],
+            ['Agriculture', 21000, 9000, null],
+            ['Fugitive emissions', 260000, null, null]],
+      tra: [['On-road', 6940000, 86000, null],
+            ['Railways', 31000, 148000, null],
+            ['Waterborne navigation', 412000, null, null],
+            ['Aviation', 583000, null, null],
+            ['Off-road', 64000, null, null]],
+      was: [['Solid waste disposal', 2310000, null, 640000],
+            ['Biological treatment', 96000, null, 22000],
+            ['Incineration & open burning', 118000, null, null],
+            ['Wastewater', 571000, null, 49000]],
+    },
+    targets: ['Mitigation: −50% by 2035 vs. 2015',
+      'Adaptation goal 1 — coastal flood protection by 2034',
+      'Adaptation goal 2 — heat-related admissions −30% by 2030'],
+    actions: [
+      { id: 'A1', nm: 'Clean power for public buildings and street lighting', sec: 'Energy & Buildings', st: 'Implementation',
+        sum: 'Solar roofs and LED street lighting across Puerto Sonrisa’s 16 districts — 9 of 16 districts completed.',
+        start: '2024', full: '2029', fullEdit: true, fin: 'Secured', red: '212.000 tCO₂e per year',
+        link: 'Mitigation: −50% by 2035 vs. 2015' },
+      { id: 'A2', nm: 'Efficient cooling in municipal buildings', sec: 'Energy & Buildings', st: 'Implementation' },
+      { id: 'A3', nm: 'Electric bus rapid transit', sec: 'Transport', st: 'Implementation',
+        sum: 'Replacing Puerto Sonrisa’s 4.800 diesel buses with electric — 1.150 electric in 2026.',
+        full: '2032', fin: 'Partially secured', red: '385.000 tCO₂e per year at full fleet',
+        link: 'Mitigation: −50% by 2035 vs. 2015' },
+      { id: 'A4', nm: 'Metro line 3 to the southern districts', sec: 'Transport', st: 'Pre-implementation' },
+      { id: 'A5', nm: 'Cycle lanes and safe walking routes', sec: 'Transport', st: 'Implementation' },
+      { id: 'A6', nm: 'Harbour district sea defences (Bajo Hondo)', sec: 'Adaptation', st: 'Pre-implementation',
+        sum: 'Feasibility study completed — Bajo Hondo sea wall and mangrove restoration.',
+        start: '2027', hazard: 'Coastal flooding', link: 'Adaptation goal 1 — coastal flood protection by 2034' },
+      { id: 'A7', nm: 'Landfill gas capture at the two city landfills', sec: 'Waste', st: 'Operation', prev: true },
+      { id: 'A8', nm: 'Organic waste collection & composting', sec: 'Waste', st: 'Implementation' },
+      { id: 'A9', nm: 'Shade trees and cool roofs in hillside neighbourhoods', sec: 'Adaptation', st: 'Implementation' },
+      { id: 'A10', nm: 'Low-emission freight zone for the port', sec: 'Transport', st: 'Scoping' },
+      { id: 'A11', nm: 'Storm surge early-warning system', sec: 'Adaptation', st: 'Operation', prev: true },
+      { id: 'A12', nm: 'Green jobs training for informal waste workers', sec: 'Cross-cutting', st: 'Scoping' },
+    ],
+  },
+};
+CITIES.sonrisa.mon = {
+  drawn: '20 May 2027', due: '30 September 2027',
+  base: { year: 2015, total: 21400000 },
+  t2030: { year: 2030, total: 14980000, pct: 30 },
+  t2035: { year: 2035, total: 10700000, pct: 50 },
+  inv: { 2023: { sta: 5480000, tra: 8410000, was: 3990000 }, 2025: { sta: 5330000, tra: 8350000, was: 3880000 } },
+  invYear: 2026, nowYear: 2026,
+  lanes: ['Scoping', 'Pre-implementation', 'Implementation', 'Operation'],
+  laneShort: ['Scoping', 'Pre-impl.', 'Impl.', 'Operation'],
+  actions: [
+    ['A10', 0, 'm', 'Low-emission freight zone for the port', 'Transport', 'Port freight zone', 'tra'],
+    ['A12', 0, 'x', 'Green jobs training for informal waste workers', 'Cross-cutting', 'Green jobs training', null],
+    ['A4', 1, 'm', 'Metro line 3 to the southern districts', 'Transport', 'Metro line 3', 'tra'],
+    ['A6', 1, 'a', 'Harbour district sea defences (Bajo Hondo)', 'Adaptation  ·  feasibility study done', 'Harbour sea defences', null],
+    ['A1', 2, 'm', 'Clean power for public buildings and street lighting', 'Energy & Buildings  ·  9 of 16 districts', 'Clean power, public buildings', 'sta'],
+    ['A2', 2, 'm', 'Efficient cooling in municipal buildings', 'Energy & Buildings', 'Efficient cooling', 'sta'],
+    ['A3', 2, 'm', 'Electric bus rapid transit', 'Transport  ·  1.150 of 4.800 buses', 'Electric bus rapid transit', 'tra'],
+    ['A5', 2, 'm', 'Cycle lanes and safe walking routes', 'Transport', 'Cycling and walking', 'tra'],
+    ['A8', 2, 'm', 'Organic waste collection & composting', 'Waste', 'Organic waste & composting', 'was'],
+    ['A9', 2, 'a', 'Shade trees and cool roofs in hillside neighbourhoods', 'Adaptation', 'Shade trees and cool roofs', null],
+    ['A7', 3, 'm', 'Landfill gas capture at the two city landfills', 'Waste', 'Landfill gas capture', 'was'],
+    ['A11', 3, 'a', 'Storm surge early-warning system', 'Adaptation  ·  moved here since last report', 'Storm surge early warning', null],
+  ],
+  ghost: { lane: 2, name: 'Storm surge early-warning system', sub: 'stood here in Report 2026' },
+  detail: {
+    A1: { time: '2024 to 2029', lead: 'Sonrisa Energía Pública' },
+    A2: { sum: 'Renewing air conditioning and insulation in 320 municipal buildings, starting with schools and health centres.', time: '2025 to 2031', lead: 'Public Works Department', fin: 'Partially secured', red: '41.000 tCO₂e per year', link: 'Mitigation: −50% by 2035 vs. 2015' },
+    A3: { time: '2023 to 2032', lead: 'Metrobús Sonrisa' },
+    A4: { sum: 'Building 19 km of metro from the centre to the southern hillside districts, with 16 stations.', time: '2027 to 2034', lead: 'Metro de Puerto Sonrisa', fin: 'Partially secured', red: '268.000 tCO₂e per year', link: 'Mitigation: −50% by 2035 vs. 2015' },
+    A5: { sum: 'Extending the protected cycling network from 210 to 600 km, with safe walking routes to schools and stations.', time: '2024 to 2030', lead: 'Mobility Department', fin: 'Partially secured', red: '57.000 tCO₂e per year', link: 'Mitigation: −50% by 2035 vs. 2015' },
+    A6: { time: '2027 to 2034', lead: 'Port and Coast Authority', fin: 'Partially secured' },
+    A7: { sum: 'Capturing the gas from the two city landfills and using it to produce electricity.', time: '2022 to 2026', lead: 'Sonrisa Limpia', fin: 'Secured', red: '430.000 tCO₂e per year', link: 'Mitigation: −50% by 2035 vs. 2015' },
+    A8: { sum: 'Collecting food waste separately from markets and 900.000 households and composting it.', time: '2025 to 2030', lead: 'Sonrisa Limpia', fin: 'Partially secured', red: '185.000 tCO₂e per year', link: 'Mitigation: −50% by 2035 vs. 2015' },
+    A9: { sum: 'Planting 150.000 shade trees and painting roofs white in the hillside neighbourhoods with the least green cover.', time: '2024 to 2030', lead: 'Parks & Environment Department', fin: 'Secured', hazard: 'Extreme heat', link: 'Adaptation goal 2 — heat-related admissions −30% by 2030' },
+    A10: { sum: 'Allowing only low-emission lorries on the roads between the port and the ring road.', time: '2028 to 2031', lead: 'Port and Coast Authority', fin: 'Not secured', red: 'Not estimated', link: 'Mitigation: −50% by 2035 vs. 2015' },
+    A11: { sum: 'Warning residents and businesses in Bajo Hondo and the harbour districts by text message and siren when a storm surge is forecast.', time: '2024 to 2026', lead: 'Civil Protection Service', fin: 'Secured', hazard: 'Coastal flooding', link: 'Adaptation goal 1 — coastal flood protection by 2034' },
+    A12: { sum: 'Training informal waste pickers for jobs in the new collection and composting services.', time: '2028 to 2031', lead: 'Employment & Social Inclusion Office', fin: 'Not secured', red: 'Not estimated', link: 'Mitigation: −50% by 2035 vs. 2015' },
+  },
+  prevActions: 2,
+  progress: [
+    { v: 9 / 16, c: '9 of 16', small: true, t: 'Clean power for public buildings and street lighting', s: 'districts completed · goal: all 16 by 2029',
+      b: ['— solar roofs and LED street lighting', '— finance secured', '— ≈ 212.000 t a year when complete'] },
+    { v: 1150 / 4800, c: '1.150', t: 'Electric bus rapid transit', s: 'of 4.800 buses electric · goal: whole fleet',
+      b: ['— 58 g CO₂ per passenger-km, down from 81', '— finance partly secured', '— ≈ 385.000 t a year at full fleet'] },
+    { v: 1 / 4, c: '1 of 4', small: true, t: 'Harbour district sea defences (Bajo Hondo)', s: 'stages: feasibility study done, works start 2027',
+      b: ['— covers coastal flooding', '— linked to the coastal flood-protection goal for 2034'] },
+  ],
+  hazards: [
+    { nm: 'Coastal flooding', p: 4, m: 3, acts: 2, lbl: '2 actions', short: 'High probability · 2 actions', met: 'sea defences and an early-warning system',
+      txt: 'Storm surge early-warning system, in operation · Harbour district sea defences, pre-implementation · harbour districts Bajo Hondo and El Muelle most affected · increasing by 2030' },
+    { nm: 'Extreme heat', p: 3, m: 2, acts: 1, lbl: '1 action', short: 'Medium-high · 1 action',
+      txt: 'Shade trees and cool roofs, in implementation · public health and energy demand most affected' },
+    { nm: 'Water scarcity', p: 1, m: 2, acts: 0, lbl: 'no action', short: 'Medium-low · no action yet',
+      txt: 'No action yet · water supply to the hillside neighbourhoods most affected · increasing in the long term' },
+  ],
+  levels: ['Low', 'Medium-low', 'Medium', 'Medium-high', 'High'],
+  goals: [
+    { t: 'Harbour districts protected to the 1-in-100-year coastal flood standard', s: '22% → 27% protected · goal 100% by 2034',
+      short: 'Coastal flood protection, goal 2034', say: 'coastal flood protection', base: 22, now: 27, goal: 100, y0: 2024, y1: 2034 },
+    { t: 'Heat-related hospital admissions −30%', s: '4.900 → 4.610 admissions a year · goal 3.430 by 2030',
+      short: 'Heat admissions −30%, goal 2030', say: 'heat admissions', base: 4900, now: 4610, goal: 3430, y0: 2023, y1: 2030 },
+  ],
+  who: { cols: ['Coastal flooding', 'Extreme heat', 'Water scarcity'],
+         rows: [['Elderly', [1, 1, 0]], ['Low-income households', [1, 0, 0]], ['Chronically ill', [0, 1, 0]]],
+         note: 'No group named for water scarcity' },
+  reports: [
+    { y: 2024, st: 'CARRIED IN', mini: 'carried in', cr: 'carried in' },
+    { y: 2025, st: 'NO REPORT', mini: 'no report', cr: 'no report' },
+    { y: 2026, st: 'APPROVED', mini: 'approved', cr: 'approved' },
+    { y: 2027, st: 'DRAFT', mini: 'draft', cr: 'draft' },
+  ],
+};
+const SCENARIO_CITY = { riverton: 'riverton', firsttime: 'riverton', sonrisa: 'sonrisa' };
+const ORGS = {
+  gcom: { name: 'Global Covenant of Mayors', short: 'GCoM', section: ['profile', 'inv', 'risk', 'cap', 'po'],
+          monitor: ['overview', 'actions', 'mitigation', 'adaptation', 'recognition'], badges: true,
+          invExtra: true /* Report / Emissions Inventory, expanded: for GCoM's cities (Michael, 10 December 2026) */ },
+  c40:  { name: 'C40 Cities', short: 'C40', section: ['profile', 'inv', 'risk', 'cap', 'po', 'ge'],
+          monitor: ['overview', 'actions', 'mitigation', 'adaptation'], /* Recognition shows GCoM's badges: not for a C40 city */
+          /* wordings that name GCoM as the receiver, for a C40 city: [what the templates say, what a C40 city reads].
+             Michael, 10 December 2026: "GCoM" becomes "C40" throughout. The footer's line about the service stays. */
+          say: [['GCoM', 'C40'], ['GCoM signatory', 'C40 member city'],
+                ['progress to Global Covenant of Mayors', 'progress to C40 Cities'],
+                ['the Global Covenant of Mayors (GCoM)', 'C40 Cities (C40)'], ['to the Global Covenant of Mayors', 'to C40 Cities']] },
+};
+const S = { scenario: 'riverton', lang: 'en' };
+const CITY = () => CITIES[SCENARIO_CITY[S.scenario]] || CITIES.riverton;
+const ORG = () => ORGS[CITY().org];
+const orgHas = (kind, key) => (ORG()[kind] || []).includes(key);
+const cityHas = app => CITY().apps.includes(app);
+const DAY2 = () => !!(DATA[S.scenario] || {}).hasData; /* the scenario starts with work already done (V3.5 asked for the scenario's name) */
+/* the words of Riverton's fiction exchanged for the city's own, in one pass, longest first. Riverton itself passes straight through. */
+function cityOut(html) {
+  const c = CITY(); if (c === CITIES.riverton || !html) return html;
+  if (!c.re) {
+    const from = CITIES.riverton.say, map = {};
+    Object.keys(from).forEach(k => { if (c.say[k] != null && c.say[k] !== from[k]) map[from[k]] = c.say[k]; });
+    (ORG().say || []).forEach(([a, b]) => { if (b) map[a] = b; });
+    c.map = map;
+    c.re = new RegExp(Object.keys(map).sort((a, b) => b.length - a.length).map(k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  }
+  return html.replace(c.re, m => c.map[m]);
+}
+function cityFix(id) { const el = document.getElementById(id), c = CITY(); if (!el || c === CITIES.riverton) return; const h = el.innerHTML, o = cityOut(h); if (o !== h) el.innerHTML = o; }
+/* the city's data set is put where V3.5's templates read it (at log-in and log-out) */
+function loadCity() {
+  const c = CITY();
+  Object.keys(RAW_ROWS).forEach(k => { RAW_ROWS[k] = JSON.parse(JSON.stringify(c.rows[k])); });
+  ACTIONS.splice(0, ACTIONS.length, ...c.actions);
+  ADD_TARGETS.splice(0, ADD_TARGETS.length, ...c.targets);
+}
+/* an app that is not built for this city in the prototype */
+function notPart(app) {
+  return cityOut(frame({ top: topBar(APP_NAME[app]), body: `
+  <section class="lsec" style="border-bottom:none;">
+    <span class="kicker">${APP_NAME[app]}</span>
+    <div class="tile"><span class="big">Not part of this prototype</span>
+      <span class="micro">In this scenario only Report and Monitor are built for ${CITY().name}. Choose a @@ scenario at log-in to see ${APP_NAME[app]}.</span></div>
+  </section>
+  ${footGap()}`, foot: footer() })).replace('@@', 'Riverton');
+} /* V3.5 §18.1: the switch of V3.4.6 is gone, there is one behaviour */
 
 /* Figma-exported assets (landing-loggedout 105:4840 + Footer 139:592), embedded as data URIs */
 const A = {
@@ -2761,26 +3073,27 @@ const DATA = {
     cta: 'Start report →',
   }
 };
+DATA.sonrisa = DATA.riverton; /* the same day-2 state. The city's name is exchanged where the page is written */
 const D = () => DATA[S.scenario];
 
 /* ------------------------------------------------------------------ [Shell] helpers */
 const fmt = n => n.toLocaleString('da-DK');
-const pc  = t => (Math.round(t / 342000 * 10) / 10).toLocaleString('da-DK', { minimumFractionDigits: 1 });
-const NOW = () => S.scenario === 'riverton' ? '20 May 2027' /* V3.2 fix 3: the scenario day (was 18 May) */ : 'just now';
+const pc  = t => (Math.round(t / CITY().pop * 10) / 10).toLocaleString('da-DK', { minimumFractionDigits: 1 });
+const NOW = () => DAY2() ? '20 May 2027' /* V3.2 fix 3: the scenario day (was 18 May) */ : 'just now';
 
 /* mutable prototype state — reset when a scenario is chosen on the login page */
 let ST;
 function initState() {
-  const r = S.scenario === 'riverton';
+  const r = DAY2(), c = CITY();
+  loadCity();
   ST = {
     prof: {
       confirmed: r, confirmedNote: r ? '17 May 2027' : '', touched: false,
-      v: { city: 'Riverton', country: 'Meridia', gov: 'City of Riverton',
-           pop: r ? '342.000' : '338.500', area: '187 km²',
-           boundary: 'Municipal boundary of Riverton — same as your inventory boundary',
-           geo: 'River delta city, 12 km of river frontage, low-lying eastern districts',
-           contact: 'Elena Vidal, Climate Officer', lang: 'English', flood: '18%' },
-      state: r ? { pop: { k: 'EDITED BY YOU', note: 'Updated by you, 17 May 2027 — was 338.500' } } : {},
+      v: { city: c.prof.city, country: c.prof.country, gov: c.prof.gov,
+           pop: r ? c.prof.pop : c.prof.popWas, area: c.prof.area,
+           boundary: c.prof.boundary, geo: c.prof.geo,
+           contact: c.prof.contact, lang: c.prof.lang, flood: c.prof.flood },
+      state: r ? { pop: { k: 'EDITED BY YOU', note: 'Updated by you, 17 May 2027 — was ' + c.prof.popWas } } : {},
       flood: false
     },
     inv: { imported: r, src: 'app', secSrc: r ? { sta: 'app', tra: 'app', was: 'app' } : {},
@@ -2795,8 +3108,7 @@ function initState() {
     cap: { imported: r, via: r ? 'plan' : null, sel: r ? ['A1', 'A3', 'A6'] : [],
            added: [], removed: [], stat: {}, fin: {}, open: {}, menu: null,
            v: {}, ed: {}, af: {}, adding: null, addOpen: true },
-    user: { name: 'Elena Vidal', role: 'Climate Officer', email: 'elena.vidal@riverton.gov',
-            org: 'City of Riverton — Environment & Sustainability Department' },
+    user: { name: c.user.name, role: c.user.role, email: c.user.email, org: c.user.org },
     submitted: false
   };
 }
@@ -2889,9 +3201,10 @@ const ACTIONS = [
   { id: 'A10', nm: 'Flood early-warning system', sec: 'Adaptation', st: 'Operation', prev: true },
 ];
 
+CITIES.riverton.rows = JSON.parse(JSON.stringify(RAW_ROWS)); CITIES.riverton.actions = ACTIONS.slice();
 /* derived section list — reacts to scenario AND to what the user has done */
 function secList() {
-  const r = S.scenario === 'riverton';
+  const r = DAY2();
   const p = ST.prof, i = ST.inv, c = ST.cap;
   return [
     { id: 'profile', nm: 'City Profile', route: '#/sec/profile', who: p.confirmed ? 'Elena Vidal, 17 May' : '',
@@ -2901,7 +3214,8 @@ function secList() {
           (p.state.pop ? ' · Population ' + (p.state.pop.k === 'IMPORTED' ? 'updated from public sources' : 'updated by you') : '')
         : 'Prefilled from your GCoM profile — check it, every value stays editable' },
     { id: 'inv', nm: 'Emissions Inventory', route: '#/sec/inventory', who: i.imported ? 'Elena Vidal, 18 May' : '',
-      st: i.imported ? 'done' : 'todo', pct: i.imported ? 1 : 0,
+      st: i.imported ? (qxLeft() ? 'prog' : 'done') : 'todo', pct: i.imported ? (qxLeft() ? .8 + .05 * (INVX.req - qxLeft()) : 1) : 0,
+      label: i.imported && qxLeft() ? `${qxLeft()} question${qxLeft() === 1 ? '' : 's'} left` : '',
       meta: i.imported
         ? INV_SOURCES[i.src || 'app'].line + (Object.keys(i.edits).length && i.src !== 'typed'
             ? ` — ${Object.keys(i.edits).length} value${Object.keys(i.edits).length === 1 ? '' : 's'} edited by you` : '')
@@ -2917,7 +3231,7 @@ function secList() {
     { id: 'po', nm: 'Progress & Outcomes', route: null, st: 'todo', pct: 0,
       meta: c.sel.length ? 'Will ask about your ' + c.sel.length + ' selected actions' : 'Opens when you have chosen priority actions' },
     { id: 'ge', nm: 'Governance & Equity', route: null, st: 'todo', pct: 0, meta: '5 questions · direct entry' },
-  ];
+  ].filter(s => orgHas('section', s.id)); /* the organisation decides the sections: Governance & Equity is C40's (Michael, 10 December 2026) */
 }
 const doneCount = () => secList().filter(s => s.st === 'done').length;
 
@@ -2955,12 +3269,12 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
           : '<button onclick="event.stopPropagation();go(\'#/home\')">part of Digital Service</button>'}</span></span>
     </div>
     <div class="utils"><button class="waffle" aria-label="Digital Service apps" onclick="openMenu()">${SYMBOLS.grid}<span class="lbl">${ds ? 'Tools' : APP_NAME[key]}</span>${SYMBOLS.chevron}</button>
-      <button class="dwho" type="button" tabindex="-1" aria-hidden="true" onclick="event.stopPropagation();go('#/profile')">Elena Vidal</button><button class="avatar" aria-label="Your profile — Elena Vidal" onclick="go('#/profile')">EV</button>
+      <button class="dwho" type="button" tabindex="-1" aria-hidden="true" onclick="event.stopPropagation();go('#/profile')">Elena Vidal</button><button class="avatar" aria-label="Your profile — Elena Vidal" onclick="go('#/profile')">${CITY().user.initials}</button>
     </div>
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.0.2'; /* V3.1 §0: the version is shown only in the landing page footer */
+const PROTO_VERSION = 'V4.0.4'; /* V3.1 §0: the version is shown only in the landing page footer */
 function footer(tight, o = {}) {
   return `
   <footer class="foot2 ${tight ? 'tight' : ''}">
@@ -2978,7 +3292,7 @@ function footer(tight, o = {}) {
 /* ------------------------------------------------------------------ [Shell] suite menu */
 function renderSuite() {
   const apps = [
-    ['report', 'Report', 'Report your city’s progress to Global Covenant of Mayors', 'REPORT', S.scenario === 'riverton' ? 'SAVED' : ''],
+    ['report', 'Report', 'Report your city’s progress to Global Covenant of Mayors', 'REPORT', DAY2() ? 'SAVED' : ''],
     ['inventory', 'Inventory', 'Create your inventory to plan and track progress', '#/inventory', ''],
     ['plan', 'Plan', 'Design your city’s climate action plan one action at a time', '', ''],
     ['risk', 'Risk', 'Assess vulnerability indicators and climate change hazards.', '', ''],
@@ -3102,7 +3416,7 @@ views['#/home'] = () => {
       <span>${ST.submitted ? 'Submitted Friday 21 May 2027, 11:32 — you can still edit until it is approved' : d.heroMeta}</span></div>
     <div><button class="btn cta" onclick="go('#/report')">${d.cta}</button></div>
   </section>`, body: `
-  ${d.hasData ? `${homeMonitorWindow()} <!-- V3 phase 3: Your report 2027 so far → window into Monitor (Figma 438:4992); the badge card is gone (Michael 29.10: Recognition covers it) -->`
+  ${d.hasData && !cityHas('monitor') ? '' : d.hasData ? `${homeMonitorWindow()} <!-- V3 phase 3: Your report 2027 so far → window into Monitor (Figma 438:4992); the badge card is gone (Michael 29.10: Recognition covers it) -->`
     : `<section class="lsec">
     <span class="kicker">Your report 2027 so far</span>
     <div class="tile"><span class="big">Nothing here yet</span>
@@ -3131,7 +3445,7 @@ views['#/home'] = () => {
 
 views['#/report'] = () => {
   const d = D();
-  const r = S.scenario === 'riverton';
+  const r = DAY2();
   /* V2.1b — Report home per Figma 302:1617: year selectors, "Report 2027 (Draft)" heading + status line,
      sections without dividers, "Where your data comes from" card. Deadline line and per-section meta lines kept (Michael, 06.09). */
   const years = (r ? ['2025', '2026'] : []).map(y => `<span class="yearpill past" data-help="Submitted report — not part of this prototype">${y}</span>`).join('')
@@ -3159,7 +3473,7 @@ views['#/report'] = () => {
     </div>
     <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:start; margin-top:-8px;">
       <div class="card" style="gap:22px;">
-        <div><h3>Report sections</h3><span class="micro" style="font-size:13px;">${doneCount()} of 6 complete</span></div>
+        <div><h3>Report sections</h3><span class="micro" style="font-size:13px;">${doneCount()} of ${secList().length} complete</span></div>
         <div style="display:flex; flex-direction:column; gap:22px;">
         ${secList().map(s => `
           <div class="secrow nodiv" ${s.route ? `onclick="go('${s.route}')" style="cursor:pointer;"` : ''}>
@@ -3180,17 +3494,17 @@ views['#/report'] = () => {
             <div class="insight"><span class="big num">${fmt(invTotal())} <span style="font-size:13px;font-weight:400;">tCO₂e</span></span>
               <span class="micro">Total emissions 2026 · ${pc(invTotal())} tCO₂e per capita</span>
               <span class="micro">${invSrc().line}</span></div>
-            <div class="insight"><span class="big num">−${fmt1(MR((1 - invTotal() / 1690000) * 100))}%</span>
+            <div class="insight"><span class="big num">−${fmt1(MR((1 - invTotal() / CITY().base.total) * 100))}%</span>
               <span class="micro">vs. 2019 baseline (1.690.000 tCO₂e)</span>
               <span class="micro">City Profile · Emissions Inventory</span></div>
             <div class="insight"><span class="big">River flooding</span>
               <span class="micro">Highest probability hazard · riverside districts most affected</span>
               <span class="micro">Risk Assessment · completed by Maria Keller</span></div>
-          </div>${D().mon ? `
+          </div>${D().mon && cityHas('monitor') ? `
           <div class="monbox"><span class="h">See what your report adds up to</span>
             <span class="t">Monitor draws the report as it stands today: emissions, actions, adaptation and recognition.</span>
             <div class="rw"><button class="mb" onclick="go('#/monitor')">Open in Monitor →</button>
-              <a class="ml" href="#/monitor/council-report" target="_blank" onclick="return monCouncil(this)">${MON_FILE}<span>Summary for decision makers</span></a></div></div>` : '' /* V3.4.9 §17.3: there when Monitor has a report to draw */}`
+              ${cityHas('summary') ? `<a class="ml" href="#/monitor/council-report" target="_blank" onclick="return monCouncil(this)">${MON_FILE}<span>Summary for decision makers</span></a>` : ''}</div></div>` : '' /* V3.4.9 §17.3: there when Monitor has a report to draw */}`
           : `<span class="micro" style="font-size:13px;">Insights appear here as your report fills in.</span>`}
         </div>
         <div class="card"><h3>Still missing</h3>
@@ -3198,7 +3512,8 @@ views['#/report'] = () => {
             ${d.hasData ? `
             <li>Choose priority actions <span>import from Plan</span></li>
             <li>Progress &amp; Outcomes <span>after actions</span></li>
-            <li>Governance &amp; Equity <span>5 questions</span></li>`
+${orgHas('section', 'ge') ? `
+            <li>Governance &amp; Equity <span>5 questions</span></li>` : ''}`
             : `<li>Everything — and that’s fine <span>start anywhere</span></li>
                <li>City Profile is the quickest win <span>2 minutes</span></li>`}
           </ul>
@@ -3290,8 +3605,18 @@ function shellSecs() {
   return [{ id: 'overview', nm: 'Overview', route: '#/report', st: 'overview', pct: overall, who: '', summary: doneCount() + ' of ' + secs.length + ' sections complete' }]
     .concat(secs, [{ id: 'review', nm: 'Review & Submit', route: '#/review', st: 'todo', pct: 0, who: '' }]);
 }
-const stLabel = s => s.st === 'done' ? 'Complete' : s.st === 'prog' ? 'In progress' : 'Not started';
+const stLabel = s => s.label ? s.label : s.st === 'done' ? 'Complete' : s.st === 'prog' ? 'In progress' : 'Not started';
 const NOT_IN_PROTO = 'Not part of this prototype';
+/* the header of a Report section as Daniel draws it (frame 335:35045): the status as a chip above the title, the title alone,
+   the intro at most 930 wide, and the section's action at the right, in line with the foot of the intro (Part A, 10 December 2026) */
+function secHead(title, intro, action) {
+  return `<div class="rhead">
+        <span class="rchip">${ST.submitted ? 'In review' : 'Draft'}</span>
+        <h1>${title}</h1>
+        <div class="rrow"><p class="sub">${intro}</p>${action || ''}</div>
+      </div>`;
+}
+const unitH = v => String(v).replace(' tCO₂e', '<span class="un">tCO₂e</span>'); /* the unit small and mono beside a figure */
 function stepBar(cur, dir) {
   const segs = shellSecs().map(s => {
     const isCur = s.id === cur, dim = !s.route;
@@ -3303,7 +3628,7 @@ function stepBar(cur, dir) {
       ? `<span class="pl">${s.summary}</span>`
       : `<span class="pl">${pct} % · ${stLabel(s)}</span>${s.id === 'inv' && repInvNewer() ? `<span class="pl newv">${repInvNewer().waiting ? `${ivPlural(repInvNewer().waiting, 'change')} not in this draft` : `Newer version ready · ${ivVL(repInvNewer().L)}`}</span>`
         : s.who ? `<span class="pl who">${s.who}</span>` : ''}`;
-    const panel = isCur ? '' : dim
+    const panel = isCur ? (s.st === 'overview' ? '' : `<span class="curst">${stLabel(s)}</span>`) : dim
       ? `<span class="segpanel"><span class="pn" style="color:var(--grey);">${label}</span><span class="pst"><span class="pl wrap">${NOT_IN_PROTO}</span></span></span>`
       : `<span class="segpanel">
         <span class="pn">${label}</span>
@@ -3356,11 +3681,7 @@ views['#/sec/profile'] = () => {
   return frame({ top: topBar('Report'), tabs: stepBar('profile', 'down'), body: `
   <div class="content sec"><div class="seclayout">
     <div class="seccol">
-      <div>
-        <h1>City Profile <span style="color:var(--grey);">(${ST.submitted ? 'In review' : 'Draft'})</span></h1>
-        <p class="sub" style="margin-top:4px;">Your city’s basic information</p>
-      </div>
-      <button class="importcta" onclick="openOv('pub')">Import public data</button>
+      ${secHead('City Profile', 'Your city’s basic information', `<button class="importcta" onclick="openOv('pub')">Import public data <span aria-hidden="true">→</span></button>`)}
       <div class="card"><h3>Your city</h3>
         <div class="pfgrid">
           ${pfField('City', p.v.city, { k: 'p:city', chip: c('city'), meta: m('city') })}
@@ -3462,23 +3783,24 @@ function foldout(sec) {
     return `<td class="num nkcell">${invDiffMark(sec, idx, col)}${content}</td>`;
   };
   return `<div class="invpanel">
+    ${app && qxOn() ? '<span class="micro qx-hint">Click a sub-sector to see what came with it</span>' : ''}
     ${app ? repFromLine(sec) : typed ? '<span class="micro">Click a cell and type. Enter saves. Leave a cell empty if you have no figure, or give it a notation key.</span>' : '<span class="micro">Click a value to change it.</span>'}
     <table class="sub">
       <thead><tr><th>Sub-sector</th><th>Direct (tCO₂e)</th><th>Grid-supplied (tCO₂e)</th><th>Outside boundary</th><th>Total (tCO₂e)</th></tr></thead>
       <tbody>
-        ${ST.inv.rows[sec].map((r, idx) => `<tr>
-            <td>${r[0]}</td>
+        ${ST.inv.rows[sec].map((r, idx) => `<tr${app && qxOn() ? ` class="qx-row${QX().sub === sec + ':' + idx ? ' on' : ''}" onclick="qxSub(event, '${sec}', ${idx})"` : ''}>
+            <td>${app && qxOn() ? `<button class="qx-rowb" aria-expanded="${QX().sub === sec + ':' + idx}" id="qxrow-${sec}-${idx}">${r[0]}<i aria-hidden="true">⌄</i></button>` : r[0]}</td>
             ${cell(idx, 1, r[1])}
             ${cell(idx, 2, r[2])}
             ${cell(idx, 3, r[3], true)}
             <td class="num">${typed && r[1] == null && r[2] == null && r[3] == null ? '<span style="color:var(--grey);">—</span>' : fmt(rowTotal(r))}</td>
-          </tr>`).join('')}
+          </tr>${app && qxOn() && QX().sub === sec + ':' + idx ? `<tr class="qx-open"><td colspan="5">${qxSubBox(sec, idx)}</td></tr>` : ''}`).join('')}
         <tr class="tot"><td>${meta.name} — subtotal</td>
           <td class="num" style="color:var(--grey);">—</td><td class="num" style="color:var(--grey);">—</td>
-          <td class="num" style="color:var(--grey);">—</td><td class="num">${repSecVal(sec)}</td></tr>
+          <td class="num" style="color:var(--grey);">—</td><td class="num">${repSecVal(sec).replace(' tCO₂e', '')}</td></tr>
       </tbody>
     </table>
-    <span class="micro">${meta.foot()}</span>
+    <span class="micro notes">${meta.foot().split(/(?<=\.)\s+(?=[A-Z])/).map(l => `<span>${l}</span>`).join('')}</span>
   </div>`;
 }
 function sectorBar(sec) {
@@ -3494,7 +3816,7 @@ function sectorBar(sec) {
         <span class="nm">${meta.name}${sub ? `<span class="dev" style="display:block;">${sub}</span>` : ''}${sec === 'tra' && open
           ? `<span style="display:block; margin-top:4px;"><span class="u" style="font-size:12px;"
               onclick="event.stopPropagation();openKn('guide-transport')">Guide: Reporting transportation →</span></span>` : ''}</span>
-        <span class="v num">${repSecVal(sec)}</span><span class="chev">⌄</span></button>
+        <span class="v num">${unitH(repSecVal(sec))}</span><span class="chev">⌄</span></button>
     </div>
     ${open ? foldout(sec) : ''}
   </div>`;
@@ -3506,8 +3828,8 @@ function neBar(id, name) {
       <button class="l1" onclick="tgFold('${id}')">
         <span class="nm">${name}
           <span class="dev" style="display:block;">Not required for Riverton — still valuable to report ·
-            <span class="u" style="color:var(--ink); font-size:11px;"
-              onclick="event.stopPropagation();openKn('guide-ne')">Read why →</span></span></span>
+            <span class="u yl"
+              onclick="event.stopPropagation();openKn('guide-ne')">Read why</span></span></span>
         <span class="v" style="color:var(--grey); font-weight:400; font-size:15px;">Not estimated (NE)</span>
         <span class="chev">⌄</span></button>
     </div>
@@ -3533,7 +3855,7 @@ views['#/sec/inventory'] = () => {
     ? `<div class="softcard">
         <span style="font-size:14px; color:var(--grey);">Nothing in your report yet. No file and no app to import from?<button class="typein" onclick="repTypeStart()">Type the figures in →</button></span>
       </div>`
-    : `${aboutBar()}
+    : `${qxSaving()}${aboutBar()}
       <div style="display:flex; flex-direction:column; gap:16px;">
         ${['sta', 'tra', 'was'].map(sectorBar).join('')}
         ${neBar('ippu', 'Industrial processes &amp; product use (IPPU)')}
@@ -3541,20 +3863,18 @@ views['#/sec/inventory'] = () => {
         <div style="background:var(--paper); border:1px solid var(--ink); border-radius:6px; padding:22px 24px;
           display:flex; justify-content:space-between; align-items:center; gap:24px;">
           <div><span style="font-size:16px; font-weight:600; display:block;">Total emissions 2026</span>
-            <span class="micro num">Excluding grid-supplied generation${repTyped() ? '' : ' (96.500 tCO₂e, reported separately)'} · IPPU &amp; AFOLU: not reported (NE)</span></div>
+            <span class="micro num">Excluding grid-supplied generation${repTyped() ? '' : ' (96.500 tCO₂e, reported separately)'} · IPPU &amp; AFOLU: not reported (NE) · ${repAnySoFar() ? repTypedMissing() : `${pc(t)} tCO₂e per capita`}</span></div>
           <div style="text-align:right;">
-            <span class="num" style="font-size:22px; font-weight:700; display:block;">${repTyped() && !['sta', 'tra', 'was'].some(k => repTypedSt(k).got) ? '—' : `${fmt(t)} tCO₂e${repAnySoFar() ? ' so far' : ''}`}</span>
-            <span class="micro num">${repAnySoFar() ? repTypedMissing() : `${pc(t)} tCO₂e per capita`}</span></div>
+            <span class="num" style="font-size:22px; font-weight:700; display:block;">${repTyped() && !['sta', 'tra', 'was'].some(k => repTypedSt(k).got) ? '—' : unitH(`${fmt(t)} tCO₂e${repAnySoFar() ? ' so far' : ''}`)}</span></div>
         </div>
+        ${qxEnergyBar()}
+        ${qxQuestionsBar()}
       </div>`;
   return frame({ top: topBar('Report'), tabs: stepBar('inv', 'down'), body: `
   <div class="content sec"><div class="seclayout">
     <div class="seccol">
-      <div>
-        <h1>Emissions Inventory <span style="color:var(--grey);">(${ST.submitted ? 'In review' : 'Draft'})</span></h1>
-        <p class="sub" style="margin-top:4px; max-width:none;">Your city’s greenhouse gas emissions for the accounting year 2026${!i.imported ? '. Import them, or type them in.' : repTyped() ? '. Typed in here, editable until you submit.' : (i.src || 'app') === 'app' ? ' — imported from the Inventory app. The figures are changed in Inventory.' : ' — imported from the Inventory app, editable until you submit.'}</p>
-      </div>
-      <button class="importcta" onclick="repImportAsk()">Import your inventory data</button>
+      ${secHead('Emissions Inventory', `Your city’s greenhouse gas emissions for the accounting year 2026${!i.imported ? '. Import them, or type them in.' : repTyped() ? '. Typed in here, editable until you submit.' : (i.src || 'app') === 'app' ? ', imported from the Inventory app. The figures are changed in Inventory.' : ', imported from the Inventory app, editable until you submit.'}`,
+        `<button class="importcta" onclick="repImportAsk()">Import your inventory data <span aria-hidden="true">→</span></button>`)}
       ${i.imported ? repInvNotice() : ''}
       ${main}
     </div>
@@ -3756,7 +4076,7 @@ function whereYouStand() {
         <span class="micro">Based on Inventory 2026 and your plan</span></div>
       <div><span style="font-size:13px;">Your heat goal (−40% heat-related admissions by 2030) has 1 supporting action.</span><br>
         <button class="u" onclick="openKn('sydney')">See the case: Sydney cools the city with more green spaces →</button></div>
-      <div><span style="font-size:13px;">Transportation is 32% of Riverton’s emissions — your report includes 2 transport actions.</span><br>
+      <div><span style="font-size:13px;">Transportation is ${Math.round(secTotal('tra') / invTotal() * 100)}% of Riverton’s emissions — your report includes 2 transport actions.</span><br>
         ${helpLink('See how other cities strengthened transport action →')}</div>
     </div>`;
 }
@@ -3829,11 +4149,7 @@ views['#/sec/cap'] = () => {
   return frame({ top: topBar('Report'), tabs: stepBar('cap', 'down'), body: `
   <div class="content sec"><div class="seclayout">
     <div class="seccol">
-      <div>
-        <h1>Climate Action Plan <span style="color:var(--grey);">(${ST.submitted ? 'In review' : 'Draft'})</span></h1>
-        <p class="sub" style="margin-top:4px; max-width:none;">Your city’s climate action plan and the actions you report progress on — imported from the Plan app, editable until you submit.</p>
-      </div>
-      <button class="importcta" onclick="openOv('cap')">Import your plan</button>
+      ${secHead('Climate Action Plan', 'Your city’s climate action plan and the actions you report progress on, imported from the Plan app, editable until you submit.', `<button class="importcta" onclick="openOv('cap')">Import your plan <span aria-hidden="true">→</span></button>`)}
       ${main}
     </div>
   </div></div>
@@ -3895,7 +4211,7 @@ views['#/profile'] = () => {
       </div>
       <div class="softcard" style="flex-direction:row; gap:6px; padding:14px 18px;">
         <strong style="font-size:13px;">Preview:</strong>
-        <span class="num" style="font-size:13px;">1.478.000 tCO₂e total · 4,3 tCO₂e per capita · 187 km² · 21.500 TJ</span></div>
+        <span class="num" style="font-size:13px;">1.478.000 tCO₂e total · 4,3 tCO₂e per capita · 187 km² · 18.200 TJ</span></div>
     </div>
     <div class="card" style="gap:18px;">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
@@ -3960,7 +4276,7 @@ views['#/knowledge'] = () => frame({ top: topBar('Knowledge'), hero: `<div class
 /* --------------------------------------------------------- [Report] review & submit */
 /* --------------------------------------------- [Report] review & submit (Figma 144:587) */
 views['#/review'] = () => {
-  const r = S.scenario === 'riverton';
+  const r = DAY2();
   const capSel = ST.cap.imported ? ST.cap.sel.length : 10;
   const rows = r
     ? [['City Profile', 'Confirmed by you, 17 May · population updated', '#/sec/profile'],
@@ -3968,7 +4284,7 @@ views['#/review'] = () => {
        ['Risk Assessment', 'Completed by Maria Keller, 14 May', ''],
        ['Climate Action Plan', `Imported from your plan · ${capSel} priority actions selected`, '#/sec/cap'],
        ['Progress & Outcomes', `Status reported for all ${capSel} selected actions`, ''],
-       ['Governance & Equity', '5 questions answered', '']].map(([nm, meta, route]) => ({
+       ['Governance & Equity', '5 questions answered', '']].filter(x => x[0] !== 'Governance & Equity' || orgHas('section', 'ge')).map(([nm, meta, route]) => ({
          nm, meta, route, st: '✓ Complete' }))
     : secList().map(s => ({ nm: s.nm, meta: s.meta + (s.id === 'inv' ? repNewerTail() : ''), route: s.route,
         st: s.st === 'done' ? '✓ Complete' : s.st === 'prog' ? 'In progress' : 'Not started' }));
@@ -4009,7 +4325,7 @@ views['#/review'] = () => {
     </div>
     <div class="revgrid">
       <div style="display:flex; flex-direction:column; gap:12px;">
-        <span class="kicker" style="font-size:11px; color:var(--grey);">Report sections — ${doneCount() + ' of 6' /* V3.2 fix 3: from Report's state, as Overview */} complete</span>
+        <span class="kicker" style="font-size:11px; color:var(--grey);">Report sections — ${doneCount() + ' of ' + secList().length /* V3.2 fix 3: from Report's state, as Overview */} complete</span>
         ${list}
         <div style="display:flex; align-items:center; gap:18px; margin-top:12px;">
           <button class="btn cta" onclick="openOv('submit')">Submit to GCoM</button>
@@ -4018,7 +4334,7 @@ views['#/review'] = () => {
       </div>
       <div style="display:flex; flex-direction:column; gap:16px;">
         ${gaps}
-        <div class="card" style="gap:12px;">
+        <div class="card" style="gap:12px;${ORG().badges ? '' : ' display:none;' /* GCoM's badges: not for a city of another organisation */}">
           <h3 style="font-size:17px;">What submitting earns Riverton</h3>
           <div><strong style="font-size:14px;">Mitigation</strong><br>
             <span style="font-size:13px;">GHG Inventory ✓ · Reduction Target ✓ · Mitigation Plan ✓</span></div>
@@ -4156,6 +4472,16 @@ function ovBody() {
   if (OV.kind === 'inv') return invOv();
   if (OV.kind === 'invnew') return invNewOv();
   if (OV.kind === 'cap') return capOv();
+  if (OV.kind === 'qxfile') return `
+    <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
+      <h2 style="padding-right:28px;">Add a file</h2>
+      <span class="sub">Additional or historical inventories and other relevant attachments. Spreadsheets and PDF.</span>
+      <button class="dropzone live qx-drop" id="qx-drop" onclick="qxFileTake()" ondragover="event.preventDefault(); this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault(); qxFileTake(event.dataTransfer && event.dataTransfer.files[0] && event.dataTransfer.files[0].name)">
+        <span style="font-size:20px;" aria-hidden="true">↥</span>
+        <strong style="font-size:16px;">Drop your file here, or click to choose one</strong>
+        <span class="micro">Prototype: a click uses ${QX_FILE}</span></button>
+    </div>
+    <div class="mfoot"><button class="u" onclick="closeOv()">Cancel</button><span></span></div></div>`;
   if (OV.kind === 'submit') return `
     <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:12px;">
       <h2 style="padding-right:28px;">Submit Riverton’s 2027 report to GCoM?</h2>
@@ -4325,6 +4651,7 @@ const ADD_SECTORS = ['Energy & Buildings', 'Transport', 'Waste', 'Adaptation', '
 const ADD_TARGETS = ['Mitigation: −55% by 2035 vs. 2019',
   'Adaptation goal 1 — flood protection by 2032',
   'Adaptation goal 2 — heat-related admissions −40% by 2030'];
+CITIES.riverton.targets = ADD_TARGETS.slice();
 function startAdd() {
   if (ST.cap.adding) return;
   ST.cap.adding = { nm: '', sec: '', st: 'Scoping', link: '', fin: 'Not secured', start: '', full: '', red: '', desc: '' };
@@ -4744,7 +5071,7 @@ const HELP_PLACES = {
                ['badge', () => { const b = [...document.querySelectorAll('#view strong')].find(x => x.textContent.trim() === 'Compliant badge 2027'); return b && b.closest('.card'); }]]
 };
 function mountHelpers(route) {
-  (HELP_PLACES[route] || []).forEach(([key, find]) => { const el = find(); if (el) el.dataset.help = HELP_TEXT[key === 'prefilled' && S.scenario !== 'riverton' ? 'prefilledFirst' : key]; });
+  (HELP_PLACES[route] || []).forEach(([key, find]) => { const el = find(); if (el) el.dataset.help = HELP_TEXT[key === 'prefilled' && !DAY2() ? 'prefilledFirst' : key]; });
 }
 let HP = { el: null, timer: null, box: null };
 function hideHelp() { clearTimeout(HP.timer); HP.timer = null; if (HP.box) HP.box.remove(); HP.box = null; HP.el = null; }
@@ -4887,6 +5214,8 @@ DATA.riverton.mon = {
     goal: ['HOW TO', 5, 'Setting adaptation goals you can track'],
   },
 };
+CITIES.riverton.mon = DATA.riverton.mon; /* Monitor's record belongs to the city */
+['reqs', 'matrixCols', 'matrix', 'invMeta', 'articles'].forEach(k => { CITIES.sonrisa.mon[k] = DATA.riverton.mon[k]; }); /* the same for both cities until Puerto Sonrisa gets its own */
 const MON_PAGES = [['overview', 'Overview', '#/monitor'], ['actions', 'Climate actions', '#/monitor/actions'],
   ['mitigation', 'Mitigation', '#/monitor/mitigation'], ['adaptation', 'Adaptation', '#/monitor/adaptation'], ['recognition', 'Recognition', '#/monitor/recognition']];
 const MON_NOT = 'Not part of this prototype.';
@@ -4903,7 +5232,7 @@ function shares(parts) { /* whole percentages that add up to 100 (largest remain
   return fl;
 }
 function monFig() {
-  const M = DATA.riverton.mon;
+  const M = CITY().mon;
   const sec = { sta: secTotal('sta'), tra: secTotal('tra'), was: secTotal('was') };
   const tot = invTotal();
   const [ssta, stra, swas] = shares([sec.sta, sec.tra, sec.was]);
@@ -5029,7 +5358,7 @@ function monBarLines(id) {
   }[id];
 }
 function monBar(cur, dir) {
-  return `<nav class="stepbar monbar ${dir}" aria-label="Monitor pages">${MON_PAGES.map(([id, nm, r]) => {
+  return `<nav class="stepbar monbar ${dir}" aria-label="Monitor pages">${MON_PAGES.filter(p => orgHas('monitor', p[0])).map(([id, nm, r]) => {
     const [la, lh] = tabLabel(nm, dir);
     if (id === cur) return `<span class="seg mseg cur" aria-current="page"${la}>${lh}</span>`;
     const [a, b] = monBarLines(id);
@@ -5064,7 +5393,7 @@ function msec(o) {
 /* V3.4.8 §16.4: one section for what would strengthen the picture. A prompt has its link into the app and, where one belongs to it, an article
    from Knowledge as a small label and a title (the section "From Knowledge" with its three cards is gone). */
 function monKn(k, row) {
-  const a = k && DATA.riverton.mon.articles[k];
+  const a = k && CITY().mon.articles[k];
   if (!a) return '';
   const h = `<span class="mkl">FROM KNOWLEDGE · ${a[0]} · ${a[1]} MIN READ</span><button class="mka" onclick="go('#/knowledge')">${a[2]} →</button>`;
   return row ? `<span class="kr">${h}</span>` : h;
@@ -5096,7 +5425,7 @@ function monDlOpen(where) {
   const w = document.querySelector(`.mdlw[data-w="${where}"]`), b = w.querySelector('.mdlb'), page = w.dataset.page;
   const it = (tag, attrs, name, sub) => `<${tag} class="mi" role="menuitem" tabindex="-1" ${attrs}>${MON_FILE}<span class="a"><b>${name}</b><span>${sub}</span></span></${tag}>`;
   w.insertAdjacentHTML('beforeend', `<div class="mdlm" id="mdlm-${where}" role="menu" aria-labelledby="mdlb-${where}" onkeydown="monDlKey(event)">
-    ${page.startsWith('pub:') ? '' : it('a', `href="#/monitor/council-report" target="_blank" onclick="monDlClose(true); return monCouncil(this)"`, 'Summary for decision makers', '3 pages to print or share')}
+    ${page.startsWith('pub:') || !cityHas('summary') ? '' : it('a', `href="#/monitor/council-report" target="_blank" onclick="monDlClose(true); return monCouncil(this)"`, 'Summary for decision makers', '3 pages to print or share')}
     ${it('button', `onclick="monDlClose(true); window.print()"`, 'This page as PDF', 'as you see it')}
     ${it('button', `onclick="monDlClose(true); monCsv('${page}')"`, 'Figures as CSV', 'the figures behind this page')}</div>`);
   const m = w.querySelector('.mdlm'), r = b.getBoundingClientRect(), h = m.getBoundingClientRect().height;
@@ -5119,7 +5448,7 @@ addEventListener('mousedown', e => { const m = document.querySelector('.mdlm'); 
   const b = m.parentNode.querySelector('.mdlb'); monDlClose();
   setTimeout(() => { if (document.activeElement === document.body && b.isConnected) b.focus({ preventScroll: true }); }, 0); });
 function monDownloads(page) { /* the foot of a Monitor page: where the page was drawn from, and the same button */
-  return `<div class="mdl" style="margin-top:72px;"><span class="meta">Riverton · Report 2027 (Draft) · drawn ${DATA.riverton.mon.drawn}</span>${monDl(page, 'bot')}</div>`;
+  return `<div class="mdl" style="margin-top:72px;"><span class="meta">Riverton · Report 2027 (Draft) · drawn ${CITY().mon.drawn}</span>${monDl(page, 'bot')}</div>`;
 }
 /* the council report opens in a new tab; where the viewer blocks new windows it opens in this one */
 function monCouncil(a) {
@@ -5148,7 +5477,7 @@ views['#/monitor'] = () => monPage('overview', ['Report 2027 · Elena Vidal upda
     ['flag', `${F.progN}`, 'actions with progress reported, the first time', 'Climate actions', '#/monitor/actions'],
     ['right', '1', 'action moved into operation: flood early warning', 'Adaptation', '#/monitor/adaptation'],
     ['check', '2 of 2', 'pillars complete, adaptation goals added', 'Recognition', '#/monitor/recognition'],
-  ];
+  ].filter(x => x[3] !== 'Recognition' || orgHas('monitor', 'recognition'));
   const band = [
     [`${F.sh.tra}%`, `of emissions come from transport. Your plan has ${F.bySec('tra')} transport actions.`, [['Climate Action Plan in Report →', monGo('#/sec/cap')]], 'transport'],
     ['0', 'actions for water scarcity, a hazard you have assessed.', [['Add an action in Report →', 'monAddAct()']], 'water'],
@@ -5178,7 +5507,7 @@ views['#/monitor'] = () => monPage('overview', ['Report 2027 · Elena Vidal upda
 addEventListener('hashchange', () => { if (location.hash !== '#/monitor/actions') ST.monAct = null; });
 const monRed = v => { const m = /^([\d.]+) tCO₂e per year(.*)$/.exec(v || ''); return m ? `≈ ${m[1]} t a year${m[2] || ' when complete'}` : v; };
 function monActInfo(id) {
-  const M = DATA.riverton.mon, a = M.actions.find(x => x[0] === id), R = ACTIONS.find(x => x.id === id) || {}, d = M.detail[id], c = ST.cap, ov = f => c.af[id + ':' + f] && c.af[id + ':' + f].v;
+  const M = CITY().mon, a = M.actions.find(x => x[0] === id), R = ACTIONS.find(x => x.id === id) || {}, d = M.detail[id], c = ST.cap, ov = f => c.af[id + ':' + f] && c.af[id + ':' + f].v;
   return { id, kind: a[2], name: R.nm || a[3], sec: a[2] === 'm' ? R.sec : null, sum: R.sum || d.sum, status: c.stat[id] || R.st || M.lanes[a[1]], time: d.time, lead: d.lead,
     fin: c.fin[id] || R.fin || d.fin, red: a[2] === 'a' ? null : monRed(ov('red') || R.red || d.red), hazard: a[2] === 'a' ? ov('hazard') || R.hazard || d.hazard : null, link: R.link || d.link,
     prog: M.progress.find(p => p.t === a[3]) || null };
@@ -5194,7 +5523,7 @@ function monSel(id, keep) {
     p.querySelector('h3').focus({ preventScroll: true });
   } else if (was) { const t = document.querySelector(`.mtb[data-id="${was}"]`); if (t) t.focus({ preventScroll: true }); }
 }
-function monStep(d) { const ids = DATA.riverton.mon.actions.map(a => a[0]), i = ids.indexOf(ST.monAct); monSel(ids[(i + d + ids.length) % ids.length], true); }
+function monStep(d) { const ids = CITY().mon.actions.map(a => a[0]), i = ids.indexOf(ST.monAct); monSel(ids[(i + d + ids.length) % ids.length], true); }
 addEventListener('keydown', e => { if (e.key === 'Escape' && ST.monAct && location.hash === '#/monitor/actions' && !document.querySelector('#ovhost > *, #knhost > *')) monSel(null); });
 /* Report's Climate Action Plan with this action folded out, or with the form for a new action */
 function monToCap(id) {
@@ -5402,7 +5731,7 @@ views['#/monitor/adaptation'] = () => monPage('adaptation', ['Report 2027 · Ris
     src: 'Risk Assessment · vulnerable groups as reported per hazard' })}
   ${monNudges([['Water scarcity is assessed but has no action in your plan.', [['Add an action in Report →', 'monAddAct()']], 'water'],
                [`Flood protection has covered ${Math.round(g0.dist)}% of the distance in ${Math.round(g0.time)}% of the time.`, [['Open Risk Assessment →', null]], 'goal'],
-               [`Your heat goal has 1 supporting action. Admissions are at ${g1.now}, the goal is ${g1.goal}.`, [['Add an action in Plan →', null]], 'heat']], 104, 20)}
+               [`Your heat goal has 1 supporting action. Admissions are at ${fmt(g1.now)}, the goal is ${fmt(g1.goal)}.`, [['Add an action in Plan →', null]], 'heat']], 104, 20)}
   ${monDownloads('adaptation')}`;
 });
 
@@ -5917,7 +6246,7 @@ async function monCsv(page) {
    Monitor's Overview (monInstruments), and the same headline, both read from the report record (monFig). */
 function homeMonitorWindow() {
   const F = monFig(), M = F.M;
-  return `<section class="hmw" aria-label="Riverton in Monitor and Inventory">
+  return `<section class="hmw${cityHas('inventory') ? '' : ' solo'}" aria-label="Riverton in Monitor and Inventory">
     <div class="hwin hmon" role="region" aria-label="Riverton in Monitor">
     <div class="row">
       <div class="id"><span class="apptile logo" style="width:40px; height:40px;">${SYMBOLS.monitor}</span>
@@ -5927,8 +6256,8 @@ function homeMonitorWindow() {
     <div class="mstage"><span class="mchip">DRAFT</span><span>Report ${M.invYear + 1} · figures can change until GCoM approves</span></div>
     ${monInstruments(F) /* V3.3 fix 1: the same output as Monitor Overview, laid out 2×2 by home-only CSS */}
     </div>
-    <span class="hdiv" aria-hidden="true"></span>
-    <div class="hwin hinv" role="region" aria-label="Riverton in Inventory">${homeInvWindow()}</div>
+    ${cityHas('inventory') ? '<span class="hdiv" aria-hidden="true"></span>' : ''}
+    ${cityHas('inventory') ? `<div class="hwin hinv" role="region" aria-label="Riverton in Inventory">${homeInvWindow()}</div>` : ''}
   </section>`; /* V3.3 fix 1: two windows (Figma 541:8107) */
 }
 
@@ -5963,7 +6292,7 @@ const IV_FICTION = {
     was: [['Solid waste disposal', 88200, null, 41300], ['Biological treatment', 12600, null, 3200], ['Incineration & open burning', 8100, null, null], ['Wastewater', 42100, null, 3800]],
   },
   firstReady: { d: '12 May', by: 'Maria Keller' }, today: '20 May', todayLong: 'Thursday 20 May 2027',
-  pop: 342000, energy: '21.500', energyPp: '62,9', gridGen: '96.500',
+  pop: 342000, energy: '18.200', energyPp: '53,3', /* the sum of the activities: 14.419 TJ of fuels and 1.059.700 MWh of electricity (Michael, 10 December 2026; was 21.500 and 62,9) */ gridGen: '96.500',
   about: [['Accounting year', '1 Jan – 31 Dec 2026', ''], ['Boundary', 'Same as the city boundary', 'Riverton municipality, Meridia'], ['Methodology', 'GPC · BASIC level', ''],
           ['GWP values', 'IPCC AR5 (100-year)', 'CH₄ 28 · N₂O 265'], ['Gases', 'CO₂, CH₄, N₂O', ''], ['Population in the inventory year', '342.000', 'Meridia Statistics, 2026 estimate'],
           ['Level of confidence', 'Medium', 'High · Medium · Low, as CDP and GCoM ask for it'], ['Compiled with', 'Inventory (Digital Service)', '']],
@@ -6620,14 +6949,14 @@ function ivSave() {
    The first-time city has no earlier inventory in Digital Service (its list holds 2026 and 2024): no OVER TIME, no slope lines, one matrix column. */
 const IV_MXSUB = { 'Residential': 'res', 'Commercial & institutional': 'com', 'Industrial': 'ind', 'Agriculture': 'agr', 'Fugitive': 'fug', 'On-road': 'onr', 'Rail': 'rail', 'Waterborne': 'wat', 'Aviation': 'avi', 'Off-road': 'off' };
 function ivMatrix() { /* V3.4 fix 6: Monitor's matrix, with the 2026 column read from the working copy where the sector has activities */
-  return DATA.riverton.mon.matrix.map(([g, items]) => [g, items.map(([nm, code]) => {
+  return CITY().mon.matrix.map(([g, items]) => [g, items.map(([nm, code]) => {
     const sub = IV_MXSUB[nm]; if (!sub) return [nm, code];
     const p = code.split(' '), has = t => IV().acts.some(a => a.sub === sub && a.type === t), c = (ch, t) => ch === '-' ? '-' : has(t) ? 'E' : 'N'; /* a part GCoM does not ask for stays outside the count */
     return [nm, [p[0], p[1], c(p[2][0], 'Direct') + c(p[2][1], 'Grid-supplied')].join(' ')];
   })]);
 }
 function ivFig() {
-  const M = DATA.riverton.mon, earlier = D().invList.some(r => r[0] === '2025');
+  const M = CITY().mon, earlier = D().invList.some(r => r[0] === '2025');
   const sec = { sta: ivSecTot('sta'), tra: ivSecTot('tra'), was: ivSecTot('was') }, tot = ivTotal(), sh = ivShares();
   const p25 = M.inv[2025], p23 = M.inv[2023], tot25 = p25.sta + p25.tra + p25.was, tot23 = p23.sta + p23.tra + p23.was;
   const cut = (M.base.total - tot) / M.base.total * 100, matrix = ivMatrix();
@@ -7033,6 +7362,7 @@ const repInvUsed = () => ST.inv && ST.inv.imported && ['sta', 'tra', 'was'].some
 /* an Inventory version as Report's rows: stationary energy from the activities (direct / grid-supplied per sub-sector), the rest as in Report */
 function ivReportRows(v) {
   const rows = JSON.parse(JSON.stringify(RAW_ROWS));
+  if (!cityHas('inventory')) return rows; /* the city's figures as its data set holds them: its Inventory app is not built in this prototype */
   ['sta', 'tra'].forEach(k => ivSubsOf(k).forEach(([sub], i) => { /* V3.4 fix 4: Transportation from its activities, as Stationary energy */
     const acts = IV().acts.filter(a => a.sub === sub && v.snap[a.id]), em = a => ivSnapEm(v, a);
     const d = acts.filter(a => a.type === 'Direct'), g = acts.filter(a => a.type === 'Grid-supplied');
@@ -7040,6 +7370,242 @@ function ivReportRows(v) {
     rows[k][i][2] = g.length ? g.reduce((s, a) => s + em(a), 0) : rows[k][i][2];
   }));
   return rows;
+}
+/* ================================================================== [Report] the import widened (build instruction 10.12.2026, Part B)
+   The Inventory app carries a factor per gas (Michael, 10 December 2026: a must). Every factor has three parts, CO₂, CH₄ and N₂O, in tCO₂e per unit.
+   The three parts sum to the factor, so no emission figure anywhere moves. Made up to be plausible: fiction, not reference values.
+   Inventory's own pages do not show the parts yet (needs a drawing). Report reads them, with the activities, from the version it holds. */
+IV_FICTION.gas = { 'gas-s': [55.93, 0.14, 0.03], 'oil-s': [73.66, 0.28, 0.16], 'lpg-s': [62.93, 0.14, 0.03], 'dsl-s': [73.66, 0.28, 0.16],
+  'gso-m': [68.61, 0.53, 0.16], 'dsl-m': [73.07, 0.11, 0.92], 'jet-m': [70.95, 0.01, 0.54], el: [0.2985, 0.0005, 0.0010], ch4: [0, 28, 0] };
+/* Waste has no activities in the fiction: its sub-sector figures are split by a share per gas [CO₂, CH₄, N₂O] */
+IV_FICTION.wasGas = { 'Solid waste disposal': [0.03, 0.97, 0], 'Biological treatment': [0, 0.6, 0.4], 'Incineration & open burning': [0.92, 0.03, 0.05], 'Wastewater': [0, 0.7, 0.3] };
+IV_FICTION.factors.forEach(f => { const g = IV_FICTION.gas[f[0]]; if (!g || Math.abs(g[0] + g[1] + g[2] - f[3]) > 1e-9) console.warn('factor per gas does not sum to the factor: ' + f[0]); });
+/* the three parts of a factor at the value it has (a factor the city changed keeps the proportions of its default) */
+function ivGasParts(fid, value) {
+  const g = IV_FICTION.gas[fid], f = IV_FICTION.factors.find(x => x[0] === fid); if (!g || !f) return [value, 0, 0];
+  const r = value / f[3]; return g.map(x => x * r);
+}
+/* the activities behind a sub-sector, as the version Report holds has them: name, scope, amount, unit, the three factor parts, emissions */
+function repCarried(k, i) {
+  const v = repHeldV(), sub = ivSubsOf(k)[i]; if (!v || !sub || !repApp(k)) return [];
+  return IV().acts.filter(a => a.sub === sub[0] && v.snap[a.id]).map(a => {
+    const sn = v.snap[a.id], fid = sn.fid || a.fid, f = sn.f === undefined ? a.f : sn.f;
+    return { id: a.id, name: (a.veh ? a.veh + ', ' : '') + (a.veh ? a.act.charAt(0).toLowerCase() + a.act.slice(1) : a.act), col: a.type === 'Direct' ? 1 : 2, type: a.type,
+             amt: sn.amt, dec: a.dec, unit: a.unit, parts: ivGasParts(fid, f), em: ivRound(sn.amt * f) };
+  });
+}
+/* a sub-sector's three figures (direct, grid-supplied, outside the boundary) split in CO₂, CH₄ and N₂O. CH₄ and N₂O are worked out from the
+   activities and rounded to the nearest ten, CO₂ is the page's figure minus those two: every row sums to the figure the page already shows. */
+function repGas(k, i) {
+  if (!repApp(k) || !cityHas('inventory')) return null;
+  const r = ST.inv.rows[k][i], ten = x => Math.round(x / 10) * 10, acts = k === 'was' ? [] : repCarried(k, i), sh = IV_FICTION.wasGas[r[0]];
+  return [1, 2, 3].map(c => {
+    if (r[c] == null) return null;
+    const of = n => k === 'was' ? (sh ? r[c] * sh[n] : 0) : acts.filter(a => a.col === c).reduce((t, a) => t + a.amt * a.parts[n], 0);
+    const ch4 = ten(of(1)), n2o = ten(of(2));
+    return [r[c] - ch4 - n2o, ch4, n2o];
+  });
+}
+/* ================================================================== [Report] Emissions Inventory, expanded (build instruction 10.12.2026, Part C)
+   For the cities of an organisation with invExtra (GCoM: Riverton). Sketch: Figma section 393:25131, frames 1 to 5 (the Questionnaire track's, from Daniel's pieces).
+   The saving line, a sub-sector that unfolds, the Energy use block, and the questions the inventory cannot answer, with the reward.
+   Question wording, types and IDs: C40_Data Sheet_09.12.26, tab "Data Point Master". Do not reword a question. */
+const INVX = { carried: 315, profile: 1, left: 6, req: 4 }; /* our reading of the data sheet at GCoM's Complete level. Will change when C40 has answered */
+const qxOn = () => !!ORG().invExtra && !!ST.inv.imported;
+const qxApp = () => qxOn() && (ST.inv.src || 'app') === 'app' && cityHas('inventory'); /* the parts that need the activities: only an inventory imported from the app */
+const QX = () => ST.inv.x || (ST.inv.x = { a: {}, edit: {}, sub: null, energy: null, energyVer: null, gov: '', open: { q: true, e: false } });
+const QX_Q = [
+  { id: 'q1', ref: 'GHG-Q010', short: 'Methodology or boundary changes', kind: 'select',
+    q: 'Have any of the calculation methodologies and/or boundary used for this inventory changed when compared to the previously reported inventory?',
+    help: 'Your previously reported inventory is Inventory 2025, submitted 28 June 2026.',
+    opts: ['No changes to the methodology and/or boundary used when compared to the previously reported inventory',
+      'No changes to the methodology and/or boundary used as this is the jurisdictions first year reporting an emissions inventory',
+      'Yes, due to a change to the inventory boundary but this has not triggered a recalculation of historic emissions data',
+      'Yes, due to a change to the inventory boundary and this has triggered a recalculation of historic emissions data',
+      'Yes, due to changes in calculation methodology or improvements in data access and/or accuracy but this has not triggered a recalculation of historic emissions data',
+      'Yes, due to changes in calculation methodology or improvements in data access and/or accuracy and this has triggered a recalculation of historic emissions data',
+      'Other, please specify'] },
+  { id: 'q2', ref: 'GHG-Q086', short: 'What has driven the change in emissions', kind: 'text', ph: 'A sentence or two is enough',
+    q: 'If your total emissions have changed since your last reported inventory, explain what has driven the change.' },
+  { id: 'q3', ref: 'GHG-Q084', short: 'Offset credits', kind: 'two', unit: 'tCO₂e', labels: ['Generated in the city and sold', 'Bought from outside the boundary'],
+    q: 'Report any offset credits, both those generated in your city and sold, and those bought from outside your boundary, in the inventory year.', help: 'Enter 0 if there were none.' },
+  { id: 'q4', ref: 'GHG-Q088', short: 'Further documentation, links and comments', kind: 'text', ph: 'Text or links',
+    q: 'Provide any further documentation, links and comments.' },
+];
+const QX_OPT = [
+  { id: 'o1', ref: 'GHG-Q007', short: 'Heating and cooling degree days', kind: 'two', unit: 'days', labels: ['Heating degree days', 'Cooling degree days'],
+    q: 'State the number of heating degree days (HDD) and cooling degree days (CDD) your jurisdiction had (in °C) in the inventory year.' },
+  { id: 'o2', ref: 'GHG-Q087', short: 'Additional or historical inventories', kind: 'file',
+    q: 'Attach any additional/historical inventories and other relevant attachments.' },
+];
+const qxVal = q => { const a = QX().a[q.id]; return q.kind === 'two' ? !!a && a[0] !== '' && a[0] != null && a[1] !== '' && a[1] != null : !!a && String(a).trim().length > 0; };
+const qxLeft = () => qxOn() ? QX_Q.filter(q => !qxVal(q)).length : 0;          /* required questions still open */
+const qxLeftAll = () => QX_Q.concat(QX_OPT).filter(q => !qxVal(q)).length;     /* required and optional */
+const qxSay = q => { const a = QX().a[q.id]; return q.kind === 'two' ? `${q.labels[0]}: ${esc(a[0])} ${q.unit} · ${q.labels[1]}: ${esc(a[1])} ${q.unit}` : esc(a); };
+const QX_CHECK = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#FFE50E"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#0C0C0C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const qxChip = (t, dash) => `<span class="qx-chip${dash ? ' dash' : ''}">${t}</span>`;
+
+/* 3.1 the saving line */
+function qxSaving() {
+  if (!qxApp()) return '';
+  const n = qxLeftAll();
+  return `<div class="qx-saving">${qxChip('Carried from Inventory')}<span>${INVX.carried} answers came with your inventory and ${INVX.profile} from City Profile. ${n ? `${n} question${n === 1 ? ' is' : 's are'} left for you here.` : 'Nothing is left for you here.'}</span></div>`;
+}
+
+/* 3.2 a sub-sector unfolds */
+function qxSub(ev, sec, idx) {
+  if (ev && ev.target.closest('[data-from], .qx-open')) return; /* a click on a figure keeps what it does today */
+  const k = sec + ':' + idx; QX().sub = QX().sub === k ? null : k; fromClose(); render();
+  const b = document.getElementById(`qxrow-${sec}-${idx}`); if (b) b.focus({ preventScroll: true });
+}
+const qxNum = (x, d) => x.toLocaleString('da-DK', { minimumFractionDigits: d, maximumFractionDigits: d });
+function qxSubBox(sec, idx) {
+  const r = ST.inv.rows[sec][idx], g = repGas(sec, idx) || [null, null, null], acts = repCarried(sec, idx), ne = c => `<td class="num none">${c === 3 ? 'NE' : '—'}</td>`;
+  const gasRow = (nm, c) => `<tr><td>${nm}</td>${g[c - 1] ? g[c - 1].map(v => `<td class="num">${fmt(v)}</td>`).join('') + `<td class="num t">${fmt(r[c])}</td>` : ne(c).repeat(4)}</tr>`;
+  const part = (a, n) => a.unit === 'MWh' ? qxNum(a.parts[n], 4) : a.unit === 'TJ' ? qxNum(a.parts[n], 2) : qxNum(a.parts[n], 0);
+  return `<div class="qx-box">
+    <div class="qx-boxh"><span class="qx-mono">${esc(r[0])} · Carried from Inventory 2026, ${repVerName()} version</span>
+      <button class="u" onclick="fromGo('${sec}', '${sec}:${idx}:${r[1] != null ? 1 : 2}')">Change it in Inventory →</button></div>
+    <b>Emissions by gas</b>
+    <div class="qx-scroll"><table class="qx-t"><thead><tr><th></th><th>CO₂</th><th>CH₄</th><th>N₂O</th><th>Total (tCO₂e)</th></tr></thead>
+      <tbody>${gasRow('Direct', 1)}${gasRow('Grid-supplied', 2)}${gasRow('Outside the boundary', 3)}</tbody></table></div>
+    ${acts.length ? `<b>Activities behind the figures</b>
+    <div class="qx-scroll"><table class="qx-t"><thead><tr><th>Activity</th><th>Amount</th><th>Factor CO₂</th><th>CH₄</th><th>N₂O</th><th>Emissions (tCO₂e)</th></tr></thead>
+      <tbody>${acts.map(a => `<tr><td>${esc(a.name)}</td><td class="num">${qxNum(a.amt, a.dec || 0)} ${a.unit}</td><td class="num">${part(a, 0)}</td><td class="num">${part(a, 1)}</td><td class="num">${part(a, 2)}</td><td class="num t">${fmt(a.em)}</td></tr>`).join('')}</tbody></table></div>
+    <span class="micro">Factors in tCO₂e per TJ, for electricity per MWh. Each activity keeps its own amount, unit and factors. Nothing is collapsed to one figure.</span>`
+    : '<span class="micro">This sub-sector came as a figure. The inventory holds no activities behind it yet.</span>'}
+  </div>`;
+}
+
+/* 3.3 Energy use: worked out from the activities of the version Report holds, never typed in */
+function qxEnergy() {
+  const all = k => ivSubsOf(k).map((s, i) => repCarried(k, i)), sta = all('sta'), tra = all('tra');
+  const el = list => list.filter(a => a.unit === 'MWh').reduce((t, a) => t + a.amt, 0), flat = sta.concat(tra).flat();
+  const total = flat.reduce((t, a) => t + (a.unit === 'TJ' ? a.amt * 277.78 : a.unit === 'MWh' ? a.amt : 0), 0);
+  return { total: Math.round(total / 1000) * 1000, el: el(flat), res: el(sta[0]), com: el(sta[1]), ind: el(sta[2]), agr: el(sta[3]), tra: el(tra.flat()) };
+}
+const qxEnergyState = () => { const x = QX(); return x.energy && x.energyVer === repVerName() ? x.energy : null; }; /* a newer version of the inventory: the confirmation falls back */
+function qxEnergyBar() {
+  if (!qxApp()) return '';
+  const x = QX(), e = qxEnergy(), st = qxEnergyState(), open = x.open.e, ro = ST.submitted;
+  const row = (what, from, v) => `<tr><td>${what}</td><td class="from">${from}</td><td class="num">${v}</td></tr>`;
+  return `<div class="invwrap qx-wrap">
+    <div class="invbar ${open ? 'open' : ''}">
+      <button class="l1" aria-expanded="${open}" onclick="qxFold('e')">
+        <span class="nm">Energy use<span class="dev" id="qx-energy-line" style="display:block;">Worked out from Inventory 2026 · ${st === 'in' ? 'included in your report' : st === 'out' ? 'not included' : 'confirm to include in your report'}</span></span>
+        <span class="v num">${fmt(e.total)}<span class="un">MWh</span></span><span class="chev">⌄</span></button>
+    </div>
+    ${open ? `<div class="invpanel qx-panel">
+      <p class="qx-intro">Your inventory already holds these figures. Check them and confirm, and they are included in your report. They also answer questions under Energy &amp; Buildings, so you will not be asked for them again.</p>
+      <table class="qx-e"><thead><tr><th>What</th><th>From your inventory</th><th>Value</th></tr></thead><tbody>
+        ${row('Total energy consumption', 'All activities, in one energy unit', fmt(e.total) + ' MWh')}
+        ${row('Total electricity consumption', 'All grid-supplied electricity', fmt(e.el) + ' MWh')}
+        ${row('Electricity, residential', 'Residential buildings', fmt(e.res) + ' MWh')}
+        ${row('Electricity, commercial', 'Commercial &amp; institutional buildings', fmt(e.com) + ' MWh')}
+        ${row('Electricity, industrial', 'Industrial buildings &amp; facilities', fmt(e.ind) + ' MWh')}
+        ${row('Electricity, agricultural', 'Agriculture', fmt(e.agr) + ' MWh')}
+        ${row('Electricity, transport', 'On-road and railways', fmt(e.tra) + ' MWh')}
+        <tr class="qx-govrow"><td>Electricity, government operations<span class="micro">Your inventory does not split out government operations.</span></td>
+          <td class="from">${x.gov ? '<span class="pchip you">EDITED BY YOU</span>' : '<span class="qx-st"><i></i>Not in your inventory</span>'}</td>
+          <td class="num"><span class="qx-f"><input id="qx-gov" inputmode="numeric" placeholder="Add figure" aria-label="Electricity, government operations, MWh" value="${esc(x.gov)}" ${ro ? 'disabled' : ''} onkeydown="qxKey(event)" onchange="qxGov(this.value)"><em>MWh</em></span></td></tr>
+        ${row('Year the figures apply to', 'Accounting year of the inventory', '2026')}
+      </tbody></table>
+      <div class="qx-foot"><span class="micro">The figures follow your inventory. To change one, change the activity in Inventory. One figure is not in your inventory: add it here if you have it, or leave it open.</span>
+        ${ro ? '' : st === 'in' ? `<span class="qx-btns"><button class="qx-b2" onclick="qxEnergySet(null)">Take out again</button></span>`
+          : `<span class="qx-btns"><button class="qx-b2" onclick="qxEnergySet('out')">Leave out</button><button class="btn cta" onclick="qxEnergySet('in')">Confirm and include</button></span>`}</div>
+    </div>` : ''}
+  </div>`;
+}
+function qxFold(k) { const o = QX().open; o[k] = !o[k]; render(); }
+function qxEnergySet(v) { const x = QX(); x.energy = v; x.energyVer = repVerName(); if (v) x.open.e = false; render(); qxSaved('qx-energy-line', true); }
+function qxGov(v) { QX().gov = String(v).trim(); render(); qxSaved('qx-gov'); const el = document.getElementById('qx-gov'); if (el && !QX().gov) el.focus(); }
+
+/* 3.4 the questions the inventory cannot answer */
+function qxField(q, ro) {
+  const a = QX().a[q.id], dis = ro ? ' disabled' : '';
+  if (q.kind === 'select') return `<span class="qx-f sel"><select id="qx-${q.id}" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select><i aria-hidden="true">⌄</i></span>`;
+  if (q.kind === 'text') return `<span class="qx-f"><textarea id="qx-${q.id}" rows="1" placeholder="${q.ph}" aria-label="${esc(q.short)}"${dis} oninput="qxGrow(this)" onkeydown="qxKey(event)" onblur="qxSet('${q.id}', this.value, event)">${esc(a || '')}</textarea></span>`;
+  if (q.kind === 'two') return `<span class="qx-two">${q.labels.map((l, n) => `<label><span>${l}</span><span class="qx-f"><input id="qx-${q.id}-${n}" inputmode="numeric" value="${esc(a && a[n] != null ? a[n] : '')}"${dis} onkeydown="qxKey(event)" onblur="qxSetN('${q.id}', ${n}, this.value, event)"><em>${q.unit}</em></span></label>`).join('')}</span>`;
+  return `<span class="qx-file">${a ? `<span>${esc(a)}</span>` : ''}${ro ? '' : `<button class="qx-b2" id="qx-${q.id}" onclick="qxFile('${q.id}')">${a ? 'Replace the file' : 'Add a file'}</button>`}</span>`;
+}
+function qxQuestion(q, req, ro) {
+  const x = QX(), done = qxVal(q), folded = done && !x.edit[q.id];
+  if (folded) return `<div class="qx-q done" id="qxq-${q.id}"><span class="ck">${QX_CHECK}</span><b>${q.short}</b><span class="ans">${qxSay(q)}</span>${ro ? '' : `<button class="u" id="qxchg-${q.id}" onclick="qxEdit('${q.id}')">Change</button>`}</div>`;
+  return `<div class="qx-q" id="qxq-${q.id}">${qxChip(req ? 'Required' : 'Optional', !req)}
+    <p class="qq">${q.q}</p>${q.help ? `<span class="micro">${q.help}</span>` : ''}
+    ${qxField(q, ro)}</div>`;
+}
+function qxQuestionsBar() {
+  if (!qxOn()) return '';
+  const x = QX(), open = x.open.q, left = qxLeft(), n = INVX.req - left, ro = ST.submitted, fin = !left;
+  const next = shellSecs().find((s, i, l) => s.route && i > l.findIndex(z => z.id === 'inv') && s.st !== 'overview');
+  const opt = QX_OPT.map(q => qxQuestion(q, false, ro)).join(''); /* always written out with their fields, never behind a link (Michael, 10 December 2026) */
+  return `<div class="invwrap qx-wrap" id="qx-questions">
+    <div class="invbar ${open ? 'open' : ''}">
+      <button class="l1" aria-expanded="${open}" onclick="qxFold('q')">
+        <span class="nm">A few things the inventory cannot tell us<span class="dev" style="display:block;">${INVX.left} questions · ${INVX.req} required</span></span>
+        <span class="v num">${n} of ${INVX.req}<span class="un">ANSWERED</span></span><span class="chev">⌄</span></button>
+    </div>
+    ${open ? `<div class="invpanel qx-panel">
+      ${fin ? `<div class="ivfrom qx-reward" role="status"><div class="al"><div class="t"><b>That was all. <i class="k">Emissions Inventory is complete.</i></b>
+          <span>${qxApp() ? `${INVX.carried} answers came with your inventory, ${INVX.profile} from City Profile, and the last ${INVX.req} from you.` : `The last ${INVX.req} answers came from you.`}</span></div>
+          ${next && !ro ? `<button class="u" onclick="go('${next.route}')">Next: ${next.nm} →</button>` : ''}</div></div>`
+        : '<p class="qx-intro">Four short answers and this section is complete. It takes about three minutes. The fields grow if you need more room. Press Enter or click away to save an answer.</p>'}
+      ${QX_Q.map(q => qxQuestion(q, true, ro)).join('')}
+      <div class="qx-q from">${qxChip('From City Profile', true)}<span>Map of your boundary: already uploaded in City Profile, so it is not asked for here.</span><button class="u" onclick="go('#/sec/profile')">See it in City Profile →</button></div>
+      <span class="qx-eye">■ Optional · 2 questions · answer them if you have the figures</span>
+      ${opt}
+      <span class="micro">Progress in this section counts the required questions only. The optional ones never hold you back.</span>
+    </div>` : ''}
+  </div>`;
+}
+/* Enter saves, as leaving the field does (Michael, 10 December 2026). Shift and Enter gives a new line in a text field.
+   In a question with two figures, Enter in the first goes on to the second while that is empty. */
+function qxKey(ev) {
+  if (ev.key !== 'Enter' || ev.shiftKey || ev.isComposing) return;
+  ev.preventDefault();
+  const t = ev.target, m = /^qx-(\w+)-0$/.exec(t.id), o = m && document.getElementById(`qx-${m[1]}-1`);
+  if (o && o.value === '' && t.value !== '') o.focus(); else { QX_ENTER = true; t.blur(); QX_ENTER = false; }
+}
+let QX_ENTER = false; /* the answer is being saved with Enter: the cursor goes on to the next question's field */
+function qxGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 6 * 24 + 26) + 'px'; }
+/* an answer is saved when the field is left. A valid one folds to a row, the tab and Overview follow in the same render */
+function qxCommit(id, ev) {
+  const x = QX(), q = QX_Q.concat(QX_OPT).find(z => z.id === id), to = ev && ev.relatedTarget && ev.relatedTarget.id;
+  /* when the answer folds, the list gets shorter. The next open question is put exactly where this one stood, so nobody has to scroll
+     (Michael, 10 December 2026). If the user has jumped to a field further away, that field is kept where it was instead. */
+  const top = e => e ? e.getBoundingClientRect().top : null, here = top(document.getElementById('qxq-' + id)), toWas = to ? top(document.getElementById(to)) : null;
+  if (qxVal(q)) x.edit[id] = false;
+  render();
+  const all = QX_Q.concat(QX_OPT), nextQ = all.slice(all.indexOf(q) + 1).find(z => !(qxVal(z) && !x.edit[z.id]));
+  const toNext = !to || !document.getElementById(to) || (nextQ && (to === 'qx-' + nextQ.id || to.startsWith('qx-' + nextQ.id + '-')));
+  const anchor = qxVal(q) && nextQ && toNext ? [document.getElementById('qxq-' + nextQ.id), here] : to && document.getElementById(to) ? [document.getElementById(to), toWas] : null;
+  const rw = QX_Q.includes(q) && !qxLeft() ? document.querySelector('.qx-reward') : null; /* the last required answer: the reward is what must be seen */
+  if (rw) { const r = rw.getBoundingClientRect(); if (r.top < 96 || r.bottom > innerHeight) scrollBy(0, Math.round(r.top - Math.max(96, (innerHeight - r.height) / 3))); }
+  else if (anchor && anchor[0] && anchor[1] != null) scrollBy(0, Math.round(top(anchor[0]) - anchor[1]));
+  qxSaved(qxVal(q) ? 'qxchg-' + id : q.kind === 'two' ? `qx-${id}-0` : 'qx-' + id);
+  const nf = QX_ENTER && qxVal(q) && nextQ && !rw ? document.getElementById(nextQ.kind === 'two' ? `qx-${nextQ.id}-0` : 'qx-' + nextQ.id) : null;
+  const el = nf || document.getElementById(to && document.getElementById(to) ? to : qxVal(q) ? 'qxchg-' + id : 'qx-' + id);
+  if (el) el.focus({ preventScroll: true });
+}
+function qxSet(id, v, ev) { const x = QX(), was = x.a[id] || ''; x.a[id] = String(v).trim(); if (x.a[id] === was && !x.edit[id]) return; qxCommit(id, ev); }
+function qxSetN(id, n, v, ev) {
+  const x = QX(), a = x.a[id] || (x.a[id] = ['', '']), c = String(v).trim().replace(/[^0-9.,]/g, ''); if (a[n] === c) { if (!(ev && ev.relatedTarget && /^qx-/.test(ev.relatedTarget.id || '') && ev.relatedTarget.id.startsWith('qx-' + id)) && a[0] !== '' && a[1] !== '' && x.edit[id]) qxCommit(id, ev); return; }
+  a[n] = c;
+  if (ev && ev.relatedTarget && (ev.relatedTarget.id || '').startsWith('qx-' + id + '-')) return; /* moving to the other figure of the same question: wait */
+  if (a[0] !== '' && a[1] !== '') qxCommit(id, ev); else saveSignal('qx');
+}
+const QX_FILE = 'Riverton inventories 2019-2025.xlsx';
+/* "Add a file" opens an overlay with a place to drop the file (Michael, 10 December 2026). In the prototype a click takes a made-up file */
+function qxFile(id) { openOv('qxfile'); OV.qx = id; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
+function qxFileTake(name) { const id = (OV && OV.qx) || 'o2'; closeOv(); QX().a[id] = name || QX_FILE; QX().edit[id] = false; render(); qxSaved('qxchg-' + id); const el = document.getElementById('qxchg-' + id); if (el) el.focus({ preventScroll: true }); }
+/* No "Saved" beside the answer: the check mark and the fold say it (Michael, 10 December 2026). The page's own status at the title still follows. */
+function qxSaved() { saveSignal('qx'); }
+function qxEdit(id, opt) {
+  const q = QX_Q.concat(QX_OPT).find(z => z.id === id); if (q.kind === 'file' && !qxVal(q)) { qxFile(id); return; }
+  if (opt && !qxVal(q)) { QX().a[id] = q.kind === 'two' ? ['', ''] : ''; }
+  QX().edit[id] = true; if (opt) QX().edit.opt = true; render();
+  const el = document.getElementById(q.kind === 'two' ? `qx-${id}-0` : 'qx-' + id); if (el) { el.focus(); if (el.tagName === 'TEXTAREA') qxGrow(el); }
 }
 const REP_COL = ['', 'direct', 'grid-supplied', 'outside the boundary'];
 /* the activities behind a changed cell: another amount, or an activity added since the held version (V3.4 fix 4: any sector with activities) */
@@ -7810,7 +8376,9 @@ function render(){
   const route = views[location.hash] ? location.hash : '#/out';
   if (route === '#/report' || route === '#/review' || route.startsWith('#/sec/')) LAST_REPORT = route;
   const y = scrollY;
-  document.getElementById('view').innerHTML = views[route]();
+  const app = route.startsWith('#/inventory') ? 'inventory' : route.startsWith('#/monitor') ? 'monitor' : null;
+  if ((route === '#/monitor/recognition' && !orgHas('monitor', 'recognition')) || (route === '#/monitor/council-report' && !cityHas('summary'))) { go('#/monitor'); return; }
+  document.getElementById('view').innerHTML = app && !cityHas(app) ? notPart(app) : cityOut(views[route]());
   frameMount(); /* Version 4: the flags for the stylesheet and the condensing top */
   /* keep your place on in-place updates (edits, toggles); only jump to top on a page change */
   if (route !== lastRoute) scrollTo(0, 0); else scrollTo(0, y);
@@ -7821,6 +8389,8 @@ function render(){
   rvMount(); /* V3.4.5: no field is open after a redraw */
 }
 initState();
+/* the app menu, the overlays and Knowledge are written by their own functions: the same exchange of words after each */
+[['renderSuite', 'suite'], ['renderOv', 'ovhost'], ['renderKn', 'knhost']].forEach(([fn, id]) => { const f = window[fn]; window[fn] = function () { const r = f.apply(this, arguments); cityFix(id); return r; }; });
 addEventListener('hashchange', render);
 
 /* ==================================================================================================================
@@ -7840,6 +8410,8 @@ addEventListener('hashchange', render);
       note: 'City Manager. Inventory imported, City Profile confirmed.' }, /* Michael 8.12: V3.5's last part, "Maria has been busy in Risk Assessment", is left out */
     { id: 'firsttime', name: 'Riverton, the first time', email: 'elena.vidal@riverton.gov', pass: 'riverton',
       note: 'Same city, reporting for the first time. Empty report, no earlier reports — the apps still hold Riverton’s data.' },
+    { id: 'sonrisa', name: 'Puerto Sonrisa, day 2 (C40 city)', email: CITIES.sonrisa.user.email, pass: 'sonrisa',
+      note: 'City Manager in a C40 member city of 7 million. Report and Monitor are built for this city, the other apps are not yet.' },
   ];
   window.SCENARIO = 'riverton';
   window.scenarioNow = () => SCENARIOS.find(o => o.id === SCENARIO) || SCENARIOS[0];
@@ -7966,11 +8538,11 @@ addEventListener('hashchange', render);
     }).join('');
     const col = (t, r, svg, n, c) => `<button class="ic" onclick="go('${r}')"><span class="t">${t}  →</span>
     <svg class="dv" viewBox="0 -10 256 160" width="256" height="160" aria-hidden="true">${svg}</svg><span class="n">${n}</span><span class="c">${c}</span></button>`;
-    return `<div class="minst">
+    return `<div class="minst${orgHas('monitor', 'recognition') ? '' : ' three'}">
     ${col('Climate actions', '#/monitor/actions', bars, `${F.under} of ${F.nAct}`, 'in implementation or in operation')}
     ${col('Mitigation', '#/monitor/mitigation', pace, ...SAY.instrument(F))}
     ${col('Adaptation', '#/monitor/adaptation', field, `${F.noAct.length} of ${M.hazards.length}`, `hazards has no action yet: ${F.noAct.map(h => h.nm.toLowerCase()).join(', ')}`)}
-    ${col('Recognition', '#/monitor/recognition', pass, '2 of 2', 'pillars complete in the draft. Badges follow GCoM\'s approval.')}
+    ${orgHas('monitor', 'recognition') ? col('Recognition', '#/monitor/recognition', pass, '2 of 2', 'pillars complete in the draft. Badges follow GCoM\'s approval.') : ''}
   </div>`;
   };
 
@@ -7997,7 +8569,7 @@ addEventListener('hashchange', render);
   /* ---- Emissions over the years. With targets (Monitor): the reported line with a wash, a stippled path to the targets, open squares
      for the targets. Without (Inventory): points only, the base year in the tint, carried in stippled, the latest largest */
   window.chartTrajectory = function (o) {
-    const X = y => 90 + (y - 2019) * 70.625, T = o.targets;
+    const B = o.base.year, X = y => 90 + (y - B) * (1130 / (2035 - B)), T = o.targets; /* the base year is the city's (2019 for Riverton: 70,625 a year, as before) */
     const top = Math.max(o.base.total, o.t23, o.t25, o.tot, T ? T.t2030.total : 0, T ? T.t2035.total : 0), fits = top <= 1800000, step = fits ? 500000 : chartNice(top / 3);
     const Y = fits ? v => 380 - v / 1e6 * 200 : v => 380 - Math.max(0, v) / (3 * step) * 300;
     let s = '', pl = '';
@@ -8005,22 +8577,22 @@ addEventListener('hashchange', render);
     const pill = (cx, top, txt, cls) => { const w = String(txt).length * 6.3 + 16; return R(cx - w / 2, top - 3, w, 17, cls || 'dv-pill', 8.5) + mono(tx(cx, top, 10, 400, txt, { a: 'c', f: '#0C0C0C' })); };
     const pillL = (x, top, txt, cls) => { const w = String(txt).length * 6.3 + 16; return pill(x + w / 2, top, txt, cls); };
     [0, step, 2 * step, 3 * step].forEach(v => { s += R(70, Y(v), T ? 1170 : 570, 1, v ? 'dv-tr' : 'dv-ax') + mono(tx(62, Y(v) - 6, 10, 400, fmt(v), { a: 'r', f: '#5F5E5A' })); });
-    [[2019, 400, '#0C0C0C'], [2023, 400, '#0C0C0C'], [2024, 400, '#5F5E5A'], [2025, 400, '#0C0C0C'], [2026, 500, '#0C0C0C']].concat(T ? [[2030, 400, '#0C0C0C'], [2035, 400, '#0C0C0C']] : [])
+    [[B, 400, '#0C0C0C'], [2023, 400, '#0C0C0C'], [2024, 400, '#5F5E5A'], [2025, 400, '#0C0C0C'], [2026, 500, '#0C0C0C']].concat(T ? [[2030, 400, '#0C0C0C'], [2035, 400, '#0C0C0C']] : [])
       .forEach(([y, w, c]) => { s += tx(X(y), 392, 12, w, y, { a: 'c', f: c }); });
     o.labels.forEach(([y, t]) => { s += mono(tx(X(y), 410, 10, 400, t, { a: 'c', f: '#5F5E5A' })); });
-    const t23 = o.t23, t25 = o.t25, pts = [[2019, o.base.total], [2023, t23], [2025, t25], [2026, o.tot]];
+    const t23 = o.t23, t25 = o.t25, pts = [[B, o.base.total], [2023, t23], [2025, t25], [2026, o.tot]];
     const cut = /^[-−]?0,0$/.test(o.cutTxt) ? '0,0' : /^[-−]/.test(o.cutTxt) ? '+' + o.cutTxt.slice(1) : '−' + o.cutTxt;
     if (T) {
       const path = pts.map(([y, v]) => `${r2(X(y))},${r2(Y(v))}`).join(' ');
-      pl += `<polygon class="dv-wash" points="${r2(X(2019))},${r2(Y(0))} ${path} ${r2(X(2026))},${r2(Y(0))}"/><polyline class="dv-ln" points="${path}"/>`
+      pl += `<polygon class="dv-wash" points="${r2(X(B))},${r2(Y(0))} ${path} ${r2(X(2026))},${r2(Y(0))}"/><polyline class="dv-ln" points="${path}"/>`
         + `<polyline class="dv-stp" points="${r2(X(2026))},${r2(Y(o.tot))} ${r2(X(2030))},${r2(Y(T.t2030.total))} ${r2(X(2035))},${r2(Y(T.t2035.total))}"/>`;
       pl += pts.map(([y, v], i) => C(X(y), Y(v), i === 3 ? 8 : 6, 'dv-f dv-ring')).join('');
       [[2030, T.t2030.total], [2035, T.t2035.total]].forEach(([y, v]) => { pl += R(X(y) - 5.5, Y(v) - 5.5, 11, 11, 'dv-open'); });
     } else {
-      pl += C(X(2019), Y(o.base.total), 6, 'dv-t') + C(X(2023), Y(t23), 6, 'dv-st dv-cardfill') + C(X(2025), Y(t25), 6, 'dv-f') + C(X(2026), Y(o.tot), 8, 'dv-f')
+      pl += C(X(B), Y(o.base.total), 6, 'dv-t') + C(X(2023), Y(t23), 6, 'dv-st dv-cardfill') + C(X(2025), Y(t25), 6, 'dv-f') + C(X(2026), Y(o.tot), 8, 'dv-f')
         + `<line class="dv-gap" x1="${r2(X(2024))}" y1="${r2(Y(3 * step))}" x2="${r2(X(2024))}" y2="${r2(Y(0))}"/>`;
     }
-    s += tx(X(2019), Y(o.base.total) - 54, 14, 500, fmt(o.base.total), { a: 'c' }) + pill(X(2019), Y(o.base.total) - 34, 'base year')
+    s += tx(X(B), Y(o.base.total) - 54, 14, 500, fmt(o.base.total), { a: 'c' }) + pill(X(B), Y(o.base.total) - 34, 'base year')
       + tx(X(2023), Y(t23) - 36, 14, 500, fmt(t23), { a: 'c' })
       + tx(X(2025) - 40, Y(t25) - 36, 14, 500, fmt(t25), { a: 'c' })
       + tx(X(2026), Y(o.tot) - 56, 18, 500, fmt(o.tot), { a: 'c' }) + pill(X(2026), Y(o.tot) - 34, `${cut}%`);
