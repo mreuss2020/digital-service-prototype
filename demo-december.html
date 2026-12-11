@@ -2406,6 +2406,29 @@ body.v4 .qx-reward .al{box-shadow:none;}
   body.v4 .qx-q.done .ans{white-space:normal;}
   body.v4 .qx-foot .qx-btns{width:100%;}
 }
+/* ---- Listbox (Daniel's component list, 08 Overlays; in use 11 December 2026) ---- */
+body.v4 .lbx{position:relative; display:block; width:100%;}
+body.v4 .lbx > select{position:absolute; inset:0; width:100%; height:100%; opacity:0; pointer-events:none;}
+body.v4 .lbx-t{width:100%; box-sizing:border-box; height:48px; padding:0 16px; display:flex; align-items:center; gap:12px; border:1px solid #0C0C0C; border-radius:8px; background:#fff; color:var(--ink); font:400 16px/24px var(--sans); text-align:left; cursor:pointer;}
+body.v4 .lbx-t .lbx-v{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+body.v4 .lbx-t svg{flex:none; transition:transform .15s;}
+body.v4 .lbx.open .lbx-t svg{transform:rotate(180deg);}
+body.v4 .lbx.empty .lbx-v{color:var(--grey);}
+body.v4 .lbx.open .lbx-t, body.v4 .lbx-t:focus-visible{border-color:#006DFF; outline:1px solid #006DFF; outline-offset:0;}
+body.v4 .lbx-t:disabled{background:var(--pane); border-color:#A3A19C; color:var(--grey); cursor:default;}
+body.v4 .lbx-l{position:absolute; left:0; top:calc(100% + 8px); z-index:60; min-width:100%; box-sizing:border-box; display:flex; flex-direction:column; padding:6px; border-radius:12px; background:#0C0C0C; box-shadow:0 16px 32px -8px rgba(0,13,64,.25); max-height:min(420px, 60vh); overflow-y:auto;}
+body.v4 .lbx-l[hidden]{display:none;}
+body.v4 .lbx-h{padding:10px 12px 4px; font:400 12px/16px var(--mono); letter-spacing:.04em; text-transform:uppercase; color:#A3A19C;}
+body.v4 .lbx-o{display:flex; align-items:center; gap:12px; padding:8px 12px; border-radius:8px; font:400 14px/20px var(--sans); color:#F2F2F0; cursor:pointer; outline:none;}
+body.v4 .lbx-o > span{flex:1; min-width:0;}
+body.v4 .lbx-o em{font:400 11px/15px var(--mono); font-style:normal; color:#A3A19C; white-space:nowrap;}
+body.v4 .lbx-o:hover, body.v4 .lbx-o:focus, body.v4 .lbx-o[aria-selected="true"]{background:#37393B;}
+body.v4 .lbx-o:focus-visible{box-shadow:inset 0 0 0 1px #F2F2F0;}
+body.v4 .lbx.dark .lbx-t{background:#37393B; border-color:rgba(242,242,240,.16); color:#F2F2F0;}
+body.v4 .lbx.dark.open .lbx-t, body.v4 .lbx.dark .lbx-t:focus-visible{border-color:#006DFF;}
+body.v4 .lbx.dark .lbx-l{border:1px solid rgba(242,242,240,.16); box-shadow:0 16px 32px -8px rgba(0,0,0,.5);}
+body.v4 .qx-f.sel > i{display:none;}
+body.v4 .dl-sel:has(.lbx)::after, body.v4 .dl-sel:has(.lbx)::before{display:none !important;}
 /* three instruments where the organisation has no Recognition page (a C40 city, 10 December 2026) */
 @media (min-width:1100px){ body.v4 .dpane .mon .minst.three{grid-template-columns:repeat(3, minmax(0, 1fr));} }
 body.v4 .dpane .mon .minst > .ic{height:348px;}
@@ -3274,7 +3297,7 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.0.4'; /* V3.1 §0: the version is shown only in the landing page footer */
+const PROTO_VERSION = 'V4.0.5'; /* V3.1 §0: the version is shown only in the landing page footer */
 function footer(tight, o = {}) {
   return `
   <footer class="foot2 ${tight ? 'tight' : ''}">
@@ -7492,7 +7515,7 @@ function qxEnergyBar() {
   return `<div class="invwrap qx-wrap">
     <div class="invbar ${open ? 'open' : ''}">
       <button class="l1" aria-expanded="${open}" onclick="qxFold('e')">
-        <span class="nm">Energy use<span class="dev" id="qx-energy-line" style="display:block;">Worked out from Inventory 2026 · ${st === 'in' ? 'included in your report' : st === 'out' ? 'not included' : 'confirm to include in your report'}</span></span>
+        <span class="nm">Energy use<span class="dev" id="qx-energy-line" style="display:block;">Worked out from Inventory 2026 · ${x.gov ? 'all figures are in' : '1 field still needs your input'} · ${st === 'in' ? 'included in your report' : st === 'out' ? 'not included' : 'confirm to include in your report'}</span></span>
         <span class="v num">${fmt(e.total)}<span class="un">MWh</span></span><span class="chev">⌄</span></button>
     </div>
     ${open ? `<div class="invpanel qx-panel">
@@ -7523,7 +7546,7 @@ function qxGov(v) { QX().gov = String(v).trim(); render(); qxSaved('qx-gov'); co
 /* 3.4 the questions the inventory cannot answer */
 function qxField(q, ro) {
   const a = QX().a[q.id], dis = ro ? ' disabled' : '';
-  if (q.kind === 'select') return `<span class="qx-f sel"><select id="qx-${q.id}" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select><i aria-hidden="true">⌄</i></span>`;
+  if (q.kind === 'select') return `<span class="qx-f sel"><select id="qx-${q.id}" data-lbx="light" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select><i aria-hidden="true">⌄</i></span>`;
   if (q.kind === 'text') return `<span class="qx-f"><textarea id="qx-${q.id}" rows="1" placeholder="${q.ph}" aria-label="${esc(q.short)}"${dis} oninput="qxGrow(this)" onkeydown="qxKey(event)" onblur="qxSet('${q.id}', this.value, event)">${esc(a || '')}</textarea></span>`;
   if (q.kind === 'two') return `<span class="qx-two">${q.labels.map((l, n) => `<label><span>${l}</span><span class="qx-f"><input id="qx-${q.id}-${n}" inputmode="numeric" value="${esc(a && a[n] != null ? a[n] : '')}"${dis} onkeydown="qxKey(event)" onblur="qxSetN('${q.id}', ${n}, this.value, event)"><em>${q.unit}</em></span></label>`).join('')}</span>`;
   return `<span class="qx-file">${a ? `<span>${esc(a)}</span>` : ''}${ro ? '' : `<button class="qx-b2" id="qx-${q.id}" onclick="qxFile('${q.id}')">${a ? 'Replace the file' : 'Add a file'}</button>`}</span>`;
@@ -7543,7 +7566,7 @@ function qxQuestionsBar() {
   return `<div class="invwrap qx-wrap" id="qx-questions">
     <div class="invbar ${open ? 'open' : ''}">
       <button class="l1" aria-expanded="${open}" onclick="qxFold('q')">
-        <span class="nm">A few things the inventory cannot tell us<span class="dev" style="display:block;">${INVX.left} questions · ${INVX.req} required</span></span>
+        <span class="nm">A few things the inventory cannot tell us<span class="dev" style="display:block;">${qxLeftAll() ? `${INVX.left} questions · ${INVX.req} required · ${INVX.left - qxLeftAll()} answered` : `All ${INVX.left} questions answered`}</span></span>
         <span class="v num">${n} of ${INVX.req}<span class="un">ANSWERED</span></span><span class="chev">⌄</span></button>
     </div>
     ${open ? `<div class="invpanel qx-panel">
@@ -7593,14 +7616,15 @@ function qxSetN(id, n, v, ev) {
   const x = QX(), a = x.a[id] || (x.a[id] = ['', '']), c = String(v).trim().replace(/[^0-9.,]/g, ''); if (a[n] === c) { if (!(ev && ev.relatedTarget && /^qx-/.test(ev.relatedTarget.id || '') && ev.relatedTarget.id.startsWith('qx-' + id)) && a[0] !== '' && a[1] !== '' && x.edit[id]) qxCommit(id, ev); return; }
   a[n] = c;
   if (ev && ev.relatedTarget && (ev.relatedTarget.id || '').startsWith('qx-' + id + '-')) return; /* moving to the other figure of the same question: wait */
-  if (a[0] !== '' && a[1] !== '') qxCommit(id, ev); else saveSignal('qx');
+  if (a[0] !== '' && a[1] !== '') qxCommit(id, ev);
 }
 const QX_FILE = 'Riverton inventories 2019-2025.xlsx';
 /* "Add a file" opens an overlay with a place to drop the file (Michael, 10 December 2026). In the prototype a click takes a made-up file */
 function qxFile(id) { openOv('qxfile'); OV.qx = id; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
 function qxFileTake(name) { const id = (OV && OV.qx) || 'o2'; closeOv(); QX().a[id] = name || QX_FILE; QX().edit[id] = false; render(); qxSaved('qxchg-' + id); const el = document.getElementById('qxchg-' + id); if (el) el.focus({ preventScroll: true }); }
-/* No "Saved" beside the answer: the check mark and the fold say it (Michael, 10 December 2026). The page's own status at the title still follows. */
-function qxSaved() { saveSignal('qx'); }
+/* No "Saved" signal in this block at all, neither beside the answer nor the page's status at the title: the check mark, the fold and the
+   count in the bar say it (Michael, 10 and 11 December 2026). */
+function qxSaved() {}
 function qxEdit(id, opt) {
   const q = QX_Q.concat(QX_OPT).find(z => z.id === id); if (q.kind === 'file' && !qxVal(q)) { qxFile(id); return; }
   if (opt && !qxVal(q)) { QX().a[id] = q.kind === 'two' ? ['', ''] : ''; }
@@ -7794,7 +7818,7 @@ const SAVE_UI = new Set(['open', 'picker', 'menu', 'addOpen', 'save', 'iv']); /*
 const saveData = () => JSON.stringify(ST, (k, v) => SAVE_UI.has(k) ? undefined : v);
 let saveFocus = null;
 document.addEventListener('focusin', e => {
-  const el = e.target; if (!saveIn() || !el.matches || !el.matches(SAVE_FIELDS.replace(/#view /g, '')) || !el.closest('#view') || el.matches('select')) return;
+  const el = e.target; if (!saveIn() || !el.matches || !el.matches(SAVE_FIELDS.replace(/#view /g, '')) || !el.closest('#view') || el.matches('select') || el.closest('.qx-wrap')) return; /* not the questions and Energy use blocks: they have their own signs (11 December 2026) */
   saveFocus = { el, v: saveVal(el), d: saveData(), loc: saveLoc(el) };
 }, true);
 document.addEventListener('focusout', e => {
@@ -7803,7 +7827,7 @@ document.addEventListener('focusout', e => {
   setTimeout(() => { if (saveData() !== f.d) saveSignal(f.loc); }, 0); /* after the existing handler has stored (or rejected) the value */
 }, true);
 document.addEventListener('change', e => {
-  const el = e.target; if (!saveIn() || !el.matches || !el.matches('select') || !el.closest('#view')) return;
+  const el = e.target; if (!saveIn() || !el.matches || !el.matches('select') || !el.closest('#view') || el.closest('.qx-wrap')) return;
   saveSignal(saveLoc(el));
 }, true);
 /* leaving the section: "Saved just now" becomes "All changes saved" when you come back */
@@ -8379,6 +8403,7 @@ function render(){
   const app = route.startsWith('#/inventory') ? 'inventory' : route.startsWith('#/monitor') ? 'monitor' : null;
   if ((route === '#/monitor/recognition' && !orgHas('monitor', 'recognition')) || (route === '#/monitor/council-report' && !cityHas('summary'))) { go('#/monitor'); return; }
   document.getElementById('view').innerHTML = app && !cityHas(app) ? notPart(app) : cityOut(views[route]());
+  lbxMount(); /* at once, so code that puts the cursor in a field right after the render finds the Listbox's button */
   frameMount(); /* Version 4: the flags for the stylesheet and the condensing top */
   /* keep your place on in-place updates (edits, toggles); only jump to top on a page change */
   if (route !== lastRoute) scrollTo(0, 0); else scrollTo(0, y);
@@ -8388,6 +8413,44 @@ function render(){
   saveMount(route); /* V3.1 fix 1: the Saved signal in editable Report sections */
   rvMount(); /* V3.4.5: no field is open after a redraw */
 }
+/* ================================================================== [Listbox] Daniel's Listbox in place of the browser's own picker (11 December 2026)
+   Component list, 08 Overlays (335:43773): picks a value for a field, opens under the field, at least as wide as it, radius 12, padding 6,
+   compact rows, section label in mono, meta right-aligned in mono. Drawn in use for Ilaria in Figma section 421:25159; to be adjusted when 1508 has answered.
+   A <select data-lbx="light|dark"> keeps working as the field it is (value, onchange, the checks): it is hidden, and a button and a list are put over it.
+   data-head on the select gives the list its label, data-meta on an option the text at the right. */
+const LBX_CHEV = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function lbxMount() {
+  document.querySelectorAll('select[data-lbx]:not([data-lbx-on])').forEach(sel => {
+    sel.setAttribute('data-lbx-on', ''); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+    const box = document.createElement('span'); box.className = 'lbx ' + sel.dataset.lbx; sel.parentNode.insertBefore(box, sel);
+    const opts = [...sel.options].filter(o => o.value !== ''), cur = () => sel.options[sel.selectedIndex], lab = sel.getAttribute('aria-label') || (sel.closest('label') ? sel.closest('label').textContent.trim().split('\n')[0] : '');
+    box.innerHTML = `<button type="button" class="lbx-t" id="${sel.id}-lbx" aria-haspopup="listbox" aria-expanded="false"${sel.disabled ? ' disabled' : ''}${lab ? ` aria-label="${esc(lab)}"` : ''}><span class="lbx-v"></span>${LBX_CHEV}</button>
+      <span class="lbx-l" role="listbox" hidden>${sel.dataset.head ? `<span class="lbx-h">${esc(sel.dataset.head)}</span>` : ''}${opts.map(o => `<span class="lbx-o" role="option" tabindex="-1" data-v="${esc(o.value)}"><span>${esc(o.textContent)}</span>${o.dataset.meta ? `<em>${esc(o.dataset.meta)}</em>` : ''}</span>`).join('')}</span>`;
+    box.appendChild(sel);
+    const t = box.querySelector('.lbx-t'), l = box.querySelector('.lbx-l'), rows = [...box.querySelectorAll('.lbx-o')];
+    const show = () => { const c = cur(); box.querySelector('.lbx-v').textContent = c ? c.textContent : ''; box.classList.toggle('empty', !c || c.value === ''); rows.forEach(r => r.setAttribute('aria-selected', String(!!c && r.dataset.v === c.value && c.value !== ''))); };
+    const open = on => { l.hidden = !on; t.setAttribute('aria-expanded', String(on)); box.classList.toggle('open', on); if (on) (rows.find(r => r.getAttribute('aria-selected') === 'true') || rows[0]).focus(); };
+    const pick = v => { open(false); if (sel.value !== v) { sel.value = v; show(); sel.dispatchEvent(new Event('change', { bubbles: true })); } if (document.body.contains(t)) t.focus(); };
+    t.onclick = () => open(l.hidden);
+    t.onkeydown = e => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); open(true); } };
+    l.onclick = e => { const r = e.target.closest('.lbx-o'); if (r) pick(r.dataset.v); };
+    l.onkeydown = e => {
+      const i = rows.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown') { e.preventDefault(); rows[Math.min(i + 1, rows.length - 1)].focus(); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); rows[Math.max(i - 1, 0)].focus(); }
+      else if (e.key === 'Home') { e.preventDefault(); rows[0].focus(); }
+      else if (e.key === 'End') { e.preventDefault(); rows[rows.length - 1].focus(); }
+      else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); if (i >= 0) pick(rows[i].dataset.v); } /* not the form's Enter (log in) */
+      else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); open(false); t.focus(); }
+      else if (e.key === 'Tab') open(false);
+    };
+    box.addEventListener('focusout', e => { if (!box.contains(e.relatedTarget)) open(false); });
+    sel.addEventListener('change', show);
+    sel.focus = o => t.focus(o); /* code that puts the cursor in the field reaches the button */
+    show();
+  });
+}
+new MutationObserver(lbxMount).observe(document.body, { childList: true, subtree: true });
 initState();
 /* the app menu, the overlays and Knowledge are written by their own functions: the same exchange of words after each */
 [['renderSuite', 'suite'], ['renderOv', 'ovhost'], ['renderKn', 'knhost']].forEach(([fn, id]) => { const f = window[fn]; window[fn] = function () { const r = f.apply(this, arguments); cityFix(id); return r; }; });
@@ -8431,7 +8494,7 @@ addEventListener('hashchange', render);
     <div class="dl-form" onkeydown="if(event.key==='Enter'){event.preventDefault();logIn();}">
       <div class="dl-sc">
         <label><span class="dl-row"><span>Scenario</span><span class="dl-proto">PROTOTYPE</span></span>
-          <span class="dl-sel"><select id="dl-scenario" aria-describedby="dl-scnote" onchange="pickScenario(this.value)">${SCENARIOS.map(o => `<option value="${o.id}"${o.id === SCENARIO ? ' selected' : ''}>${o.name}</option>`).join('')}</select></span></label>
+          <span class="dl-sel"><select id="dl-scenario" data-lbx="dark" data-head="Choose a scenario" aria-describedby="dl-scnote" onchange="pickScenario(this.value)">${SCENARIOS.map(o => `<option value="${o.id}" data-meta="${ORGS[CITIES[SCENARIO_CITY[o.id]].org].short}"${o.id === SCENARIO ? ' selected' : ''}>${o.name}</option>`).join('')}</select></span></label>
         <p id="dl-scnote">${scenarioNow().note}</p>
       </div>
       <p>Enter your email and password to continue.</p>
