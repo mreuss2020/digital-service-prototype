@@ -1942,6 +1942,9 @@ body.v4 .ivfrom .t{flex:1; min-width:0; display:flex; flex-direction:column; gap
 body.v4 .ivfrom .t b{font:500 18px/1.3 var(--sans); letter-spacing:0; color:var(--pane);} /* the title is Medium 18 in Daniel's Alert. It stood at 24, which made the bar look heavy (Michael, 11 December 2026) */
 body.v4 .ivfrom .t b .k{font-style:normal; color:var(--sun);}
 body.v4 .ivfrom .t span{font:500 14px/1.45 var(--sans); color:var(--pane);}
+body.v4 .ivfrom.ivdl .t{gap:6px;} body.v4 .ivfrom.ivdl .t b{margin-bottom:6px;}
+body.v4 .ivfrom.ivdl .t .fn{font:400 12px/1.4 var(--mono); letter-spacing:.02em; color:#B9B7B1; overflow-wrap:anywhere;} /* the made-up file name */
+body.v4 .ivhome{position:relative;} 
 body.v4 .ivfrom .u{background:var(--sun); color:var(--ink); border:0; height:44px; padding:0 24px; font:500 16px var(--sans); border-radius:999px; display:inline-flex; align-items:center; flex:none; text-decoration:none; white-space:nowrap;}
 @media (max-width:760px){ body.v4 .ivfrom .al{flex-direction:column; align-items:flex-start; padding:24px;} }
 body.v4 .repnote{background:#0C0C0C; color:var(--pane); border:0; border-radius:32px; padding:24px 24px 24px 32px; gap:16px; min-height:0; box-shadow:0 14px 40px -14px rgba(0,13,64,.45); margin-bottom:0;}
@@ -2657,6 +2660,10 @@ body.v4 .ivhome .ivk::before, body.v4 .ivhome .grp .hd b::before{content:""; dis
 body.v4 .ivhome .ivsh h2, body.v4 .ivhome .grp .hd h2{font:400 72px/1 var(--serif); letter-spacing:-.01em; color:var(--ink); margin-top:16px;}
 /* The map and the key figures stood 565 high (480 below 1200): too tall, Michael 10 December 2026. Now about a quarter lower, and the figures a size smaller so the four still fit */
 body.v4 .ivhome .row1{gap:24px; margin-top:40px; height:424px; align-items:stretch;}
+/* a city without a drawn map (default R9): the key figures take the whole row, four in a line */
+body.v4 .ivhome .row1.nomap{height:auto;}
+body.v4 .ivhome .row1.nomap .kfc{flex:1 1 auto; width:auto; max-width:none;}
+@media (min-width:900px){ body.v4 .ivhome .row1.nomap .kfg{display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); column-gap:32px;} body.v4 .ivhome .row1.nomap .kfg > div{border-top:none;} }
 body.v4 .ivhome .map.hasmap{position:relative; overflow:hidden; padding:0; background:#F2F2F0; display:block; flex:1 1 auto; min-width:0; height:auto; min-height:220px;}
 body.v4 .ivhome .map.hasmap .rvmap{position:absolute; inset:0; width:100%; height:100%; display:block;}
 body.v4 .ivhome .map.hasmap .cap{position:absolute; left:24px; bottom:24px; font:400 12px/16px var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--grey); background:#F2F2F0; padding:2px 8px; border-radius:4px;}
@@ -2799,6 +2806,80 @@ body.v4 .ivtop .sx .lg .ne::before{content:""; flex:none; width:12px; height:12p
 
 /* 8 December: the Working chip had two edges, the skin's solid line and V3.5's dashed frame with round corners. Now one stippled edge, as "still to come" is drawn elsewhere (Daniel 09). */
 body.v4 .ivchip.work{border-color:transparent;}
+/* ---- [Review] a C40 city. Chip IN REVIEW: Daniel's chip, filled (the third state has no drawing: for Daniel). The share line, the declaration block, the email. */
+body.revmode .ua{border-bottom-color:transparent !important;} body.revmode .revoff svg:last-child, body.revmode .revoff .cv{visibility:hidden;}
+body.v4 .ivfrom.ivrev .t .demo{font:400 12px/1.3 var(--mono) !important; letter-spacing:.06em; text-transform:uppercase; color:var(--sun) !important;}
+body.v4 .revstat{display:flex; align-items:center; gap:12px; margin:16px 0 8px; font:400 13px/1.4 var(--sans); color:var(--grey);}
+body.v4 .revend{padding-top:96px; padding-bottom:160px;} body.v4 .revend h1{max-width:900px;} body.v4 .revend .lead{margin-top:16px;}
+body.v4 .ivchip.rev{background:var(--ink); color:#fff; border-color:var(--ink);}
+body.v4 .ivshare{display:inline; color:inherit;} body.v4 .ivshare .ivstw{position:relative; display:inline-block;}
+body.v4 .ivshare .ivlink{font:inherit; text-decoration:underline; text-underline-offset:3px; color:var(--ink); padding:0;}
+body.v4 .ivshareov{display:block; margin-top:10px; font:400 14px/1.45 var(--sans); color:var(--grey);}
+/* the popover of the status control, also at Overview's share line */
+body.v4 .ivshareov .ivstpop{position:absolute; left:0; top:calc(100% + 8px); z-index:46; background:#0C0C0C; color:#F2F2F0; box-shadow:var(--zpop); display:flex; flex-direction:column; text-align:left; cursor:default;}
+body.v4 .ivshareov .ivstpop .lb{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#A3A19C;}
+body.v4 .ivshareov .ivstpop{width:380px; border-radius:18px; padding:24px; gap:12px;}
+body.v4 .ivshareov .ivstpop b{font:500 16px/1.5 var(--sans); color:#F2F2F0;}
+body.v4 .ivshareov .ivstpop .tx{font:400 14px/1.45 var(--sans); color:#A3A19C;}
+body.v4 .ivshareov .ivstpop .bt{display:flex; gap:8px; margin-top:8px;}
+body.v4 .ivshareov .ivstpop button{height:36px; padding:0 16px; border-radius:999px; font:500 14px var(--sans);}
+body.v4 .ivshareov .ivstpop .go{background:var(--sun); color:var(--ink);}
+body.v4 .ivshareov .ivstpop .no{border:1px solid rgba(242,242,240,.32); color:#F2F2F0;}
+body.v4 .ivshareov .ivstpop button:focus-visible{outline:2px solid var(--open); outline-offset:2px;}
+@media (max-width:699px){ body.v4 .ivshareov .ivstpop{width:min(320px, calc(100vw - 96px));} }
+body.v4 .ivshareov .ivstpop{left:auto; right:0;}
+@media (max-width:699px){ body.v4 .ivshareov{position:relative;} body.v4 .ivshareov .ivshare .ivstw{position:static;} body.v4 .ivshareov .ivstpop{right:auto; left:0; width:min(340px, 100%);}
+  body.v4 .ivdlg .ft{flex-wrap:wrap; gap:12px;} body.v4 .ivdlg .cr{flex-wrap:wrap; row-gap:4px;} body.v4 .ivdlg .cr > span{white-space:normal;} }
+body.v4 .ivdecl{display:flex; flex-direction:column; gap:12px; padding:16px; background:var(--pane); border-radius:8px;}
+/* ---- Inventory's own dialogs ("Mark as Ready to Report?" and the choice after a save) follow Daniel's overlay, as the other overlays do: dark ground, serif headline, yellow primary button,
+   outlined second button (Michael, 14 December 2026: the white dialog did not follow the design). Style only: the markup and the texts are unchanged, in both cities. */
+body.v4 .ivdlg{--paper:#0C0C0C; --ink:#F2F2F0; --line:rgba(242,242,240,.16); --soft:#37393B; --grey:#A3A19C; width:680px; background:#0C0C0C; color:#F2F2F0; border-radius:28px; box-shadow:0 24px 60px -20px rgba(0,13,64,.6);}
+body.v4 .ivdlg .band{height:auto; background:#0C0C0C; border-bottom:1px solid var(--line); padding:16px 24px 16px 32px; gap:12px;}
+body.v4 .ivdlg .band .chipw{border:0; padding:0; gap:8px; font:500 14px/1.45 var(--sans); color:#F2F2F0;}
+body.v4 .ivdlg .band .tx{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#A3A19C;}
+body.v4 .ivdlg .band button{width:40px; height:40px; flex:none; border:1px solid var(--line); border-radius:999px; color:#F2F2F0; display:grid; place-items:center; font-size:14px;}
+body.v4 .ivdlg .bd{padding:40px 48px; gap:24px;}
+body.v4 .ivdlg h2{font:400 40px/1.05 var(--serif); letter-spacing:-.01em; color:#F2F2F0;}
+body.v4 .ivdlg .lead{font:400 16px/1.45 var(--sans); color:#A3A19C;}
+body.v4 .ivdlg .ck{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#A3A19C; margin-bottom:12px;}
+body.v4 .ivdlg .cr{padding:12px 0; border-top:1px solid var(--line);}
+body.v4 .ivdlg .cr .t b{font:500 14px/1.4 var(--sans); color:#F2F2F0;} body.v4 .ivdlg .cr .t span{font:400 13px/1.4 var(--sans); color:#A3A19C;}
+body.v4 .ivdlg .cr > span{font:500 14px/1.4 var(--sans); color:#F2F2F0;}
+body.v4 .ivdlg .cr{gap:24px; align-items:flex-start;} body.v4 .ivdlg .cr .t b, body.v4 .ivdlg .cr .t span{white-space:normal; overflow-wrap:anywhere;} body.v4 .ivdlg .cr > span{flex:none;}
+@media (max-width:699px){ body.v4 .ivdlg .cr{flex-direction:column; gap:6px;} }
+body.v4 .ivdlg .rn{background:#37393B; border-radius:12px; padding:14px 16px; font:400 14px/1.45 var(--sans); color:#F2F2F0;}
+body.v4 .ivdlg .ft{padding:24px 48px 32px; border-top:1px solid var(--line); gap:16px;}
+body.v4 .ivdlg .ft .c, body.v4 .ivdlg .ft .ivbtn:not(.pri){height:36px; padding:0 16px; border:1px solid var(--line); border-radius:999px; background:none; color:#F2F2F0; font:500 14px var(--sans);}
+body.v4 .ivdlg .ft .ivbtn.pri{height:44px; padding:0 24px; border:0; border-radius:999px; background:var(--sun); color:#0C0C0C; font:500 16px var(--sans);}
+body.v4 .ivdlg .ft .ivbtn.pri:disabled{background:#37393B; color:#A3A19C; opacity:1; cursor:default;}
+body.v4 .ivdlg .ivdecl{background:#37393B; border-radius:12px; padding:20px;}
+body.v4 .ivdlg .ivdecl .ck{margin-bottom:0;}
+body.v4 .ivdlg .ivdecl .tk{color:#F2F2F0; font:500 16px/1.4 var(--sans);}
+body.v4 .ivdlg .ivdecl .cb{border-color:#F2F2F0; background:none; color:#0C0C0C;} body.v4 .ivdlg .ivdecl .cb.on{background:var(--sun); border-color:var(--sun);}
+body.v4 .ivdlg .ivdecl .ivbtn{height:36px; padding:0 16px; border:1px solid rgba(242,242,240,.4); border-radius:999px; background:none; color:#F2F2F0; font:500 14px var(--sans);}
+body.v4 .ivdlg .ivdecl .fl .fn, body.v4 .ivdlg .ivdecl .fl .ivlink{color:#F2F2F0;} body.v4 .ivdlg .ivdecl .ms{color:#A3A19C; font-size:14px;}
+@media (max-width:699px){ body.v4 .ivdlg{border-radius:24px;} body.v4 .ivdlg .bd{padding:24px;} body.v4 .ivdlg .ft{padding:16px 24px 24px;} body.v4 .ivdlg h2{font-size:32px;} body.v4 .ivdlg .band{padding:12px 16px 12px 24px;} }
+
+body.v4 .ivdecl .tk{display:flex; gap:12px; align-items:flex-start; font:500 14px/1.4 var(--sans); color:var(--ink); cursor:pointer;}
+body.v4 .ivdecl .tk .cb{flex:none; margin-top:1px;}
+body.v4 .ivdecl .fl{display:flex; gap:16px; align-items:center; flex-wrap:wrap;}
+body.v4 .ivdecl .fl .fn{font:400 12px/1.4 var(--mono); color:var(--ink); overflow-wrap:anywhere;}
+body.v4 .ivdecl .fl .ivlink{font:400 13px var(--sans); text-decoration:underline; text-underline-offset:3px;}
+body.v4 .ivdecl .ms{font:400 13px/1.4 var(--sans); color:var(--grey);}
+body.v4 .ivdlg .ivbtn.pri:disabled{opacity:.35; cursor:default;}
+body.v4 #ovhost .backdrop:has(#qx-drop){z-index:80;} /* the upload overlay can open on top of Inventory's dialog */
+body.v4 #ovhost .ivsendl{margin:0; padding:0 0 0 18px; display:flex; flex-direction:column; gap:10px; font:400 15px/1.45 var(--sans);}
+body.v4 #ovhost .ivmail{background:#fff; color:#0C0C0C; border-radius:12px; overflow:hidden; text-align:left;}
+body.v4 #ovhost .ivmail .hd{display:flex; flex-direction:column; gap:6px; padding:16px 20px; border-bottom:1px solid #E3E0DB; font:400 13px/1.4 var(--sans);}
+body.v4 #ovhost .ivmail .hd i{display:inline-block; width:64px; font-style:normal; color:var(--grey);}
+body.v4 #ovhost .ivmail .bd{padding:20px; display:flex; flex-direction:column; gap:12px; font:400 14px/1.5 var(--sans);}
+body.v4 #ovhost .ivmail .bd p{margin:0;} body.v4 #ovhost .ivmail .lk{text-decoration:underline; text-underline-offset:3px; font-weight:500;}
+body.v4 #ovhost .ivmail, body.v4 #ovhost .ivmail span, body.v4 #ovhost .ivmail p, body.v4 #ovhost .ivmail b{color:#0C0C0C !important;} /* the modal turns --ink light: the email is paper, so the colours are written out */
+body.v4 #ovhost .ivmail .hd i, body.v4 #ovhost .ivmail .bd p.sg{color:#5F5E5A !important;} body.v4 #ovhost .ivmail .sg{font-size:12px;}
+body.v4 #ovhost .ivmaildemo{align-self:flex-start;}
+body.v4 #ovhost .ivdlf .hd .fn{font:500 13px/1.4 var(--mono); letter-spacing:.01em; overflow-wrap:anywhere; margin-bottom:6px;}
+body.v4 #ovhost .ivdlf .bd ul{margin:0; padding:0 0 0 18px; display:flex; flex-direction:column; gap:6px;} body.v4 #ovhost .ivdlf .bd li{color:#0C0C0C; font:400 14px/1.45 var(--sans);}
+body.v4 #ovhost .ivdlf .bd .sg{font:400 11px/1.3 var(--mono) !important; letter-spacing:.08em;}
 body.v4 .ivchip.work svg rect{rx:2px; ry:2px; stroke:var(--ink); stroke-width:1px; stroke-linecap:round; stroke-dasharray:.01 2.6;}
 body.v4 .ivhome .ivchip.grey{border-style:dotted; border-color:var(--ink); color:var(--ink);}
 
@@ -2945,7 +3026,7 @@ const SYMBOLS = {"report": "<svg width=\"48\" height=\"48\" viewBox=\"0 0 48 48\
 const CITIES = {
   riverton: {
     name: 'Riverton', country: 'Meridia', org: 'gcom', pop: 342000, base: { year: 2019, total: 1690000 },
-    apps: ['report', 'inventory', 'monitor', 'knowledge', 'summary'], /* summary: the Summary for decision makers, written for Riverton only */
+    apps: ['report', 'inventory', 'monitor', 'knowledge', 'summary', 'map'], /* map: the map on Your inventories, drawn for Riverton only · summary: the Summary for decision makers, written for Riverton only */
     user: { name: 'Elena Vidal', initials: 'EV', role: 'Climate Officer', email: 'elena.vidal@riverton.gov', org: 'City of Riverton — Environment & Sustainability Department' },
     prof: { city: 'Riverton', country: 'Meridia', gov: 'City of Riverton', pop: '342.000', popWas: '338.500', area: '187 km²',
             boundary: 'Municipal boundary of Riverton — same as your inventory boundary',
@@ -2962,7 +3043,11 @@ const CITIES = {
   /* Puerto Sonrisa: a C40 member city (Michael, 10 December 2026). Fiction: see "Eksempelby - Puerto Sonrisa (indholdspakke).md". No real city's figures. */
   sonrisa: {
     name: 'Puerto Sonrisa', country: 'Valdorada', org: 'c40', pop: 6940000, base: { year: 2015, total: 21400000 },
-    apps: ['report', 'monitor', 'knowledge'],
+    apps: ['report', 'inventory', 'monitor', 'knowledge', 'summary', 'map', 'public'], /* Inventory, the Summary for decision makers, the map and the public pages since 14 December 2026 */
+    sum: { n: 'twelve', /* the Summary for decision makers: the sentences that are written by hand for Riverton (14 December 2026) */
+      sectors: F => `Transport is almost half of emissions and has ${['no', 'one', 'two', 'three', 'four', 'five', 'six'][F.bySec('tra')] || F.bySec('tra')} actions.`,
+      actNote: 'Progress reported: clean power in 9 of 16 districts · bus fleet 1.150 of 4.800 electric · sea defences: 1 of 4 stages done.' },
+    reviewer: { name: 'Tomás Ibarra', initials: 'TI', title: 'C40 city adviser for Puerto Sonrisa', email: 'tomas.ibarra@c40.org' }, /* C40's reviewer (the C40 Support Group Manager of the drawing). A proposal by the roles and stages track */
     user: { name: 'Camila Rojas', initials: 'CR', role: 'Climate Officer', email: 'camila.rojas@puertosonrisa.gob.vd', org: 'City of Puerto Sonrisa — Environment & Sustainability Department' },
     prof: { city: 'Puerto Sonrisa', country: 'Valdorada', gov: 'City of Puerto Sonrisa', pop: '6.940.000', popWas: '6.870.000', area: '1.320 km²',
             boundary: 'Municipal boundary of Puerto Sonrisa — same as your inventory boundary',
@@ -3090,13 +3175,14 @@ CITIES.sonrisa.mon = {
     { y: 2027, st: 'DRAFT', mini: 'draft', cr: 'draft' },
   ],
 };
-const SCENARIO_CITY = { riverton: 'riverton', firsttime: 'riverton', sonrisa: 'sonrisa' };
+const SCENARIO_CITY = { riverton: 'riverton', firsttime: 'riverton', sonrisa: 'sonrisa', reviewer: 'sonrisa' /* C40's reviewer of Puerto Sonrisa (Part E, 14 December 2026) */ };
 const ORGS = {
   gcom: { name: 'Global Covenant of Mayors', short: 'GCoM', section: ['profile', 'inv', 'risk', 'cap', 'po'],
           monitor: ['overview', 'actions', 'mitigation', 'adaptation', 'recognition'], badges: true,
           invExtra: true /* Report / Emissions Inventory, expanded: for GCoM's cities (Michael, 10 December 2026) */ },
   c40:  { name: 'C40 Cities', short: 'C40', section: ['profile', 'inv', 'risk', 'cap', 'po', 'ge'],
           monitor: ['overview', 'actions', 'mitigation', 'adaptation'], /* Recognition shows GCoM's badges: not for a C40 city */
+          review: true, /* C40's content review of a plan product, outside the app (OEF's drawing of 14 December 2026): a third state In Review, a declaration with evidence at Ready to Report */
           /* wordings that name GCoM as the receiver, for a C40 city: [what the templates say, what a C40 city reads].
              Michael, 10 December 2026: "GCoM" becomes "C40" throughout. The footer's line about the service stays. */
           say: [['GCoM', 'C40'], ['GCoM signatory', 'C40 member city'],
@@ -3128,6 +3214,7 @@ function loadCity() {
   Object.keys(RAW_ROWS).forEach(k => { RAW_ROWS[k] = JSON.parse(JSON.stringify(c.rows[k])); });
   ACTIONS.splice(0, ACTIONS.length, ...c.actions);
   ADD_TARGETS.splice(0, ADD_TARGETS.length, ...c.targets);
+  ivLoadCity(); /* the Inventory app's data set */
 }
 /* an app that is not built for this city in the prototype */
 function notPart(app) {
@@ -3186,7 +3273,7 @@ const DATA = {
     cta: 'Start report →',
   }
 };
-DATA.sonrisa = DATA.riverton; /* the same day-2 state. The city's name is exchanged where the page is written */
+DATA.sonrisa = Object.create(DATA.riverton); /* the same day-2 state, read through to Riverton's. The city's name is exchanged where the page is written. Its own: the list of inventories (below) */
 const D = () => DATA[S.scenario];
 
 /* ------------------------------------------------------------------ [Shell] helpers */
@@ -3271,10 +3358,10 @@ const RAW = { /* V3 phase 5: the snapshot step 3 shows — the latest Inventory 
   get total() { return this.sta + this.tra + this.was; } };
 /* import sources — earlier reports reuse the mock 2026 dataset (decision 03.09) */
 const INV_SOURCES = {
-  app: { get line() { return 'Imported from Inventory 2026 (Ready for Report) · ' + (repHeldV() ? ivYL(repHeldV()) : (ST.inv.ver || '12 May') + ' 2027'); },
+  app: { get line() { const v = repHeldV(); return 'Imported from Inventory 2026 (Ready to Report) · ' + (v ? ivYL(v) : (ST.inv.ver || '12 May') + ' 2027') + (ivRevOn() && v && v.decl ? ` · C40 review declared done ${v.decl.d} 2027` : ''); },
          ayear: '1 Jan – 31 Dec 2026', pop: '342.000',
          band: '<span class="bandtag">' + chip('inventory') + 'Inventory</span> You’re looking at your drafts in the Inventory app — nothing leaves it until you apply',
-         get sub3() { return 'From the Inventory app — Emissions Inventory 2026 (Ready for Report) · completed ' + ivLatest().d + ' 2027'; } },
+         get sub3() { return 'From the Inventory app — Emissions Inventory 2026 (Ready to Report) · completed ' + ivLatest().d + ' 2027'; } },
   crf: { line: 'Imported from CRF Reporting 2026 (Submitted) · Inventory 2025, submitted 28 June 2026',
          ayear: '1 Jan – 31 Dec 2025', pop: '338.500',
          band: '<span class="bandtag">' + chip('report') + 'Report</span> You’re looking at Riverton’s earlier submitted reports — nothing enters your draft until you apply',
@@ -3332,7 +3419,7 @@ function secList() {
       meta: i.imported
         ? INV_SOURCES[i.src || 'app'].line + (Object.keys(i.edits).length && i.src !== 'typed'
             ? ` — ${Object.keys(i.edits).length} value${Object.keys(i.edits).length === 1 ? '' : 's'} edited by you` : '')
-        : 'Emissions Inventory 2026 (Ready for Report) is ready to import' },
+        : 'Emissions Inventory 2026 (Ready to Report) is ready to import' },
     { id: 'risk', nm: 'Risk Assessment', route: null, who: r ? 'Maria Keller, 14 May' : '',
       st: r ? 'done' : 'todo', pct: r ? 1 : 0,
       meta: r ? 'Completed by Maria Keller, 14 May' : 'Import from the Risk app or enter directly' },
@@ -3385,15 +3472,22 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
           : '<button onclick="event.stopPropagation();go(\'#/home\')">part of Digital Service</button>'}</span></span>
     </div>
     <div class="utils"><button class="waffle" aria-label="Digital Service apps" onclick="openMenu()">${SYMBOLS.grid}<span class="lbl">${ds ? 'Tools' : APP_NAME[key]}</span>${SYMBOLS.chevron}</button>
-      <button class="dwho" type="button" tabindex="-1" aria-hidden="true" onclick="event.stopPropagation();go('#/profile')">Elena Vidal</button><button class="avatar" aria-label="Your profile — Elena Vidal" onclick="go('#/profile')">${CITY().user.initials}</button>
+      <button class="dwho" type="button" tabindex="-1" aria-hidden="true" onclick="event.stopPropagation();${revOn() ? 'openMenu()' : "go('#/profile')"}">${revOn() ? CITY().reviewer.name + ', C40' : 'Elena Vidal'}</button><button class="avatar" aria-label="${revOn() ? CITY().reviewer.name + ', C40. Menu with Log out' : 'Your profile — Elena Vidal'}" onclick="${revOn() ? 'openMenu()' : "go('#/profile')"}">${revOn() ? CITY().reviewer.initials : CITY().user.initials}</button>
     </div>
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.0.7';
+const PROTO_VERSION = 'V4.0.8';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.0.8', d: '14 December 2026', items: [
+    'An inventory is now in Draft or Ready to Report. The old names were Working and Ready for Report.',
+    'Puerto Sonrisa, the C40 city, has the Inventory app with its own figures, a map, a Summary for decision makers and public pages.',
+    'A C40 city can send its inventory for review. C40’s reviewer gets an email and can read and download the inventory, but cannot change it. The emails are shown on the screen. None is really sent.',
+    'In a C40 city an inventory becomes Ready to Report only when the city declares the review done and attaches C40’s confirmation.',
+    'A new scenario on the log-in shows what C40’s reviewer sees.',
+    'Download in Inventory opens a window that says which file you get and what it is a copy of. No file is really made.' ] },
   { v: 'V4.0.7', d: '11 December 2026', items: [
     'Climate Action Plan in Report is rethought. It lists everything that came with the plan, every action included, and shows the few things the plan does not hold. Click a value to change it.',
     'Progress & Outcomes in Report is now a page of its own, with one line for each target, goal and action and short answers to choose from.',
@@ -3451,8 +3545,9 @@ function renderSuite() {
     ['monitor', 'Monitor', 'Keep an eye on your data and progress over time', '#/monitor', ''],
     ['knowledge', 'Knowledge', 'Find globally sourced and verified articles and papers', '#/knowledge', ''],
   ];
+  if (revOn()) apps.splice(0, apps.length, ['inventory', 'Emissions Inventory 2026', `Shared with you by ${CITY().name} for review`, '#/inventory/2026', 'SHARED']); /* the reviewer's menu holds what is shared and nothing more */
   document.getElementById('suite').innerHTML = `
-    <div class="head"><div><h2>Digital Service Apps</h2><span class="micro" style="font-size:12px;">Access to your Apps</span></div>
+    <div class="head"><div><h2>Digital Service Apps</h2><span class="micro" style="font-size:12px;">${revOn() ? 'Shared with you' : 'Access to your Apps'}</span></div>
       <button class="close" aria-label="Close" onclick="closeMenu()">✕</button></div>
     <div class="appgrid">
       ${apps.map(([ic, n, d, r, tag]) => `
@@ -3464,7 +3559,7 @@ function renderSuite() {
           <span class="ds">${d}</span>
         </button>`).join('')}
     </div>
-    ${suiteHomeRow()} <!-- V3.1 fix 3: the way home, below the apps -->
+    ${revOn() ? `<div class="suitehome"><button class="row" onclick="closeMenu(); revOut()"><span class="tx"><b>${ST.rev.demo ? 'Back to ' + CITY().user.name : 'Log out'}</b><span>${ST.rev.demo ? 'Leave the reviewer’s view' : 'Signed in as ' + CITY().reviewer.name + ', C40'}</span></span><span class="ar" aria-hidden="true">→</span></button></div>` : suiteHomeRow()} <!-- V3.1 fix 3: the way home, below the apps. The reviewer has no home: the way out stands here (14 December 2026) -->
     `;
 }
 function openMenu(){ renderSuite(); document.body.classList.add('menu-open');
@@ -3687,6 +3782,7 @@ ${orgHas('section', 'ge') ? `
 const PUB_LAND = 'M435,720L434,720L429,712L442,720L435,720ZM443,720L446,713L452,711L456,719L456,719L458,720L443,720ZM492,701L495,704L488,708L483,709L481,706L486,702ZM994,693L988,693L989,686L995,689ZM1287,643L1291,645L1298,644L1297,656L1290,658L1285,645ZM1395,644L1399,644L1400,648L1394,657L1395,659L1389,662L1386,671L1381,675L1370,672L1372,666L1377,661L1385,655L1394,642ZM1401,620L1404,625L1412,629L1416,628L1414,635L1411,635L1407,646L1401,646L1404,642L1398,637L1401,633L1401,626L1400,622L1393,612L1400,616ZM1372,557L1365,555L1360,549L1364,550ZM1416,537L1417,541L1412,541ZM1422,534L1420,535L1420,533L1422,532L1422,534ZM18,532L18,532L18,534L18,534L18,534L18,532ZM1375,534L1375,534L1375,534ZM1372,528L1372,528L1372,528ZM915,522L917,529L913,540L904,569L897,572L892,569L889,557L893,549L891,538L893,533L901,531L906,526L911,520L912,516ZM1280,523L1281,526L1284,525L1287,528L1288,535L1291,544L1301,550L1304,558L1308,558L1309,563L1316,571L1317,579L1319,583L1316,599L1312,605L1305,621L1305,626L1299,628L1291,634L1285,631L1280,633L1269,629L1264,620L1259,618L1259,612L1254,616L1258,608L1258,605L1252,610L1250,614L1243,604L1244,603L1232,598L1225,599L1216,602L1212,602L1205,605L1202,609L1188,610L1180,615L1175,615L1169,611L1172,602L1169,589L1165,583L1163,572L1166,573L1162,567L1165,556L1167,556L1175,551L1178,551L1191,547L1197,541L1200,534L1201,537L1203,532L1210,525L1216,523L1221,527L1226,528L1225,526L1230,518L1237,516L1236,512L1248,517L1252,515L1254,517L1248,527L1263,538L1270,538L1273,528L1273,517L1276,511L1280,519ZM1352,510L1352,510L1352,510ZM1191,509L1184,506L1188,505ZM1347,507L1347,507L1347,507ZM1351,506L1347,504L1348,501ZM1205,508L1202,509L1204,505L1208,503L1215,501L1215,503L1208,506ZM1180,500L1185,503L1175,504ZM1199,500L1199,503L1188,503ZM1344,501L1344,501L1344,501ZM1335,497L1335,497L1335,497ZM1144,495L1151,496L1152,494L1159,496L1161,498L1167,499L1171,501L1167,503L1163,501L1155,501L1147,499L1142,499L1131,495L1134,492L1138,492ZM1246,493L1246,493L1246,493ZM1328,495L1324,492L1323,489ZM1313,490L1306,493L1299,491L1299,490L1308,490L1314,486ZM1216,482L1216,482L1216,482ZM1229,481L1227,482L1219,482L1220,480ZM1317,486L1308,479L1314,481ZM1243,473L1244,480L1248,482L1252,478L1260,475L1284,484L1289,490L1296,492L1293,495L1300,504L1308,509L1297,508L1290,500L1285,499L1279,501L1276,505L1270,504L1267,501L1257,502L1261,497L1258,490L1247,486L1241,483L1239,485L1235,480L1242,477L1236,477L1229,472L1236,470ZM1209,463L1205,467L1189,468L1188,471L1192,474L1194,472L1201,471L1194,476L1198,481L1200,490L1197,489L1192,483L1192,479L1189,480L1190,490L1186,490L1186,482L1183,480L1188,466L1192,464L1195,465L1204,465ZM1222,464L1220,467L1220,472L1217,465L1219,460ZM1133,492L1128,492L1120,485L1116,480L1111,471L1107,468L1105,462L1092,449L1092,447L1100,448L1113,461L1117,461L1125,468L1123,471L1127,473L1129,478L1134,481ZM1180,462L1184,465L1180,466L1178,472L1175,475L1173,484L1168,485L1162,481L1157,482L1156,480L1150,480L1149,475L1146,470L1145,463L1148,461L1154,461L1154,458L1161,457L1165,451L1177,442L1179,445L1185,448L1182,449L1178,456ZM1213,436L1212,444L1211,440L1209,447L1205,445L1205,440L1202,438L1196,442L1197,437L1202,435L1203,436L1212,432ZM1037,444L1033,445L1031,437L1033,430L1035,432L1039,439ZM482,429L479,429L479,426ZM1204,428L1200,433L1197,431L1200,426L1204,425ZM1182,432L1177,436L1184,428L1187,427ZM1195,422L1200,423L1196,428ZM1210,421L1211,425L1208,424L1207,429L1205,419ZM1194,417L1193,421L1189,416ZM1193,395L1198,401L1195,406L1195,412L1204,414L1204,419L1200,415L1191,414L1188,410L1191,395ZM464,396L458,398L458,395ZM420,398L414,396L420,396ZM437,390L444,390L453,395L440,397L430,395L438,395ZM1150,395L1147,396L1144,395L1146,390L1152,389ZM113,393L112,388L116,391ZM111,386L111,386L111,386ZM109,384L109,384L109,384ZM105,384L105,384L105,384ZM98,381L98,381L98,381ZM409,377L414,379L421,384L431,388L425,390L417,390L419,387L415,386L413,382L401,380L397,378L392,381L391,378L399,376ZM418,373L414,370L416,367ZM1193,377L1191,381L1189,374L1194,367L1196,368ZM416,361L416,361L416,361ZM420,361L420,361L420,361ZM1245,327L1239,334L1236,332L1239,327ZM855,320L849,325L846,322ZM812,319L815,321L823,321L816,323ZM781,307L779,315L768,310L769,308ZM756,292L758,296L758,302L753,302L752,293ZM1270,312L1267,322L1262,324L1255,325L1250,330L1247,325L1231,328L1235,332L1232,339L1228,339L1229,335L1225,331L1237,321L1245,319L1249,320L1253,312L1256,314L1264,307L1266,301L1267,292L1271,291L1273,302L1270,307ZM757,287L756,291L753,286L757,283ZM1281,276L1287,275L1288,281L1282,283L1279,288L1272,284L1270,290L1266,290L1267,281L1271,280L1274,269ZM472,263L478,264L475,266ZM479,248L468,244L475,245ZM238,252L230,250L224,244L220,243L219,238L229,241ZM501,239L502,245L511,247L515,257L513,262L509,262L508,256L489,257L489,252L492,248L499,235L504,233ZM202,217L206,217L205,224L201,221ZM1280,238L1284,249L1278,247L1276,256L1280,261L1274,266L1274,250L1275,237L1272,231L1273,222L1276,219L1279,226ZM694,229L687,233L681,232L684,225L682,218L690,210L698,214L696,223ZM769,207L767,212L763,205L768,203ZM123,196L119,199L117,193L122,190L127,193ZM708,185L704,193L712,192L708,204L712,204L716,213L718,214L722,224L727,226L724,232L726,235L722,238L717,238L706,241L697,242L703,235L699,230L704,229L702,221L708,221L706,213L701,212L700,205L698,209L696,198L700,185ZM74,175L67,173L74,172ZM411,157L411,157L411,157ZM401,152L396,157L392,154L395,151ZM50,143L62,147L59,150L50,146ZM388,126L402,137L402,141L408,144L404,146L396,140L386,149L383,141L385,125ZM663,118L663,124L667,131L662,138L647,146L631,141L635,137L627,133L633,128L625,126L628,120L634,119L640,125L646,120L651,123L657,117ZM424,111L420,112L420,101L427,103ZM912,292L914,295L911,304L912,310L918,314L924,315L930,313L930,303L926,298L926,294L934,293L930,287L926,289L925,284L920,282L916,274L920,274L920,270L927,270L927,261L920,260L912,264L906,268L902,274L906,279L905,283ZM18,92L18,92L18,92L39,112L50,114L57,123L47,128L47,137L42,139L34,133L33,129L24,128L23,122L18,124L18,132L18,132L18,92ZM1096,0L1097,1L1098,0L1163,0L1163,0L1165,2L1164,11L1147,28L1157,33L1161,30L1163,39L1171,34L1183,36L1184,42L1201,44L1201,34L1215,36L1222,43L1221,57L1226,67L1232,72L1236,59L1242,64L1249,61L1256,65L1266,63L1263,52L1268,46L1303,54L1306,62L1317,71L1332,69L1340,71L1343,76L1343,84L1348,87L1360,85L1375,86L1381,95L1386,92L1383,85L1385,80L1397,83L1405,82L1417,88L1422,92L1422,132L1422,132L1422,132L1422,132L1417,136L1412,136L1420,150L1419,156L1412,154L1397,161L1386,172L1384,175L1379,170L1369,176L1358,175L1352,188L1357,192L1356,203L1352,203L1352,212L1346,215L1344,223L1338,224L1337,231L1332,237L1330,232L1326,208L1328,198L1332,191L1338,189L1351,172L1358,165L1362,154L1357,154L1355,161L1345,170L1341,160L1331,163L1322,176L1325,181L1310,184L1310,178L1304,177L1299,181L1288,179L1275,182L1247,213L1253,213L1259,219L1266,216L1271,223L1271,229L1268,235L1266,252L1259,264L1246,280L1241,284L1236,281L1226,290L1226,294L1217,299L1225,314L1224,322L1213,326L1214,320L1212,314L1215,314L1212,309L1206,308L1209,301L1205,299L1192,304L1197,296L1194,293L1187,299L1184,302L1178,305L1187,312L1191,309L1197,311L1198,313L1192,315L1185,323L1189,326L1196,338L1193,343L1196,347L1195,354L1192,354L1183,370L1172,377L1164,378L1162,380L1152,383L1149,388L1149,383L1143,382L1136,386L1132,393L1139,403L1145,408L1146,416L1146,423L1138,428L1130,435L1130,430L1124,427L1120,421L1113,419L1114,416L1110,416L1110,420L1107,430L1110,433L1112,440L1116,442L1123,450L1124,458L1127,464L1124,464L1116,458L1111,448L1111,445L1108,440L1103,436L1105,424L1101,405L1099,402L1092,407L1087,405L1088,396L1079,384L1077,377L1073,377L1072,381L1059,383L1057,388L1052,391L1041,401L1041,403L1033,406L1032,409L1033,418L1032,421L1032,428L1022,438L1019,434L1015,424L1012,419L1010,411L1007,405L1004,392L1003,383L995,385L990,380L992,379L983,372L979,366L960,368L944,365L940,359L933,362L929,360L921,355L915,345L907,346L910,356L916,361L918,366L921,364L922,372L931,372L940,362L940,368L944,373L949,374L953,379L948,387L946,387L945,393L941,395L936,400L924,404L924,407L913,411L910,414L898,416L896,419L890,419L887,410L886,402L880,391L873,384L872,378L870,374L866,371L865,368L857,355L855,355L856,349L852,356L848,352L853,363L859,373L859,376L864,381L866,395L870,397L873,406L881,412L889,420L887,423L892,428L902,426L919,421L919,427L913,442L910,448L902,458L888,468L882,475L877,479L873,487L871,494L874,495L873,502L878,511L879,527L874,535L866,538L856,547L855,550L859,557L859,564L857,567L849,571L847,584L837,597L830,604L821,610L808,609L797,614L791,609L790,603L791,599L784,585L779,579L776,565L776,557L772,552L769,544L766,540L765,535L770,520L773,516L773,511L770,505L772,502L766,488L757,477L754,473L757,465L758,457L753,450L743,452L737,444L724,446L712,450L704,448L697,449L691,452L685,450L669,438L668,434L662,426L655,421L655,415L651,411L656,405L657,397L657,389L653,385L654,381L658,373L661,370L664,363L671,355L674,354L683,346L682,341L686,331L693,327L697,319L702,321L712,322L726,315L744,313L753,313L757,311L761,316L762,324L760,326L763,331L779,336L781,340L794,345L798,341L797,338L801,334L809,334L811,336L823,339L833,342L837,339L844,339L852,342L854,340L860,324L861,319L855,314L853,317L847,317L839,315L836,317L828,315L823,307L825,303L822,301L826,296L832,296L834,292L841,293L851,288L857,288L870,293L877,293L882,290L882,284L863,270L869,265L867,263L873,259L860,262L857,268L863,269L852,275L851,272L847,270L851,267L840,263L832,272L831,279L828,285L832,293L828,293L823,297L822,294L813,295L815,298L811,298L809,296L810,303L814,307L809,312L810,316L805,314L802,307L796,297L796,289L794,286L782,280L778,271L771,268L768,270L769,277L775,284L782,290L792,296L791,299L786,296L787,301L783,308L783,303L780,298L773,292L770,292L761,283L760,278L755,275L745,282L738,280L732,282L732,288L728,292L723,293L719,302L720,305L717,310L712,315L703,315L699,318L695,313L685,314L686,307L683,305L686,294L685,285L683,282L689,279L703,280L713,280L715,277L715,266L708,257L702,255L702,251L707,249L714,251L712,244L716,247L725,242L726,237L735,233L738,223L754,217L752,207L753,196L761,191L760,200L763,201L758,208L759,213L763,217L769,214L775,219L789,212L797,215L803,209L802,198L808,191L814,197L815,187L811,181L821,177L829,178L834,174L830,170L822,171L809,176L803,169L804,161L802,153L808,143L819,131L813,123L807,125L803,132L803,137L790,152L787,164L793,174L790,182L786,184L782,203L777,202L775,208L770,208L769,202L763,183L760,178L753,187L748,189L742,185L739,158L743,153L753,146L761,137L778,105L795,83L803,78L810,79L816,69L830,67L842,76L837,79L841,86L845,82L852,89L862,91L877,103L880,115L870,123L852,115L849,116L856,124L856,137L864,142L862,134L865,131L874,136L878,134L875,127L884,118L891,122L894,115L890,109L892,103L890,97L900,100L903,106L898,107L901,116L907,114L908,108L930,94L929,101L944,98L949,93L954,100L958,93L954,86L956,83L968,86L987,102L990,96L982,82L980,69L987,58L993,43L1003,47L1004,54L1000,64L1004,76L1003,92L1007,98L1006,105L998,120L1003,121L1008,115L1013,105L1010,99L1012,92L1007,85L1010,74L1005,64L1015,53L1014,65L1018,67L1016,58L1023,53L1031,53L1038,60L1034,49L1034,35L1041,32L1059,31L1056,24L1060,14L1072,6L1082,4L1083,0L1096,0ZM347,91L344,95L336,93L331,88L337,79ZM1422,67L1422,71L1417,68L1422,63L1422,67ZM18,63L18,63L18,63L18,67L18,63ZM18,63L27,66L18,71ZM367,87L367,98L372,89L377,96L375,104L379,111L386,94L386,82L398,85L403,90L400,101L403,112L395,119L385,117L379,134L375,140L369,141L366,150L361,151L352,167L351,182L356,184L360,196L365,195L373,198L379,204L388,209L399,210L398,216L402,229L408,235L413,227L411,217L409,213L415,210L421,200L418,189L414,184L418,176L415,156L418,154L429,157L432,155L442,165L449,166L450,182L456,188L462,184L468,172L481,197L479,201L488,209L496,213L498,219L503,222L503,229L497,234L491,236L486,241L479,242L471,241L461,241L453,248L443,261L446,261L452,253L460,248L466,247L470,250L466,254L469,265L474,268L480,267L484,260L487,267L482,270L473,274L465,280L462,279L462,275L469,270L458,271L459,273L446,279L444,283L447,290L436,292L439,293L431,295L431,300L425,309L421,305L425,320L422,324L414,328L403,339L402,343L408,360L406,367L403,367L397,355L398,352L393,346L388,348L383,344L370,345L371,350L365,350L363,347L356,347L351,348L343,353L340,358L341,364L339,371L338,379L341,386L346,394L352,397L363,394L366,392L368,385L375,383L380,383L375,403L373,406L391,406L396,410L393,424L395,428L402,434L410,431L420,435L425,432L426,427L431,424L434,425L440,420L443,421L439,424L440,433L443,430L441,426L451,424L454,427L462,427L467,429L469,427L479,427L477,430L483,432L483,435L489,437L497,445L505,445L514,448L520,452L525,465L523,469L530,470L530,474L533,471L545,475L546,479L551,478L558,480L564,480L575,488L583,490L585,497L583,504L575,512L568,523L568,531L565,547L561,552L560,556L556,561L546,562L539,566L531,573L529,586L527,588L522,596L516,602L510,612L506,614L492,612L497,616L498,624L495,630L489,633L477,633L478,643L471,645L466,645L467,650L472,653L466,657L464,666L461,666L456,673L464,678L463,683L458,687L455,694L450,699L454,709L449,709L444,713L443,719L437,717L428,709L426,697L425,687L427,681L431,677L425,675L429,670L430,661L434,663L436,652L434,650L433,657L430,656L433,639L434,635L433,625L435,625L441,603L440,596L441,586L443,581L447,554L445,542L441,537L434,533L424,526L419,517L409,497L403,493L402,487L409,479L404,477L408,466L412,463L414,458L419,454L418,443L415,436L411,433L406,437L408,439L396,437L394,433L385,429L386,425L378,418L364,414L356,407L351,405L343,407L327,401L322,398L316,396L310,392L308,387L309,383L306,377L297,367L293,364L294,362L289,359L282,351L279,341L272,338L273,345L279,353L285,361L288,369L293,375L290,375L282,369L282,364L273,359L275,352L269,348L262,332L258,327L250,325L237,303L235,297L235,288L234,284L237,269L234,252L240,254L242,260L240,249L230,240L223,238L221,228L216,226L216,220L211,212L205,207L204,201L199,195L197,189L187,188L174,178L164,174L158,174L146,167L142,169L143,175L128,181L129,169L119,179L122,183L118,188L110,194L102,204L95,206L84,213L77,214L89,205L94,204L105,193L107,183L100,186L94,182L88,185L89,177L81,176L75,170L72,162L78,149L84,149L93,143L90,137L93,134L77,137L71,135L64,126L78,117L81,122L89,121L75,102L69,99L72,93L79,93L84,88L88,77L109,65L126,74L136,75L155,81L160,79L177,87L188,93L196,85L201,86L214,79L216,83L220,75L229,87L235,79L235,88L241,82L276,98L270,104L277,106L291,103L295,109L300,104L296,99L306,94L313,102L317,102L324,106L336,105L336,98L351,102L352,91L344,80L344,67L349,58L358,65L363,79L360,84ZM275,42L273,48L281,44L287,51L291,44L295,49L298,61L300,56L297,43L301,41L309,48L313,69L326,81L326,86L319,86L320,95L307,90L295,94L278,97L276,92L267,90L262,81L281,77L274,74L260,75L258,70L267,65L254,62L260,48L271,40ZM312,38L309,47L303,38ZM422,43L423,46L410,47L405,39L407,34L415,35ZM382,42L385,50L389,39L399,34L406,48L405,56L416,47L430,60L431,65L438,62L442,70L452,75L459,90L452,95L467,104L473,114L479,114L478,121L471,132L460,119L455,120L454,126L465,138L468,146L466,153L452,143L462,159L451,155L438,146L440,144L428,135L428,138L417,139L414,136L416,129L431,128L432,120L437,110L434,102L420,93L423,90L412,79L403,84L389,81L374,76L371,72L375,67L369,66L368,54L375,37L385,33ZM329,32L340,33L338,44L343,50L343,61L336,66L320,50L320,46L328,48L324,39ZM1280,41L1266,39L1274,32ZM356,47L352,57L348,56L345,45L347,32L351,28L367,32L361,44ZM250,64L240,70L238,65L229,59L237,35L233,26L246,24L261,27L269,37L255,50ZM1308,14L1303,20L1290,13L1291,8ZM355,16L353,22L342,17L350,6ZM1274,0L1286,7L1286,7L1283,18L1269,18L1262,21L1254,12L1256,1L1262,0L1274,0ZM338,0L337,16L326,15L327,6L320,7L320,0L338,0ZM299,0L299,2L307,0L305,15L292,18L282,24L276,20L284,13L266,15L261,12L266,0L283,0L283,0L288,7L295,8L292,0L299,0ZM980,0L960,12L948,26L936,52L937,63L944,72L944,72L929,72L928,67L921,63L921,57L925,47L932,35L929,34L938,21L937,14L954,0L980,0ZM366,0L372,6L383,8L389,5L404,5L409,17L400,24L395,22L376,25L359,18L358,2L357,0L366,0ZM643,0L644,12L639,13L644,26L636,27L639,38L628,40L633,55L625,49L634,63L635,73L628,75L620,64L622,72L617,78L633,79L612,98L596,101L587,116L578,123L565,128L561,133L559,146L553,153L555,159L551,174L545,174L540,168L532,168L519,144L516,130L511,122L509,111L513,99L519,95L522,82L511,89L507,85L508,71L520,74L509,63L502,61L507,49L491,8L483,0L643,0Z';
 const PUB_CITIES = [[490,517],[1000,274],[324,338],[788,371],[368,331],[1098,333],[1270,616],[1038,219],[728,392],[845,464],[662,396],[531,498],[1018,425],[305,347],[1285,626],[508,481],[824,345],[408,474],[1211,537],[884,447],[793,361],[746,384],[825,592],[1064,340],[855,230],[770,464],[910,390],[762,373],[954,342],[1056,322],[503,598],[1002,379],[825,505],[1011,201],[475,467],[325,304],[826,569],[451,518],[933,399],[784,389],[1052,235],[964,313],[976,247],[1168,485],[499,499],[755,363],[726,324],[840,516],[901,372],[885,417],[1175,595],[1254,533],[1157,302],[808,279],[361,223],[1186,186],[1198,502],[1140,256],[1179,458],[482,612],[435,499],[979,274],[937,197],[705,382],[328,180],[1129,352],[991,253],[963,254],[1260,255],[1043,241],[806,198],[844,503],[898,325],[1106,308],[842,302],[857,434],[803,288],[887,367],[1192,214],[1280,494],[678,372],[769,480],[803,583],[882,272],[1246,540],[1038,341],[718,387],[696,434],[667,386],[857,446],[1173,297],[791,216],[934,372],[704,392],[467,490],[310,189],[1121,235],[912,234],[537,563],[1254,600],[439,521],[838,365],[955,182],[709,253],[1245,588],[321,215],[833,295],[884,239],[871,246],[1255,182],[811,491],[1086,285],[455,252],[438,455],[794,465],[511,526],[937,272],[1303,578],[1097,376],[749,337],[1130,430],[877,308],[1053,221],[1045,227],[979,352],[376,288],[801,475],[1120,417],[1019,269],[313,318],[1197,555],[425,434],[891,287],[315,328],[995,385],[579,490],[764,276],[732,382],[1163,476],[816,544],[458,577],[814,362],[860,260],[501,450],[862,487],[1143,322],[707,421],[331,247],[276,266],[883,250],[863,507],[813,269],[835,353],[927,352],[778,566],[1227,595],[475,572],[529,481],[1055,196],[943,351],[808,538],[1244,263],[850,262],[515,539],[765,419],[1153,350],[1042,251],[894,563],[1114,360],[538,482],[344,240],[941,247],[450,590],[401,241],[774,385],[771,531],[784,380],[1223,178],[958,229],[1215,252],[838,593],[851,479],[517,591],[1258,191],[760,352],[259,321],[1164,561],[771,455],[777,511],[1266,561],[1264,603],[1021,222],[513,516],[1005,190],[509,495],[457,505],[1131,410],[324,371],[1008,224],[778,338],[451,461],[284,321],[338,356],[382,319],[715,372],[477,551],[831,254],[1050,354],[441,212],[1149,269],[442,621],[336,197],[508,462],[1200,539],[974,228],[824,231],[370,256],[780,550],[420,486],[492,217],[547,498],[1024,184],[1155,250],[271,336],[1090,401],[277,357],[856,370],[253,192],[318,348],[1225,526],[1019,387],[496,606],[991,355],[756,175],[684,436],[806,413],[865,410],[293,339],[943,215],[248,176],[321,275],[240,277],[950,271],[1126,361],[1017,399],[825,496],[771,373],[691,366],[1256,577],[1076,293],[260,294],[449,260],[927,177],[687,350],[1195,271],[1174,562],[351,347],[486,529],[674,441],[1090,344],[433,276],[858,518],[936,221],[846,343],[1139,280],[826,530],[802,301],[1057,286],[1224,270],[1238,196],[795,259],[1069,252],[753,322],[896,347],[1215,314],[1096,319],[1182,262],[967,211],[431,185],[1068,208],[702,322],[804,557],[1191,608],[1199,178],[567,512],[691,410],[888,428],[848,527],[1014,175],[846,211],[979,309],[1178,317],[1217,553],[482,447],[1012,367],[800,428],[820,420],[915,529],[737,322],[998,365],[1026,212],[304,292],[762,248],[957,362],[935,316],[1004,215],[1084,323],[1036,331],[758,433],[286,182],[1072,328],[832,268],[423,245],[423,476],[271,347],[1032,438],[522,467],[1237,235],[994,329],[822,465],[875,181],[1296,552],[1159,239],[1122,380],[1151,327],[248,242],[1174,286],[948,324],[1194,407],[738,351],[342,404],[280,215],[1173,358],[911,302],[434,263],[1217,264],[527,552],[475,508],[373,234],[1260,318],[1234,541],[732,337],[995,290],[462,632],[335,392],[1119,334],[956,248],[1039,386],[917,405],[727,289],[1015,324],[834,471],[373,414],[882,202],[1198,229],[936,327],[864,350],[1100,252],[425,505],[1067,228],[795,487],[370,215],[1122,470],[286,280],[464,197],[507,471],[945,235],[831,242],[1106,412],[827,438],[372,224],[240,195],[1260,240],[795,550],[1132,329],[525,577],[1146,356],[1190,568],[368,202],[541,527],[1013,292],[1025,374],[912,345],[550,488],[1250,324],[1236,226],[1249,222],[737,402],[473,539],[393,290],[1058,378],[831,449],[288,249],[469,521],[500,534],[700,297],[719,407],[273,326],[939,294],[1240,272],[1154,217],[818,410],[812,388],[868,175],[768,441],[822,400],[416,223],[263,252],[1057,299],[858,421],[708,202]];
 const PUB_RIVERTON = [777, 258];
+const PUB_SONRISA = [446, 632]; /* on the west coast of South America, as an example (14 December 2026) */
 /* landing-loggedout — faithful to Figma frame 105:4840; V3.5 §18.7: the top is two halves (Figma 168:15690) */
 views['#/versions'] = () => `<div class="lo">${frame({ top: `
     <header class="lotop top">
@@ -4594,13 +4690,44 @@ function ovBody() {
   if (OV.kind === 'qxfile') return `
     <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
       <h2 style="padding-right:28px;">Add a file</h2>
-      <span class="sub">Additional or historical inventories and other relevant attachments. Spreadsheets and PDF.</span>
+      <span class="sub">${OV.ivdecl ? 'C40’s confirmation that the review is done, for example the email or the letter from your reviewer. Any file.' : 'Additional or historical inventories and other relevant attachments. Spreadsheets and PDF.'}</span>
       <button class="dropzone live qx-drop" id="qx-drop" onclick="qxFileTake()" ondragover="event.preventDefault(); this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault(); qxFileTake(event.dataTransfer && event.dataTransfer.files[0] && event.dataTransfer.files[0].name)">
         <span style="font-size:20px;" aria-hidden="true">↥</span>
         <strong style="font-size:16px;">Drop your file here, or click to choose one</strong>
-        <span class="micro">Prototype: a click uses ${QX_FILE}</span></button>
+        <span class="micro">Prototype: a click uses ${OV.ivdecl ? IV_DECL_FILE : QX_FILE}</span></button>
     </div>
     <div class="mfoot"><button class="u" onclick="closeOv()">Cancel</button><span></span></div></div>`;
+  if (OV.kind === 'ivdl') return ivDlOv();
+  if (OV.kind === 'ivsend') { const R = CITY().reviewer; return `
+    <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
+      <h2 style="padding-right:28px;">Send Emissions Inventory 2026 for C40 review?</h2>
+      <ul class="ivsendl">
+        <li>C40’s reviewer, ${R.name}, gets an email with a link.</li>
+        <li>With the link the reviewer can read this inventory and download it. The reviewer cannot change anything.</li>
+        <li>The reviewer sees the inventory as it stands, also what you change after today.</li>
+        <li>Feedback comes to you outside Digital Service, by email or in a call.</li>
+        <li>You can keep editing, and you can stop sharing at any time.</li></ul>
+    </div>
+    <div class="mfoot"><button class="u" onclick="closeOv()">Cancel</button><span></span>
+      <button class="btn" onclick="ivSendGo()">Share and send</button></div></div>`; }
+  if (OV.kind === 'ivmail') { const R = CITY().reviewer, U = CITY().user, done = OV.mail === 'done', L = ivLatest();
+    return `
+    <div class="modal narrow ivmailm" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
+      <h2 style="padding-right:28px;">Email sent to ${R.name}, C40</h2>
+      <span class="sub">This is the email Digital Service sent. Prototype: no email is really sent.</span>
+      <div class="ivmail">
+        <div class="hd"><span><i>From</i>Digital Service</span><span><i>To</i>${R.name}, ${R.email}</span>
+          <span><i>Subject</i><b>${done ? `${CITY().name} has declared the review done: Emissions Inventory 2026` : `${CITY().name} asks for your review: Emissions Inventory 2026`}</b></span></div>
+        <div class="bd">${done
+          ? `<p>${U.name}, City Manager of ${CITY().name}, declared on ${IV_FICTION.today} 2027 that C40’s review of Emissions Inventory 2026 is done, and attached C40’s confirmation.</p>
+             <p>The inventory is now Ready to Report, in the version of ${ivYL(L)}. It is no longer shared with you.</p>`
+          : `<p>${U.name}, City Manager of ${CITY().name}, has shared Emissions Inventory 2026 with you for review. You can read and download it with the link below. You cannot change it. Send your feedback to ${U.name} directly.</p>
+             <p><span class="lk">Open Emissions Inventory 2026 in Digital Service →</span></p>`}
+          <p class="sg">Digital Service · sent on behalf of the City of ${CITY().name}</p></div>
+      </div>
+      <button class="u ivmaildemo" onclick="closeOv(); revOpen()">${done ? 'See what the reviewer sees now →' : 'Open the inventory as the reviewer sees it →'}</button>
+    </div>
+    <div class="mfoot"><span></span><span></span><button class="btn" onclick="closeOv()">Close</button></div></div>`; }
   if (OV.kind === 'submit') return `
     <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:12px;">
       <h2 style="padding-right:28px;">Submit Riverton’s 2027 report to GCoM?</h2>
@@ -4682,7 +4809,7 @@ function invOv() {
           <strong style="font-size:15px;">Import from an app</strong>
           <button class="srcrow on" onclick="ovPath('app')">
             <span class="t2">The Inventory App (Part of Digital Service)</span>
-            <span class="micro">Your inventory is already here — Emissions Inventory 2026 (Ready for Report)</span></button>
+            <span class="micro">Your inventory is already here — Emissions Inventory 2026 (Ready to Report)</span></button>
           <div class="srcrow dim3" title="Not connected for Riverton"><span class="t2">Data Portal for Cities</span></div>
           <div class="srcrow dim3" title="Not connected for Riverton"><span class="t2">CityCatalyst</span></div>
           <div class="srcrow dim3" title="Not connected for Riverton"><span class="t2">ClimateView</span></div>
@@ -4704,11 +4831,11 @@ function invOv() {
       <strong style="font-size:14px;">Inventories to choose from</strong>
       <button class="secrow3 on" onclick="ovPick(0)"><span class="radio"></span>
         <div style="display:flex; flex-direction:column; gap:1px;">
-          <span style="font-size:15px; font-weight:700;">Emissions Inventory 2026 (Ready for Report)</span>
+          <span style="font-size:15px; font-weight:700;">Emissions Inventory 2026 (Ready to Report)</span>
           <span class="micro" style="font-size:12px;">GPC · completed ${ivYL(ivLatest())} by ${repByName(ivLatest())}</span></div></button>
       ${has ? `<div class="secrow3 dim3"><span class="radio" style="border-color:var(--grey);"></span>
         <div style="display:flex; flex-direction:column; gap:1px;">
-          <span style="font-size:15px; font-weight:600; color:var(--grey);">Emissions Inventory 2025 (Ready for Report)</span>
+          <span style="font-size:15px; font-weight:600; color:var(--grey);">Emissions Inventory 2025 (Ready to Report)</span>
           <span class="micro" style="font-size:12px;">Submitted to GCoM, 28 June 2026 — find it under earlier reports</span></div></div>` : ''}`,
     `<button style="color:var(--grey); font-size:14px;" onclick="ovStep(1)">Back</button><span></span>
       <button class="btn" onclick="ovStep(3)">Next: Review data</button>`, invAbout('inv'));
@@ -4869,7 +4996,7 @@ function capAbout(pdf) {
     ? [['File', 'Riverton_Climate_Action_Plan_2024-2035.pdf'], ['Pages', '86'], ['Size', '4,2 MB'],
        ['Read', '20 May 2027'], ['Read by', 'Digital Service AI'],
        ['Confidence', 'High on 13 of 14 fields'], ['Flagged for review', '1 item']]
-    : [['Title', 'Riverton Climate Action Plan 2024–2035'], ['Status', 'Ready for Report'],
+    : [['Title', 'Riverton Climate Action Plan 2024–2035'], ['Status', 'Ready to Report'],
        ['Adopted', '14 November 2024, Riverton City Council'], ['Type', 'Integrated (mitigation + adaptation)'],
        ['Actions', '10']];
   return `<aside class="ovabout">
@@ -4896,7 +5023,7 @@ function capOv() {
           <strong style="font-size:15px;">Import from an app</strong>
           <button class="srcrow on" onclick="ovPath('plan')">
             <span class="t2">The Plan app (part of Digital Service)</span>
-            <span class="micro">Your plan is already here — Riverton Climate Action Plan 2024–2035 (Ready for Report)</span></button>
+            <span class="micro">Your plan is already here — Riverton Climate Action Plan 2024–2035 (Ready to Report)</span></button>
           <div class="srcrow dim3" title="Not connected for Riverton"><span class="t2">CityCatalyst</span></div>
         </div>
       </div>
@@ -4911,7 +5038,7 @@ function capOv() {
       <strong style="font-size:14px;">Plans to choose from</strong>
       <button class="secrow3 on" onclick="ovPick(0)"><span class="radio"></span>
         <div style="display:flex; flex-direction:column; gap:1px;">
-          <span style="font-size:15px; font-weight:700;">Riverton Climate Action Plan 2024–2035 (Ready for Report)</span>
+          <span style="font-size:15px; font-weight:700;">Riverton Climate Action Plan 2024–2035 (Ready to Report)</span>
           <span class="micro" style="font-size:12px;">Adopted 14 November 2024, Riverton City Council · Integrated (mitigation + adaptation)</span></div></button>`,
     `<button style="color:var(--grey); font-size:14px;" onclick="ovStep(1)">Back</button><span></span>
       <button class="btn" onclick="ovStep(3)">Next: Review data</button>`, capAbout(false));
@@ -4944,7 +5071,7 @@ function capOv() {
       <div><h2>${pdf ? 'Review what we read from your plan' : 'Review what you’re importing'}</h2>
         <span class="sub" style="display:block; margin-top:4px;">${pdf
           ? 'From Riverton_Climate_Action_Plan_2024-2035.pdf · read 20 May 2027'
-          : 'From the Plan app — Riverton Climate Action Plan 2024–2035 (Ready for Report)'}</span></div>
+          : 'From the Plan app — Riverton Climate Action Plan 2024–2035 (Ready to Report)'}</span></div>
       <strong style="font-size:14px;">What we found — choose what to import now</strong>
       ${grp('Plan details', 'Title · adopted 14 November 2024 · type · stakeholder process — 4 fields')}
       ${grp('Targets', '1 mitigation target · 2 adaptation goals — with base year and baselines')}
@@ -4954,7 +5081,7 @@ function capOv() {
             : grp('Finance', 'Where your plan holds it — secured / partially secured per action')}
       <strong style="font-size:13px;">${pdf
         ? 'Everything you apply is marked AI-READ in your draft — with a reference to the page it came from.'
-        : 'Everything you apply keeps its source: Riverton Climate Action Plan 2024–2035 (Ready for Report).'}</strong>`,
+        : 'Everything you apply keeps its source: Riverton Climate Action Plan 2024–2035 (Ready to Report).'}</strong>`,
     `<button style="color:var(--grey); font-size:14px;" onclick="ovStep(${pdf ? 1 : 2})">Back</button>
       <span class="micro">Nothing enters your report until you apply.</span>
       <button class="btn" onclick="applyCap()">Apply to my draft</button>`,
@@ -5737,9 +5864,9 @@ views['#/monitor/actions'] = () => monPage('actions', ['Report 2027 · Climate A
   const F = monFig(), M = F.M;
   return `
   ${msec({ gap: 96, k: 'Where the actions are', f: `${F.under} of ${F.nAct} actions are in implementation or in operation.`, fs: 'l', cg: 44, chart: monShelf(F),
-    src: 'Imported from Plan · Riverton Climate Action Plan 2024–2035 (Ready for Report) · 18 May 2027 · statuses as reported in Report 2027 · Report 2026 for the earlier position' })}
+    src: 'Imported from Plan · Riverton Climate Action Plan 2024–2035 (Ready to Report) · 18 May 2027 · statuses as reported in Report 2027 · Report 2026 for the earlier position' })}
   ${msec({ gap: 104, k: 'Where emissions are, where actions are', f: 'Transport is a third of emissions and has two actions.', cg: 44, chart: monButterfly(F),
-    src: `Imported from Inventory ${M.invYear} (Ready for Report) · ${monInvVer()} · Imported from Plan · 18 May 2027 · Energy & Buildings actions counted under stationary energy` })}
+    src: `Imported from Inventory ${M.invYear} (Ready to Report) · ${monInvVer()} · Imported from Plan · 18 May 2027 · Energy & Buildings actions counted under stationary energy` })}
   ${msec({ gap: 104, k: 'Progress on actions', f: `Progress is reported for ${F.progN} actions. Bus electrification is almost a third of the way.`, cg: 44, chart: monRings(F),
     src: 'Progress & Outcomes section · entered by Elena Vidal, 20 May 2027 · goals and estimates as the city reported them' })}
   ${monNudges([[`Transport is ${F.sh.tra}% of emissions. Your plan has ${F.bySec('tra')} transport actions.`, [['Climate Action Plan in Report →', monGo('#/sec/cap')]], 'bus'],
@@ -5783,11 +5910,11 @@ views['#/monitor/mitigation'] = () => monPage('mitigation', ['Report 2027 · Emi
   ${msec({ gap: 96, k: 'Pace of cuts', f: SAY.pace(F), fs: 'xl', cg: 40, chart: monPace(F),
     src: `Yearly cut so far: ${fmt(M.base.total)} tCO₂e (base year ${M.base.year}) to ${fmt(F.tot)} (Inventory ${M.invYear}), over ${M.invYear - M.base.year} years. Needed: ${fmt(F.tot)} to ${fmt(M.t2030.total)}, the −${M.t2030.pct}% target for ${M.t2030.year} in Riverton Climate Action Plan 2024–2035, over ${M.t2030.year - M.invYear} years. Arithmetic on reported figures, not a forecast.` })}
   ${msec({ gap: 96, k: 'Trajectory', f: SAY.trajectory(F), cg: 40, chart: monTrajectory(F),
-    src: `Inventory ${M.invYear} (Ready for Report) · ${monInvVer()} · Inventory 2025 from Report 2026, approved 12 Nov 2026 · Inventory 2023 reported to CDP 2024, carried in · Base year and targets from Riverton Climate Action Plan 2024–2035` })}
+    src: `Inventory ${M.invYear} (Ready to Report) · ${monInvVer()} · Inventory 2025 from Report 2026, approved 12 Nov 2026 · Inventory 2023 reported to CDP 2024, carried in · Base year and targets from Riverton Climate Action Plan 2024–2035` })}
   ${msec({ gap: 96, k: 'Sectors', f: SAY.sectors(F.sh, F.sec, F.ch, 'emissions'), cg: 40, chart: monSectors(F),
-    src: `Inventory ${M.invYear} (Ready for Report) · ${monInvVer()} · change since Inventory 2025 (Report 2026, approved) · Inventory 2023 carried in from CDP 2024` })}
+    src: `Inventory ${M.invYear} (Ready to Report) · ${monInvVer()} · change since Inventory 2025 (Report 2026, approved) · Inventory 2023 carried in from CDP 2024` })}
   ${msec({ gap: 96, k: 'Inventory', f: `${F.est[2]} of ${F.parts} parts estimated, up from ${F.est[0]} in 2023. IPPU and AFOLU still open.`, sub: M.invMeta, subGap: 12, cg: 40, chart: monMatrix(F),
-    src: `Emissions Inventory section of each report · Inventory ${M.invYear} imported from Inventory (Ready for Report) · ${monInvVer()} · notation keys as reported` })}
+    src: `Emissions Inventory section of each report · Inventory ${M.invYear} imported from Inventory (Ready to Report) · ${monInvVer()} · notation keys as reported` })}
   ${monNudges([[SAY.faster(F, 'nudge'), [['Climate Action Plan in Report →', monGo('#/sec/cap')]], 'pace'],
                [`${SAY.transport(F)} Your plan has ${F.bySec('tra')} transport actions.`, [['Climate Action Plan in Report →', monGo('#/sec/cap')]], 'rtransport'],
                ['IPPU and AFOLU are not estimated. A first estimate completes the inventory.', [['Estimate in Inventory →', monGo('#/inventory')]], 'grid']].filter(r => r[0]), 96, 20)}
@@ -5969,8 +6096,8 @@ const crRule = y => `<span class="a" style="left:56px; top:${y}px; width:682px; 
 function crFoot(t, page) {
   return crRule(1052) + crText(56, 1061, 8, 400, t, { c: '#8A8A8A', w: 560, lh: 11 }) + crText(678, 1061, 8, 400, `Page ${page} of 3`, { c: '#8A8A8A', w: 60, a: 'right' });
 }
-const CR_FOOT1 = F => `Generated by Digital Service from Report 2027 (Draft) · 20 May 2027 · every figure as reported by the City of Riverton · Inventory ${F.M.invYear} (Ready for Report), Riverton Climate Action Plan 2024–2035, Riverton Climate Risk &amp; Vulnerability Assessment (October 2024)`;
-const CR_FOOT2 = 'Generated by Digital Service from Report 2027 (Draft) · 20 May 2027 · Monitor shows what the city has reported and does not assess it · badges are awarded by GCoM on approval · questions: Environment &amp; Sustainability Department, City of Riverton';
+const CR_FOOT1 = F => `Generated by Digital Service from Report 2027 (Draft) · 20 May 2027 · every figure as reported by the City of Riverton · Inventory ${F.M.invYear} (Ready to Report), Riverton Climate Action Plan 2024–2035, Riverton Climate Risk &amp; Vulnerability Assessment (October 2024)`;
+const CR_FOOT2_ = () => 'Generated by Digital Service from Report 2027 (Draft) · 20 May 2027 · Monitor shows what the city has reported and does not assess it' + (ORG().badges ? ' · badges are awarded by GCoM on approval' : '') + ' · questions: Environment &amp; Sustainability Department, City of Riverton';
 /* one section in flow. o: first (no line above), k label, f finding, how explanation, y0 and h (the drawing's box: its top in the page coordinates
    of V3.4.7 and its height), draw (spans and svg in those coordinates), note, noteGap, para, after (flow html under the drawing) */
 function crSec(o) {
@@ -5988,11 +6115,11 @@ function crDrawPace(F) { /* §16.2: by Monitor / Mitigation's rules. The bars fi
 }
 function crDrawTraj(F) { /* x 106 + 37,6 per year, y 794 − 78 per million; §16.2: the scale fits the largest total (the rule of chartTrajectory); §16.5: every inventory year the same dot */
   const M = F.M, top = Math.max(M.base.total, F.tot23, F.tot25, F.tot, M.t2030.total, M.t2035.total), fits = top <= 1800000, step = fits ? 500000 : chartNice(top / 3);
-  const X = y => 106 + (y - 2019) * 37.625, Y = fits ? v => 794 - v / 1e6 * 78 : v => 794 - Math.max(0, v) / (3 * step) * 117;
+  const B = M.base.year, X = y => 106 + (y - B) * (602 / (2035 - B)), Y = fits ? v => 794 - v / 1e6 * 78 : v => 794 - Math.max(0, v) / (3 * step) * 117;
   let t = rc(96, 794, 622, 1, { f: '#CCCCCC' }) + rc(96, Y(2 * step), 622, 1, { f: '#E0E0E0' }) + tx(56, 789, 8, 400, '0', { f: '#8A8A8A' }) + tx(56, Y(2 * step) - 5, 8, 400, fmt(2 * step), { f: '#8A8A8A' })
-    + [[2019, 400], [2023, 400], [2025, 400], [2026, 700], [2030, 400], [2035, 400]].map(([y, w]) => tx(X(y), 799, 8, w, y, { a: 'c' })).join('');
+    + [[B, 400], [2023, 400], [2025, 400], [2026, 700], [2030, 400], [2035, 400]].map(([y, w]) => tx(X(y), 799, 8, w, y, { a: 'c' })).join('');
   const dia = (y, v) => `<path d="M${r2(X(y))} ${r2(Y(v) - 5.65)}L${r2(X(y) + 5.65)} ${r2(Y(v))}L${r2(X(y))} ${r2(Y(v) + 5.65)}L${r2(X(y) - 5.65)} ${r2(Y(v))}Z" fill="#fff" stroke="#111111" stroke-width="1.3"/>`;
-  t += ci(X(2019), Y(M.base.total), 3.5, { f: '#111111' }) + tx(X(2019), Y(M.base.total) - 20, 9, 600, fmt(M.base.total), { a: 'c' })
+  t += ci(X(B), Y(M.base.total), 3.5, { f: '#111111' }) + tx(X(B), Y(M.base.total) - 20, 9, 600, fmt(M.base.total), { a: 'c' })
     + ci(X(2023), Y(F.tot23), 3.5, { f: '#111111' }) + ci(X(2025), Y(F.tot25), 3.5, { f: '#111111' })
     + ci(X(2026), Y(F.tot), 3.5, { f: '#111111' }) + tx(X(2026), Y(F.tot) - 20, 9, 700, fmt(F.tot), { a: 'c' })
     + dia(2030, M.t2030.total) + tx(X(2030), Y(M.t2030.total) - 20, 9, 600, fmt(M.t2030.total), { a: 'c' })
@@ -6059,14 +6186,14 @@ function crDrawRecog(F) {
 }
 function crPage1(F) {
   const M = F.M;
-  const figs = [[`${fmt(F.tot)} t`, `emissions in ${M.invYear}`], [`${SAY.signed(-MR(F.cut), fmt1)}%`, `since ${M.base.year}`], [`${F.under} of ${F.nAct}`, 'actions under way or in operation'], ['2 of 2', 'GCoM pillars complete']];
+  const figs = [[`${fmt(F.tot)} t`, `emissions in ${M.invYear}`], [`${SAY.signed(-MR(F.cut), fmt1)}%`, `since ${M.base.year}`], [`${F.under} of ${F.nAct}`, 'actions under way or in operation'], ORG().badges ? ['2 of 2', 'GCoM pillars complete'] : [`${F.progN} of ${F.nAct}`, 'actions with progress reported']];
   const fx = [56, 230.3, 404.5, 578.8];
   const h = crHead()
     + `<span class="a" style="left:56px; top:101px; width:50px; height:18px; border:1px solid #000; box-sizing:border-box;"></span>` + crText(56, 104, 10, 700, 'DRAFT', { w: 50, a: 'center', ls: '.04em' })
     + crText(116, 104, 10, 400, 'Based on Report 2027, not yet submitted to GCoM. Figures can change until GCoM approves the report.', { c: '#666' })
     + crText(56, 137, 30, 700, 'Riverton\'s climate action, May 2027')
     + crText(56, 184, 17, 400, SAY.headline(F), { w: 682, lh: 23 })
-    + crText(56, 215, 10.5, 400, 'This summary shows where Riverton stands on climate action, based on the report the city is preparing for the Global Covenant of Mayors (GCoM). It covers emissions and the pace of cuts (mitigation), the city\'s priority actions, how the city prepares for climate risks (adaptation) and the recognition its reporting earns. Every figure is as reported by the City of Riverton.', { w: 682, lh: 15 })
+    + crText(56, 215, 10.5, 400, 'This summary shows where Riverton stands on climate action, based on the report the city is preparing for the Global Covenant of Mayors (GCoM). It covers emissions and the pace of cuts (mitigation), the city\'s priority actions, how the city prepares for climate risks (adaptation)' + (ORG().badges ? ' and the recognition its reporting earns' : '') + '. Every figure is as reported by the City of Riverton.', { w: 682, lh: 15 })
     + figs.map(([n, t], i) => (i ? `<span class="a" style="left:${fx[i] - 15}px; top:284px; width:1px; height:44px; background:#E0E0E0;"></span>` : '')
       + crText(fx[i], 284, 22, 700, n) + crText(fx[i], 315, 10, 400, t, { c: '#666', lh: 13 })).join('');
   const body = crSec({ k: 'PACE OF CUTS', f: SAY.faster(F, 'council'),
@@ -6080,15 +6207,15 @@ function crPage1(F) {
   return `<div class="crpage">${h}<div class="crbody" style="top:328px;">${body}</div>${crFoot(CR_FOOT1(F), 1)}</div>`;
 }
 function crPage2(F) {
-  const body = crSec({ first: true, k: 'WHERE EMISSIONS ARE, WHERE ACTIONS ARE', f: 'Transport is a third of emissions and has two actions.',
+  const body = crSec({ first: true, k: 'WHERE EMISSIONS ARE, WHERE ACTIONS ARE', f: CITY().sum ? CITY().sum.sectors(F) : 'Transport is a third of emissions and has two actions.',
       how: 'Left: each sector\'s share of the city\'s emissions. Right: how many of the city\'s priority actions address that sector. A large share with few actions shows where more effort may pay off.',
       y0: 919, h: 110, draw: crDrawSectors(F), para: SAY.sum.sectors(F) })
     + crSec({ k: 'CLIMATE ACTIONS', f: `${F.under} of ${F.nAct} priority actions are in implementation or in operation.`,
-      how: 'Each box is one of the ten priority actions in Riverton\'s climate plan, placed by how far it has come: from scoping on the left to in operation on the right.',
+      how: 'Each box is one of the ' + (CITY().sum ? CITY().sum.n : 'ten') + ' priority actions in Riverton\'s climate plan, placed by how far it has come: from scoping on the left to in operation on the right.',
       y0: 163, h: 200, draw: crDrawActions(F), noteGap: 14,
-      note: 'Progress reported: district heating at 38% renewable heat (goal 85% by 2030) · bus fleet 62 of 210 electric · flood defences: feasibility done, works start 2027.',
+      note: CITY().sum ? CITY().sum.actNote : 'Progress reported: district heating at 38% renewable heat (goal 85% by 2030) · bus fleet 62 of 210 electric · flood defences: feasibility done, works start 2027.',
       para: SAY.sum.actions(F) });
-  return `<div class="crpage">${crHead()}<div class="crbody" style="top:107px;">${body}</div>${crFoot(CR_FOOT2, 2)}</div>`;
+  return `<div class="crpage">${crHead()}<div class="crbody" style="top:107px;">${body}</div>${crFoot(CR_FOOT2_(), 2)}</div>`;
 }
 function crPage3(F) {
   const four = [[`${F.sh.tra}%`, `of emissions come from transport, which has ${F.bySec('tra')} actions.`], ['0', 'actions for water scarcity, an assessed hazard.'],
@@ -6097,15 +6224,19 @@ function crPage3(F) {
   const body = crSec({ first: true, k: 'ADAPTATION', f: 'River flooding is the biggest risk and has two actions. Water scarcity has none.',
       how: 'Each circle is a climate hazard from the city\'s risk assessment; each ring around it is an action that addresses it. The bars compare how far each adaptation goal has come (distance) with how much of the time to its deadline has passed (time used).',
       y0: 513, h: 130, draw: crDrawAdapt(F), para: SAY.sum.adaptation(F) })
-    + crSec({ k: 'RECOGNITION', f: 'Both GCoM pillars are complete in the draft. The first Compliant badge follows approval.',
+    + (ORG().badges ? crSec({ k: 'RECOGNITION', f: 'Both GCoM pillars are complete in the draft. The first Compliant badge follows approval.',
       how: 'Each circle is a reporting year. GCoM awards a Mitigation badge for an emissions inventory, a target and a plan, and an Adaptation badge for a risk assessment, goals and a plan. A city with both earns the Compliant badge.',
       y0: 765, h: 46, draw: crDrawRecog(F), para: SAY.sum.recognition(F) })
+      /* an organisation without badges (C40): the same place and the same drawing of the reporting years, without the badges. The texts keep their lengths, so what stands below stays where it stood */
+      : crSec({ k: 'REPORTING', f: 'Report 2027 is a draft. Report 2026 is approved.',
+      how: 'Each circle is a reporting year. A filled circle is a report that C40 has approved, a dotted circle is this year\'s draft, a dashed circle was carried in from the earlier reporting system, and a grey circle is a year without a report.',
+      y0: 765, h: 46, draw: crDrawRecog(F), para: 'The 2027 draft adds the adaptation goals to the emissions inventory, the target and the plan that Report 2026 already held. When C40 approves the report, its figures become the figures the city has published. The report is due on 30 September 2027.' }))
     + crSec({ k: 'WHERE MORE ACTION WOULD STRENGTHEN THE PICTURE', f: 'Four places, each with the figure behind it.',
       how: 'Each figure points to where more data or more action would make Riverton\'s picture more complete. They are prompts for discussion, not a score.',
       y0: 931, h: 64, draw: four.map(([n, t], i) => (i ? `<span class="a" style="left:${cx4[i] - 13}px; top:931px; width:1px; height:52px; background:#E0E0E0;"></span>` : '')
         + crText(cx4[i], 931, 20, 700, n) + crText(cx4[i], 959, 9, 400, t, { w: 152.8, lh: 12 })).join(''),
-      after: '<div class="crt">Terms: t = tonnes of CO₂-equivalent (tCO₂e), all greenhouse gases counted as CO₂. NE = not estimated. IPPU = industrial processes and product use. AFOLU = agriculture, forestry and other land use. Base year = the year the climate plan measures its targets against (2019).</div>' });
-  return `<div class="crpage">${crHead()}<div class="crbody" style="top:107px;">${body}</div>${crFoot(CR_FOOT2, 3)}</div>`;
+      after: '<div class="crt">Terms: t = tonnes of CO₂-equivalent (tCO₂e), all greenhouse gases counted as CO₂. NE = not estimated. IPPU = industrial processes and product use. AFOLU = agriculture, forestry and other land use. Base year = the year the climate plan measures its targets against (' + F.M.base.year + ').</div>' });
+  return `<div class="crpage">${crHead()}<div class="crbody" style="top:107px;">${body}</div>${crFoot(CR_FOOT2_(), 3)}</div>`;
 }
 const CR_TITLE = 'Summary for decision makers · Riverton', APP_TITLE = document.title;
 addEventListener('hashchange', () => { if (location.hash !== '#/monitor/council-report' && document.title !== APP_TITLE) document.title = APP_TITLE; });
@@ -6183,6 +6314,10 @@ views['#/cities'] = () => {
         <circle class="dot" cx="${rx}" cy="${ry}" r="7.5" fill="#111111" stroke="#fff" stroke-width="2"/>
         <rect x="${rx + 16.5}" y="${ry - 63.5}" width="189" height="57" rx="3" fill="#fff" stroke="#111111"/>
         <text x="${rx + 28}" y="${ry - 40}" font-size="14" font-weight="600" fill="#111111">Riverton</text><text x="${rx + 28}" y="${ry - 20}" font-size="12" fill="#555">Emissions down 12,5% →</text></g>
+      <g class="rv" role="link" tabindex="0" aria-label="Puerto Sonrisa, emissions down 19,1%. Open the city" onclick="pubStop(true); go('#/cities/puerto-sonrisa')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();pubStop(true);go('#/cities/puerto-sonrisa')}">
+        <circle class="dot" cx="${PUB_SONRISA[0]}" cy="${PUB_SONRISA[1]}" r="7.5" fill="#111111" stroke="#fff" stroke-width="2"/>
+        <rect x="${PUB_SONRISA[0] + 16.5}" y="${PUB_SONRISA[1] - 28.5}" width="189" height="57" rx="3" fill="#fff" stroke="#111111"/>
+        <text x="${PUB_SONRISA[0] + 28}" y="${PUB_SONRISA[1] - 5}" font-size="14" font-weight="600" fill="#111111">Puerto Sonrisa</text><text x="${PUB_SONRISA[0] + 28}" y="${PUB_SONRISA[1] + 15}" font-size="12" fill="#555">Emissions down 19,1% →</text></g>
     </svg>
     <div class="in"><h1>See how cities progress<br>on climate action</h1>
       <div class="pubbox"><b class="n">412</b><span class="t">cities show their emissions, targets and actions here</span>
@@ -6197,7 +6332,33 @@ views['#/cities'] = () => {
 
 /* ---- the profile: five pages for one city. One static state (D53): Riverton after its 2027 figures are public (the fiction's approval of 18 June 2027).
    It does not follow the signed-in scenario or the time hop. The figures are those of pack log 01.12 (44). */
-const PUBD = {
+/* 14 December 2026: Puerto Sonrisa has its public pages too. The profile is chosen by the route (#/cities/riverton… or #/cities/puerto-sonrisa…), not by who is signed in.
+   PUBD reads the route's city. The pages are written with Riverton's words and pubOut() exchanges them for the route's city (render does not use cityOut on these routes). */
+const pubKeyNow = () => /^#\/cities\/puerto-sonrisa/.test(location.hash) ? 'sonrisa' : 'riverton';
+const PUBD = new Proxy({}, { get: (_, k) => PUBD_ALL[pubKeyNow()][k] });
+const PUBD_ALL = {};
+PUBD_ALL.sonrisa = {
+  where: 'Valdorada · 6.940.000 inhabitants', year: 2026, cut: '19,1', percap: '2,5',
+  base: { year: 2015, total: 21400000 }, t23: 17880000, t25: 17560000, tot: 17320000,
+  t2030: { year: 2030, total: 14980000, pct: 30 }, t2035: { year: 2035, total: 10700000, pct: 50 },
+  sec: [['Energy in buildings and industry', 5250000, 30, -80000], ['Transport', 8264000, 48, -86000], ['Waste', 3806000, 22, -74000]],
+  pace: { soFar: 370900, need: 585000, ratio: '1,6' },
+  steps: ['Planned', 'Being prepared', 'Being put in place', 'Running'],
+  groups: [['Energy and buildings', [['Clean power for public buildings and street lighting', 2], ['Efficient cooling in municipal buildings', 2]]],
+    ['Transport', [['Electric bus rapid transit', 2], ['Cycle lanes and safe walking routes', 2], ['Metro line 3 to the southern districts', 1], ['Low-emission freight zone for the port', 0]]],
+    ['Waste', [['Landfill gas capture at the two city landfills', 3], ['Organic waste collection and composting', 2]]],
+    ['Flooding, heat and water', [['Storm surge early-warning system', 3], ['Shade trees and cool roofs in hillside neighbourhoods', 2], ['Sea defences for the harbour district Bajo Hondo', 1]]],
+    ['Across areas', [['Green jobs training for informal waste workers', 0]]]],
+  risks: [['Coastal flooding', 'More frequent and more intense, by 2030', 5, 'High', 'The harbour districts Bajo Hondo and El Muelle, the port and transport. Low-income households.', [['Storm surge early-warning system', 3], ['Sea defences for the harbour district Bajo Hondo', 1]]],
+    ['Extreme heat', 'Increasing over the coming decades', 4, 'Medium to high', 'Public health and energy demand. The elderly, and people in the hillside neighbourhoods.', [['Shade trees and cool roofs in hillside neighbourhoods', 2]]],
+    ['Water scarcity', 'Increasing in the long term', 2, 'Low to medium', 'Water supply in the hillside neighbourhoods.', []]],
+  badges: null, time: null, /* the badges are GCoM's: a C40 city has no Recognition page */
+  member: 'Puerto Sonrisa is a member of C40 Cities, a worldwide network of cities that act on climate change.',
+  source: 'Source: Puerto Sonrisa’s 2027 report to C40 Cities, approved 18 June 2027 · open data as CSV and JSON',
+};
+const PUB_SAY = [['#/cities/riverton', '#/cities/puerto-sonrisa'], ['Riverton', 'Puerto Sonrisa'], ['Meridia', 'Valdorada'], ['Lowmoor', 'Bajo Hondo']];
+function pubOut(html) { if (pubKeyNow() !== 'sonrisa') return html; PUB_SAY.forEach(([a, b]) => { html = html.split(a).join(b); }); return html; }
+PUBD_ALL.riverton = {
   where: 'Meridia · 342.000 inhabitants', year: 2026, cut: '12,5', percap: '4,3',
   base: { year: 2019, total: 1690000 }, t23: 1552000, t25: 1521000, tot: 1478000,
   t2030: { year: 2030, total: 1183000, pct: 30 }, t2035: { year: 2035, total: 760500, pct: 55 },
@@ -6222,7 +6383,7 @@ const PUB_PAGES = [['overview', 'Overview', '#/cities/riverton'], ['actions', 'C
 const pubActs = () => [].concat(...PUBD.groups.map(g => g[1])), pubAt = s => pubActs().filter(a => a[1] === s).length, pubUnder = () => pubActs().filter(a => a[1] >= 2).length;
 const PUB_CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7.4l3 3 6-6.4" stroke="currentColor" stroke-width="1.6"/></svg>';
 function pubBar(cur, dir) {
-  return `<nav class="stepbar monbar ${dir}" aria-label="Riverton, pages">${PUB_PAGES.map(([id, nm, r]) => { const [la, lh] = tabLabel(nm, dir); return id === cur ? `<span class="seg mseg cur" aria-current="page"${la}>${lh}</span>` : `<button class="seg mseg" onclick="go('${r}')"${la}>${lh}</button>`; }).join('')}</nav>`;
+  return `<nav class="stepbar monbar ${dir}" aria-label="Riverton, pages">${PUB_PAGES.filter(p => p[0] !== 'recognition' || PUBD.badges).map(([id, nm, r]) => { const [la, lh] = tabLabel(nm, dir); return id === cur ? `<span class="seg mseg cur" aria-current="page"${la}>${lh}</span>` : `<button class="seg mseg" onclick="go('${r}')"${la}>${lh}</button>`; }).join('')}</nav>`;
 }
 function pubPage(cur, sentence, body) {
   return `<div class="pub prof">${frame({ top: pubTop(true), tabs: pubBar(cur, 'down'), body: `
@@ -6248,8 +6409,8 @@ views['#/cities/riverton'] = () => {
   return pubPage('overview', `Riverton has cut emissions ${D2.cut}% since ${D2.base.year} and aims for ${D2.t2030.pct}% by ${D2.t2030.year}.`,
     pubSec('Emissions against the targets', 'tonnes CO₂e a year', `<div style="margin-top:28px;">${chartTrajectory({ base: D2.base, t23: D2.t23, t25: D2.t25, tot: D2.tot, cutTxt: D2.cut, labels: [[2026, 'latest figure']],
       targets: { t2030: D2.t2030, t2035: D2.t2035, toGo, invYear: D2.year } })}</div>`, 84, false)
-    + pubSec('Commitments and recognition', '', `<div class="pubbadges">${D2.badges.map(b => `<div class="bd"><span class="ck">${PUB_CHECK}</span><div><b>${b[1]}</b><span>${b[2]}</span></div></div>`).join('')}</div>
-      <div class="pubbl">${pubLink('What the badges mean →', PUB_PAGES[4][2])}<span>Riverton joined the Global Covenant of Mayors in March 2023.</span></div>`, 72)
+    + (!D2.badges ? pubSec('Commitments', '', `<div class="pubbl" style="margin-top:28px;"><span>${D2.member}</span></div>`, 72) : pubSec('Commitments and recognition', '', `<div class="pubbadges">${D2.badges.map(b => `<div class="bd"><span class="ck">${PUB_CHECK}</span><div><b>${b[1]}</b><span>${b[2]}</span></div></div>`).join('')}</div>
+      <div class="pubbl">${pubLink('What the badges mean →', PUB_PAGES[4][2])}<span>Riverton joined the Global Covenant of Mayors in March 2023.</span></div>`, 72))
     + pubSec('Riverton in figures', `${D2.year}, the latest year the city has published`, `<div class="msince pubfigs">${figs.map(f => `<div class="col"><span class="n">${f[0]}</span><span class="t">${f[1]}</span><span class="l">${pubLink(f[2], f[3])}</span></div>`).join('')}</div>`, 72));
 };
 /* Climate actions: how many at each of the four steps, then the ten in five groups, each with its track */
@@ -6287,6 +6448,7 @@ views['#/cities/riverton/risks'] = () => {
         <div role="cell" class="do">${r[5].length ? r[5].map(a => `<div><b>${a[0]}</b><span class="g">${PUBD.steps[a[1]]}</span></div>`).join('') : '<span class="none">No action published yet</span>'}</div></div>`).join('')}</div>
       <span class="pnote" style="color:#666; margin-top:36px;">The risks are the city’s own assessment of what climate change means for Riverton.</span>`, 84, false));
 };
+['', '/actions', '/emissions', '/risks'].forEach(x => { views['#/cities/puerto-sonrisa' + x] = views['#/cities/riverton' + x]; });
 /* Recognition: what a badge is, the three badges, how the city got here */
 views['#/cities/riverton/recognition'] = () => pubPage('recognition', 'Riverton holds all three badges from the<br>Global Covenant of Mayors.',
   `<div class="pubwhat"><span class="kk">What a badge is</span><p>The Global Covenant of Mayors is a worldwide alliance of cities that have promised to act on climate change. It gives a badge to a city that can show its groundwork is in place. A badge does not say how far the city has come. The figures on the other pages do.</p></div>`
@@ -6352,7 +6514,7 @@ function monCsvRows(page) {
 async function monCsv(page) {
   const q = v => { const s = String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
   const txt = '﻿' + (page.startsWith('pub:') ? pubCsvRows(page.slice(4)) : monCsvRows(page)).map(r => r.map(q).join(';')).join('\r\n');
-  const filename = page.startsWith('pub:') ? `riverton-${page.slice(4)}-2026.csv` : `riverton-monitor-${page}-report-2027.csv`; /* V3.5 §18.8: a public page */
+  const filename = page.startsWith('pub:') ? `${pubKeyNow() === 'sonrisa' ? 'puerto-sonrisa' : 'riverton'}-${page.slice(4)}-2026.csv` : `riverton-monitor-${page}-report-2027.csv`; /* V3.5 §18.8: a public page */
   /* in the claude.ai viewer a page may only hand over a file through the downloads capability; elsewhere a plain download */
   if (window.claude && typeof window.claude.use === 'function') {
     const dl = await window.claude.use('downloads');
@@ -6423,8 +6585,10 @@ const IV_FICTION = {
   gwp: [['AR5', 'IPCC AR5 (100-year)', 'CH₄ 28 · N₂O 265 · used in Report 2026 and Report 2027'], ['AR6', 'IPCC AR6 (100-year)', 'CH₄ 27,9 (fossil 29,8) · N₂O 273'], ['AR4', 'IPCC AR4 (100-year)', 'CH₄ 25 · N₂O 298']],
 };
 DATA.riverton.invList = [
-  ['2026', 'READY', 1, null], ['2025', 'READY', 1, 'Made ready 28 June 2026 · Used in Report 2026 (Approved)'], ['2024', 'WORKING', .75, 'Last edited 25 Aug 2024 · Never made ready for Report']];
-DATA.firsttime.invList = [['2026', 'READY', 1, null], ['2024', 'WORKING', .75, 'Last edited 25 Aug 2024 · Never made ready for Report']];
+  ['2026', 'READY', 1, null], ['2025', 'READY', 1, 'Made ready 28 June 2026 · Used in Report 2026 (Approved)'], ['2024', 'WORKING', .75, 'Last edited 25 Aug 2024 · Never marked as Ready to Report']];
+DATA.firsttime.invList = [['2026', 'READY', 1, null], ['2024', 'WORKING', .75, 'Last edited 25 Aug 2024 · Never marked as Ready to Report']];
+DATA.reviewer = Object.create(DATA.sonrisa);
+DATA.sonrisa.invList = [['2026', 'READY', 1, null], ['2025', 'READY', 1, 'Made ready 30 June 2026 · Used in Report 2026 (Approved) · 17.560.000 tCO₂e'], ['2023', 'READY', 1, 'Carried in from your earlier reports · 17.880.000 tCO₂e']];
 DATA.riverton.invUsed = '12 May'; DATA.firsttime.invUsed = null; /* the version Report 2027 holds (first time: not used in a report yet) */
 
 /* ================================================================== [Inventory] V3.4 fix 4 — Transportation 2026 as activity × factor (pack V3.4-log (9)-(10)); V3.4 fix 5.1 — factors as records
@@ -6496,7 +6660,7 @@ function IV() {
   if (!ST.iv) {
     const acts = IV_FICTION.acts.map(([id, sub, act, type, amt, dec, unit, , , , desc, src, veh]) => ivMkAct({ id, sub, act, type, amt, dec, unit, fid: ivFidOf(sub, act), desc, src, veh: veh || '' }));
     ST.iv = { acts, factors: IV_FICTION.factors.map(ivMkFac), versions: [], open: {}, edit: null, form: null, saved: null, menu: false, dialog: false, gwp: false, gwpSel: 'AR5' };
-    ST.iv.versions.push({ d: IV_FICTION.firstReady.d, by: IV_FICTION.firstReady.by, snap: ivSnap(acts), fsnap: ivFSnap() });
+    ST.iv.versions.push({ d: IV_FICTION.firstReady.d, by: IV_FICTION.firstReady.by, snap: ivSnap(acts), fsnap: ivFSnap(), decl: IV_FICTION.firstReady.decl || null });
     Object.defineProperty(ST.iv, 'used', { get: repInvUsed, enumerable: true }); /* V3 phase 5: the version Report holds */
   }
   return ST.iv;
@@ -6551,7 +6715,7 @@ function ivShares() { const p = [ivSecTot('sta'), ivSecTot('tra'), ivSecTot('was
 /* ---- chrome: top bar (logo → Your inventories, no Public Inventory link), the bar top and bottom (Report's segment mechanics), Previous/Next */
 function ivBarLines(id) {
   const ch = ivChanges(), L = ivLatest(), sh = ivShares();
-  const state = ch.length ? `${ivPlural(ch.length, 'change')} not ready for Report` : `${ivVL(L)} version · no changes since`;
+  const state = ch.length ? `${ivPlural(ch.length, 'change')} not yet Ready to Report` : `${ivVL(L)} version · no changes since`;
   if (id === 'home') { const n = D().invList.length; return [`${n} inventories`, D().invList.map(r => r[0]).join(' · ')]; }
   if (id === 'overview') return [`${fmt(ivTotal())} tCO₂e`, state];
   const k = IV_SECTORS.find(s => s[0] === id)[2];
@@ -6576,16 +6740,16 @@ function ivRoute() { /* menus, panels and an unsaved form belong to the page the
 }
 function ivPage(cur, body) {
   const iv = IV();
-  return frame({ top: topBar('Inventory', '#/inventory'), tabs: ivBar(cur, 'down'), body: `${ivFromBar()}${body}
+  return frame({ top: topBar('Inventory', '#/inventory'), tabs: ivBar(cur, 'down'), body: revOn() && !IV().review ? revEnded() : `${revOn() ? revBar() : ivFromBar()}${ivDlBar()}${body}
   <div class="footgap" style="min-height:0;"></div>${ivPrevNext(cur)}${ivBar(cur, 'up')}${iv.dialog ? ivDialog() : ''}${iv.choice && iv.choice.route === location.hash ? ivChoiceDialog() : ''}`, foot: footer(true) });
 }
 function ivCrumbTools(page) { /* page: true or 'about' (About this inventory) · 'factors' (V3.4 fix 5) · nothing (a page of the inventory) */
   const iv = IV(), about = page === true || page === 'about', fac = page === 'factors', here = about ? 'About this inventory' : fac ? 'Emission factors' : '';
-  return `<div class="ivcrumb"><span class="bc"><button onclick="go('#/inventory')">Your inventories</button>   /   ${here ? `<button onclick="go('#/inventory/2026')">Emissions Inventory 2026</button>   /   ${here}` : 'Emissions Inventory 2026'}</span>
+  return `<div class="ivcrumb"><span class="bc">${revOn() ? '' : `<button onclick="go('#/inventory')">Your inventories</button>   /   `}${here ? `<button onclick="go('#/inventory/2026')">Emissions Inventory 2026</button>   /   ${here}` : 'Emissions Inventory 2026'}</span>
     <span class="ivtools"><button class="add" onclick="event.stopPropagation(); ivMenu()" aria-expanded="${iv.menu}">Add data <svg width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="#111" stroke-width="1.4"/></svg></button>
       <button class="${fac ? 'cur' : ''}" onclick="go('#/inventory/2026/factors')" ${fac ? 'aria-current="page"' : ''}>Emission factors</button>
       <button class="${about ? 'cur' : ''}" onclick="go('#/inventory/2026/about')" ${about ? 'aria-current="page"' : ''}>About this inventory</button>
-      <span data-help="${IV_NOT}" style="cursor:default;">Download</span></span>
+      <button onclick="ivDownload()">Download</button></span>
     ${iv.menu ? `<div class="ivmenu" role="menu" style="right:${403 - 67 - 16}px;" onclick="event.stopPropagation()">
       <div class="it" role="menuitem" data-help="${IV_NOT}"><b>Upload eCRF file</b><span>Fill this inventory from an eCRF file. Every value is checked before anything is saved.</span></div>
       <div class="it" role="menuitem" data-help="${IV_NOT}"><b>Inventory Generator</b><span>Estimates from national and published datasets for the parts where you have no data of your own.</span></div>
@@ -6598,7 +6762,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && typeof ST !== 'unde
 function ivStatus() {
   const ch = ivChanges(), L = ivLatest();
   return `<div class="ivstat">${ivChip()}${ch.length
-    ? `<b>${ivWorkText(false)}</b>${altHeld() ? `<button class="ivlink" data-alt="line" onclick="altInvOpen()">Update your report →</button>` : `<button class="ivlink" onclick="go('#/inventory/2026')">Make it ready for Report on Overview →</button>`}`
+    ? `<b>${ivWorkText(false)}</b>${altHeld() ? `<button class="ivlink" data-alt="line" onclick="altInvOpen()">Update your report →</button>` : `<button class="ivlink" onclick="go('#/inventory/2026')">Mark it as Ready to Report on Overview →</button>`}`
     : altHeld() && L.alt ? `<span>Used in your Report 2027 draft · the draft was updated today, ${IV_FICTION.today}</span><button class="ivlink back" data-alt="statback" onclick="fromBack()">Back to your report →</button>`
     : `<span>${ivVL(L)} version · no changes since</span>`}</div>`;
 }
@@ -6612,41 +6776,41 @@ views['#/inventory'] = () => {
     + (ivChanges().length ? '' : used ? (ivHeldIs(L) ? ' · Report 2027 (Draft) uses this version' : ` · Report 2027 (Draft) uses the ${ivUsedL()} version`) : ' · Not used in a report yet');
   const lineMarked = `No changes since the ${ivVL(L)} version · ` + (used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version` : 'not used in a report yet');
   const kfTot = ivTotalOf(L);
-  const list = D().invList, ready = list.filter(([y, st]) => y === '2026' ? !ivIsWorking() : st === 'READY').length, tot = list.length;
-  const head = ready === tot ? (tot === 1 ? 'Your inventory is ready for Report.' : `All ${IV_NUM[tot].toLowerCase()} are ready for Report.`)
-    : `${IV_NUM[ready]} of ${IV_NUM[tot].toLowerCase()} ${ready === 1 ? 'is' : 'are'} ready for Report.`;
+  const list = D().invList, ready = list.filter(([y, st]) => y === '2026' ? ivStateKey() === 'ready' : st === 'READY').length, tot = list.length;
+  const head = ready === tot ? (tot === 1 ? 'Your inventory is Ready to Report.' : `All ${IV_NUM[tot].toLowerCase()} are Ready to Report.`)
+    : `${IV_NUM[ready]} of ${IV_NUM[tot].toLowerCase()} ${ready === 1 ? 'is' : 'are'} Ready to Report.`;
   const rows = list.map(([y, st, pct, meta]) => {
     const live = y === '2026';
     /* Michael 29.10: the whole bar of the open inventory opens it on Overview; its own links keep their targets */
-    const act = (t, r) => live && r ? `<button onclick="event.stopPropagation(); go('${r}')">${t}</button>` : `<span data-help="${IV_NOT}" onclick="event.stopPropagation()">${t}</span>`;
+    const act = (t, r) => live && r ? `<button onclick="event.stopPropagation(); ${r === 'dl' ? 'ivDownload()' : `go('${r}')`}">${t}</button>` : `<span data-help="${IV_NOT}" onclick="event.stopPropagation()">${t}</span>`;
     const bar = live ? ` class="ir go isopen" role="link" tabindex="0" aria-label="Open Emissions Inventory ${y} on Overview" onclick="go('#/inventory/2026')" onkeydown="if(event.key==='Enter')go('#/inventory/2026')"` : ' class="ir"';
     const help = live ? '' : ` data-help="${IV_NOT}"`;
     const status = live ? ivStatusControl() + '<span class="ivopenlab">OPEN</span>'
-      : `<span class="ivst off"><span class="ivchip ${st === 'WORKING' ? 'grey' : ''}">${st === 'READY' ? 'READY FOR REPORT' : 'WORKING'}</span>${IV_CHEV}</span>`;
+      : `<span class="ivst off"><span class="ivchip ${st === 'WORKING' ? 'grey' : ''}">${st === 'READY' ? 'READY TO REPORT' : 'DRAFT'}</span>${IV_CHEV}</span>`;
     return `<div${bar}><div class="m"${help}><span class="n"><span class="nm">Emissions Inventory ${y}</span>${status}</span>
-      <span>${live ? (marked ? lineMarked : line2026) : meta}</span></div>
+      <span>${live ? (ivShareLine('row') || (marked ? lineMarked : line2026)) : meta}</span></div>
       <div class="pg"${help}><i><b style="width:${pct * 100}%"></b></i>${Math.round(pct * 100)}%</div>
-      <div class="ac">${act('Overview', '#/inventory/2026')}${act('Download', null)}${act('Edit', '#/inventory/2026/stationary')}<span class="dots" data-help="${IV_NOT}" onclick="event.stopPropagation()">⋯</span></div></div>`;
+      <div class="ac">${act('Overview', '#/inventory/2026')}${act('Download', 'dl')}${act('Edit', '#/inventory/2026/stationary')}<span class="dots" data-help="${IV_NOT}" onclick="event.stopPropagation()">⋯</span></div></div>`;
   }).join('');
   return frame({ top: topBar('Inventory', '#/inventory'), tabs: ivBar('home', 'down'), body: `
-  <div class="ivhome">
+  ${ivDlBar()}<div class="ivhome">
     <div><h1>Riverton</h1><p class="sub">Riverton, Meridia · your city’s emission inventories live here.</p></div>
-    <div class="row1"><div class="map hasmap">${IV_MAP}<span class="cap">Map of Riverton — municipal boundary</span></div>
+    <div class="row1${cityHas('map') ? '' : ' nomap'}">${cityHas('map') ? `<div class="map hasmap">${SCENARIO_CITY[S.scenario] === 'sonrisa' ? IV_MAP_S : IV_MAP}<span class="cap">Map of Riverton — municipal boundary</span></div>` : ''}
       <div class="kfc"><h3>Key figures (2026)</h3>
         <div class="kfg"><div><span>Total GHG emissions</span><b>${fmt(kfTot)}<i>tCO₂e</i></b></div><div><span>GHG emissions per capita</span><b>${fmt1(MR(kfTot / IV_FICTION.pop))}<i>tCO₂e</i></b></div>
           <div><span>Total energy consumption</span><b>${IV_FICTION.energy}<i>TJ</i></b></div><div><span>Energy per capita</span><b>${IV_FICTION.energyPp}<i>GJ</i></b></div></div>
-        <span class="src">From Emissions Inventory 2026 (Ready for Report)</span></div></div>
-    <div class="grp"><div class="hd"><div><b>Your inventories</b><h2>${head}</h2><span>Edit and view insights here. Report imports the inventories that are ready for Report.</span></div>
+        <span class="src">From Emissions Inventory 2026 (Ready to Report)</span></div></div>
+    <div class="grp"><div class="hd"><div><b>Your inventories</b><h2>${head}</h2><span>Edit and view insights here. Report imports the inventories that are Ready to Report.</span></div>
       <span class="btn2s" data-help="${IV_NOT}">+ New inventory</span></div><div class="ivlist">${rows}</div></div>
   </div>
-  <div class="footgap" style="min-height:0;"></div>${ivBar('home', 'up')}`, foot: footer(true) });
+  <div class="footgap" style="min-height:0;"></div>${ivBar('home', 'up')}${ivRevOn() && iv.dialog ? ivDialog() : ''}`, foot: footer(true) });
 };
 
 /* ---- sector pages
    V3.4 fix 2 (Figma 45:8455 · 45:8677 · 46:8720 · 45:9066; pack V3.4-log (4)-(5)): activity data is edited on the line. One row, three steps:
    rest (the amount underlined, a chevron last) → on the line (Amount and Source as fields, "Was …", Cancel, Save) → the full data point
    (the same row with more cells as fields, each in its own column, then Description, the result, Delete). The V3.3 form under the row is gone.
-   Save, Cancel, the Saved line, the one-time choice and "Make it ready for Report now" behave as in V3.3.
+   Save, Cancel, the Saved line, the one-time choice and "Mark it as Ready to Report now" behave as in V3.3.
    V3.4 fix 4 (Figma 53:9038 · 53:9326; pack V3.4-log (9)-(10)): Transportation is a sector page of the same kind. Its first column is the vehicle or
    vessel type (on the first row of its group only), its second the fuel; the Type column is not shown (it follows from the fuel) and stays in the data.
    "+ Add activity" opens a new row at the end of the table in every open sub-sector of Stationary energy and Transportation. */
@@ -6712,7 +6876,7 @@ function ivSavedHtml(a) {
   const s = IV().saved, sub = ivSubInfo(a.sub).s;
   const cell = s.alt ? altCellOf(a) : null, w = !s.ready && altWaiting(), wait = w ? w.ch.find(c => c.a && c.a.id === a.id) : null; /* V3.5 §18.4: after Update my report, and after Not now */
   return `<div class="ivsaved" role="status"><span class="m"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#111"/><path d="M4.5 8.3l2.3 2.2 4.7-4.7" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-    ${s.alt ? `Saved, and your Report 2027 draft is updated.${cell ? ` ${esc(cell.name.charAt(0).toUpperCase() + cell.name.slice(1))}, is ${fmt(cell.val)} tCO₂e there.` : ''}` : s.ready ? `Saved and made ready for Report. ${IV().used ? `Report 2027 (Draft) still uses the ${ivUsedL()} version until you import this one.` : 'Report 2027 (Draft) can import it now.'}`
+    ${s.alt ? `Saved, and your Report 2027 draft is updated.${cell ? ` ${esc(cell.name.charAt(0).toUpperCase() + cell.name.slice(1))}, is ${fmt(cell.val)} tCO₂e there.` : ''}` : s.ready ? `Saved and marked as Ready to Report. ${IV().used ? `Report 2027 (Draft) still uses the ${ivUsedL()} version until you import this one.` : 'Report 2027 (Draft) can import it now.'}`
       : wait ? `Saved. Your Report 2027 draft still holds the ${ivVL(altHeld())} figure, ${wait.kind === 'new' ? 'without this activity' : fmt(wait.wasEm) + ' tCO₂e'}.`
       : `Saved. ${esc(a.act)} is now ${fmt(ivEm(a))} tCO₂e. ${sub[1]} and the inventory total are updated.`}</span>
     <span class="p">${ivProv(a, s.wasAmt, s.wasEm, s.kind, !s.ready || s.alt)}${s.ready ? ` · in the ${ivVL(s.ready)} version` : ''}</span>${s.ready && !s.alt
@@ -7010,7 +7174,7 @@ function ivAddCancel() { IV().add = null; render(); }
 function ivAddSave() {
   const iv = IV(), ad = iv.add, n = ivAmtVal(ad.amt); let fac = ivAddFac();
   if (!fac || n === null) return;
-  const wasReady = !ivChanges().length;
+  const wasReady = !ivChanges().length && !IV().review;
   if (!fac.id) { /* a fuel new to this inventory brings its factor (rounded IPCC 2006 default) */
     const id = ad.fuel.key + (fac.app === 'mobile' ? '-m' : '-s');
     fac = iv.factors.find(f => f.id === id) || (iv.factors.push(ivMkFac([id, fac.fuel, fac.app, fac.value, 'TJ', 'ipcc'])), iv.factors[iv.factors.length - 1]);
@@ -7059,7 +7223,7 @@ function ivSave() {
   if (n === null) return;
   const same = n === a.amt && iv.form.desc === a.desc && iv.form.src === a.src;
   if (same) { ivCancel(); return; }
-  const wasAmt = a.amt, wasEm = ivEm(a), wasReady = !ivChanges().length;
+  const wasAmt = a.amt, wasEm = ivEm(a), wasReady = !ivChanges().length && !IV().review;
   const kind = iv.restore ? 'Restored' : 'Edited';
   a.prev = { amt: a.amt, desc: a.desc, src: a.src, entry: a.entry || null }; /* V3.4 fix 3: one step back */
   a.amt = n; a.desc = iv.form.desc; a.src = iv.form.src; a.entry = iv.form.entry || null; a.edited = { when: IV_FICTION.today, wasAmt, wasEm, kind };
@@ -7135,10 +7299,13 @@ views['#/inventory/2026'] = () => {
   const right = ch.length && alt
     ? `<span>The draft holds the version of ${ivVL(alt)}.</span><button class="ivbtn pri" data-alt="ovbtn" onclick="altInvOpen()">${upd}</button>`
     : ch.length
-    ? `<span>Make the whole inventory ready again to use it</span><button class="ivbtn pri" onclick="ivDialogOpen()">Make ready for Report</button>`
+    ? `<span>Make the whole inventory ready again to use it</span><button class="ivbtn pri" onclick="ivDialogOpen()">Mark as Ready to Report</button>`
     : alt && ivHeldIs(L) ? `<span>No changes since ${ivVL(L)}</span><button class="ivbtn pri" disabled>Update your report</button>`
     : used && !ivHeldIs(L) ? `<span>Import it in Report to use it</span><button class="ivbtn pri" onclick="go('#/sec/inventory')">Open Report 2027 →</button>`
-    : `<span>No changes since ${ivVL(L)}</span><button class="ivbtn pri" disabled>Make ready for Report</button>`;
+    : `<span>No changes since ${ivVL(L)}</span><button class="ivbtn pri" disabled>Mark as Ready to Report</button>`;
+  /* a C40 city: from Draft the inventory can be sent for review, and a Draft or In Review inventory without changes can still be declared (the row's status control does the same) */
+  const revKey = ivRevOn() ? ivStateKey() : '', revSend = revKey === 'draft' ? `<button class="ivbtn" onclick="ivSendOpen()">Send for C40 review</button>` : '';
+  const right2 = !revKey || revKey === 'ready' ? right : !ch.length ? `${revSend}<button class="ivbtn pri" onclick="ivDialogOpen()">Mark as Ready to Report</button>` : revSend + right;
   /* NEEDS ATTENTION, derived from state */
   let head, items = [];
   if (ch.length && alt) {
@@ -7148,15 +7315,15 @@ views['#/inventory/2026'] = () => {
     if (fch.length) items.push(['warn', `${ivPlural(fch.length, 'factor')} changed: ${fch.map(c => ivFacLabel(c.fac)).join(', ')}`,
       `${fmt(fch.reduce((t, c) => t + c.wasEm, 0))} → ${fmt(fch.reduce((t, c) => t + c.now, 0))} tCO₂e in ${ivActs(fch.reduce((t, c) => t + ivFacActs(c.fac).length, 0))}`, 'Update your report →', 'altInvOpen()']);
   } else if (ch.length) {
-    head = ch.length === 1 ? 'One change is not ready for Report yet.' : `${ch.length} changes are not ready for Report yet.`;
-    ch.filter(c => c.kind !== 'factor').forEach(c => items.push(['warn', ivChangeText(c).title, `${ivChangeText(c).delta} · Report 2027 gets it when you make the inventory ready and import it there`, 'Make ready for Report →', 'ivDialogOpen()']));
+    head = ch.length === 1 ? 'One change is not yet Ready to Report.' : `${ch.length} changes are not yet Ready to Report.`;
+    ch.filter(c => c.kind !== 'factor').forEach(c => items.push(['warn', ivChangeText(c).title, `${ivChangeText(c).delta} · Report 2027 gets it when you make the inventory ready and import it there`, 'Mark as Ready to Report →', 'ivDialogOpen()']));
     const fch = ch.filter(c => c.kind === 'factor');
     if (fch.length) items.push(['warn', `${ivPlural(fch.length, 'factor')} changed: ${fch.map(c => ivFacLabel(c.fac)).join(', ')}`,
-      `${fmt(fch.reduce((t, c) => t + c.wasEm, 0))} → ${fmt(fch.reduce((t, c) => t + c.now, 0))} tCO₂e in ${ivActs(fch.reduce((t, c) => t + ivFacActs(c.fac).length, 0))} · Report 2027 gets it when you make the inventory ready and import it there`, 'Make ready for Report →', 'ivDialogOpen()']);
+      `${fmt(fch.reduce((t, c) => t + c.wasEm, 0))} → ${fmt(fch.reduce((t, c) => t + c.now, 0))} tCO₂e in ${ivActs(fch.reduce((t, c) => t + ivFacActs(c.fac).length, 0))} · Report 2027 gets it when you make the inventory ready and import it there`, 'Mark as Ready to Report →', 'ivDialogOpen()']);
   } else if (pending.length) {
     head = `Report 2027 still uses the ${ivUsedL()} version.`;
-    items.push(['warn', `The ${ivVL(L)} version is ready for Report`, `${ivPlural(pending.length, 'change')}: ${pending.map(c => ivChangeText(c).short).join('; ')} · import it in Report 2027 to use it`, 'Open Report 2027 →', "go('#/sec/inventory')"]);
-  } else head = used ? `Report 2027 uses the latest version.` : 'Nothing waits to be made ready for Report.';
+    items.push(['warn', `The ${ivVL(L)} version is Ready to Report`, `${ivPlural(pending.length, 'change')}: ${pending.map(c => ivChangeText(c).short).join('; ')} · import it in Report 2027 to use it`, 'Open Report 2027 →', "go('#/sec/inventory')"]);
+  } else head = used ? `Report 2027 uses the latest version.` : 'Nothing waits to be marked as Ready to Report.';
   items.push(['ne', 'IPPU and AFOLU are not estimated (NE)', 'Optional for Riverton · Report 2027 accepts the notation key with your explanation', 'Review →', "go('#/inventory/2026/ippu')"]);
   items.push(['ok', 'Report 2027 is covered', `All ${ivFig().est[2]} parts the report asks for are estimated` /* V3.4 fix 6: from the matrix */, 'See what Report asks for →', null]);
   /* stationary energy: sub-sectors and the change since the version Report uses */
@@ -7180,7 +7347,7 @@ views['#/inventory/2026'] = () => {
     s += tx(1000, 30, 13, 600, IV_FICTION.subs.find(x => x[0] === c0sub)[1]) + tx(1000, 54, 28, 700, `${d >= 0 ? '+' : '−'}${fmt(Math.abs(d))} tCO₂e`)
       + tx(1000, 94, 12, 400, `${fmt(subDelta[0])} → ${fmt(subDelta[1])} · ${d >= 0 ? '+' : '−'}${fmt1(MR(Math.abs(d) / subDelta[0] * 100))}%`, { f: '#666666' })
       + tx(1000, 114, 12, 400, c0line, { f: '#666666' })
-      + tx(1000, 150, 11, 600, ch.length ? 'Not yet ready for Report' : `In the ${ivVL(L)} version, ready for Report`);
+      + tx(1000, 150, 11, 600, ch.length ? 'Not yet Ready to Report' : `In the ${ivVL(L)} version, Ready to Report`);
   } else s += tx(1000, 30, 13, 600, 'No changes') + tx(1000, 54, 12, 400, `The working copy is the ${ivVL(base)} version`, { f: '#666666' });
   const changedSrc = c0 ? ` · change: ${esc(c0.a ? c0.a.src : c0.src)}` : '';
   /* V3.4 fix 1: the charts are Monitor's drawings (chartTrajectory, chartSectors, chartMatrix), fed with the working copy */
@@ -7193,11 +7360,11 @@ views['#/inventory/2026'] = () => {
   const mxRoute = (nm, g) => g === 'Stationary energy' ? '#/inventory/2026/stationary' : g === 'Transportation' ? '#/inventory/2026/transportation' : g === 'Waste' ? '#/inventory/2026/waste' : '#/inventory/2026/' + nm.toLowerCase();
   const overTime = !G.earlier ? '' : `<section class="ivsec"><div class="hl"></div><span class="kick">Over time</span>
       <h2>${SAY.overTime(d25, G.cut, G.M.base.year)}</h2>
-      <div style="margin-top:40px;">${chartTrajectory({ base: G.M.base, t23: G.tot23, t25: G.tot25, tot: G.tot, cutTxt: G.cutTxt, labels: [[2024, 'not ready'], [2023, 'carried in'], [2026, verName || 'working copy']], targets: null, aside })}</div>
+      <div style="margin-top:40px;">${chartTrajectory({ base: G.M.base, t23: G.tot23, t25: G.tot25, tot: G.tot, cutTxt: G.cutTxt, labels: (D().invList.some(r => r[0] === '2024') ? [[2024, 'not ready']] : []).concat([[2023, 'carried in'], [2026, verName || 'working copy']]), targets: null, aside })}</div>
       <span class="ivsrc" style="margin-top:24px;">${wc} · Inventory 2025 as approved in Report 2026 · Inventory 2023 carried in from CDP 2024, drawn hollow · base year ${G.M.base.year} from Riverton Climate Action Plan 2024–2035</span></section>`;
   return ivPage('overview', `<main class="ivmain ivov">${ivCrumbTools()}
     <div style="margin-top:32px;"><span class="kick">Overview</span><h1>Emissions Inventory 2026</h1><div class="meta">Riverton · GPC · 1 Jan – 31 Dec 2026 · CO₂, CH₄, N₂O · IPCC AR5</div></div>
-    <div class="ivstrip"><div class="l">${ivChip()}<span>${usedTxt}</span></div><div class="r">${right}</div></div>
+    <div class="ivstrip"><div class="l">${ivChip()}<span>${usedTxt}</span></div><div class="r">${right2}</div></div>${ivShareLine('ov') ? `<span class="ivshareov">${ivShareLine('ov')}</span>` : ''}
     ${ivTopHtml(tot, sh)}
     <span class="ivsrc" style="margin-top:40px;">Your working copy, ${IV_FICTION.today} 2027 · excluding generation of grid-supplied energy (${IV_FICTION.gridGen} tCO₂e, reported separately)</span>
     <section class="ivsec"><div class="hl"></div><span class="kick">Needs attention</span><h2>${head}</h2>
@@ -7217,7 +7384,7 @@ views['#/inventory/2026'] = () => {
 };
 
 /* ---- Make ready for Report (R2-4b) */
-function ivDialogOpen() { IV().dialog = true; IV().menu = false; render(); const b = document.querySelector('.ivdlg .ivbtn.pri'); if (b) b.focus(); }
+function ivDialogOpen(o) { const iv = IV(); iv.dialog = o || true; iv.menu = false; iv.stMenu = false; iv.stPop = null; if (ivRevOn()) iv.decl = { tick: false, file: null }; render(); const b = document.querySelector(ivRevOn() ? '.ivdecl .cb' : '.ivdlg .ivbtn.pri'); if (b) b.focus(); }
 function ivDialogClose() { IV().dialog = false; render(); }
 function ivMakeReady() {
   const iv = IV();
@@ -7226,16 +7393,17 @@ function ivMakeReady() {
   render();
 }
 function ivDialog() {
-  const ch = ivChanges(), L = ivLatest(), used = IV().used;
+  const ch = ivChanges(), L = ivLatest(), used = IV().used, rev = ivRevOn(), upd = rev && IV().dialog && IV().dialog.then === 'update';
   return `<div class="ivdim" onmousedown="if(event.target===this)ivDialogClose()"><div class="ivdlg" role="dialog" aria-modal="true" aria-labelledby="ivdh">
     <div class="band"><span class="chipw">${glyph('inventory', 12, '#fff')}Inventory</span><span class="tx">Nothing is sent and nothing is made public</span><button aria-label="Close" onclick="ivDialogClose()">✕</button></div>
-    <div class="bd"><h2 id="ivdh">Make Emissions Inventory 2026 ready for Report?</h2>
-      <p class="lead">Report can then import this version. Your report does not change until you import it there.</p>
-      <div><div class="ck">WHAT CHANGED SINCE ${ivVL(L).toUpperCase()}</div>
+    <div class="bd"><h2 id="ivdh">Mark Emissions Inventory 2026 as Ready to Report?</h2>
+      <p class="lead">${upd ? 'Your Report 2027 draft is updated when the review is declared done.' : 'Report can then import this version. Your report does not change until you import it there.'}</p>
+      ${rev ? ivDeclBlock() : ''}
+      ${rev && !ch.length ? `<div class="rn">Nothing has changed since the ${ivVL(L)} version, so no new version is made. The declaration is recorded on the ${ivVL(L)} version.</div>` : `<div><div class="ck">WHAT CHANGED SINCE ${ivVL(L).toUpperCase()}</div>
         ${ch.map(c => { const t = ivChangeText(c); return `<div class="cr"><span class="t"><b>${t.where}</b><span>${t.by}</span></span><span>${t.delta}</span></div>`; }).join('')}
-        <div class="cr tot"><span class="t"><b>Inventory total</b></span><span>${fmt(ivTotalOf(L))} → ${fmt(ivTotal())} tCO₂e</span></div></div>
-      <div class="rn">${used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version until you import the new one in Report.` : 'No report uses this inventory yet. Report can import it when you start one.'}</div></div>
-    <div class="ft"><button class="c" onclick="ivDialogClose()">Cancel</button><button class="ivbtn pri" onclick="ivMakeReady()">Make ready for Report</button></div>
+        <div class="cr tot"><span class="t"><b>Inventory total</b></span><span>${fmt(ivTotalOf(L))} → ${fmt(ivTotal())} tCO₂e</span></div></div>`}
+      <div class="rn">${upd ? 'Report 2027 (Draft) takes the new version at once.' : used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version until you import the new one in Report.` : 'No report uses this inventory yet. Report can import it when you start one.'}</div></div>
+    <div class="ft"><button class="c" onclick="ivDialogClose()">Cancel</button><button class="ivbtn pri" ${rev ? `onclick="ivDeclGo()"${ivDeclOk() ? '' : ' disabled'}` : 'onclick="ivMakeReady()"'}>${upd ? 'Declare and update my report' : 'Mark as Ready to Report'}</button></div>
   </div></div>`;
 }
 
@@ -7249,14 +7417,14 @@ views['#/inventory/2026/about'] = () => {
         <button class="c" onclick="IV().gwp=${!on}; render()">${on ? 'Close' : 'Change'}</button></div>
         ${on ? `<div class="ivgwp"><p class="lead">Global warming potentials turn CH₄ and N₂O into CO₂e. Use the set your reporting body asks for.</p>
           <div class="ops">${IV_FICTION.gwp.map(([id, t, s]) => `<button class="op ${iv.gwpSel === id ? 'on' : ''}" onclick="IV().gwpSel='${id}'; render()" role="radio" aria-checked="${iv.gwpSel === id}"><span class="rd"></span><span class="t"><b>${t}</b><span>${s}</span></span></button>`).join('')}</div>
-          <span class="cq">Changing it recalculates every CH₄ and N₂O value in this inventory, for example fugitive emissions (1.550 t CH₄). The change then waits to be made ready for Report like any other.</span>
+          <span class="cq">Changing it recalculates every CH₄ and N₂O value in this inventory, for example fugitive emissions (1.550 t CH₄). The change then waits to be marked as Ready to Report like any other.</span>
           <div class="ac"><button class="ivbtn" onclick="IV().gwp=false; IV().gwpSel='AR5'; render()">Cancel</button><span class="sv" data-help="${IV_NOT}">Save</span></div></div>` : ''}`;
     }
     return `<div class="r"><span class="k">${k}</span><span class="v"><b>${v}</b>${sub ? `<span>${sub}</span>` : ''}</span><span class="c" data-help="${IV_NOT}">Change</span></div>`;
   }).join('');
-  const vers = [`<div class="r"><span class="k">Working copy</span><span class="v">${ch.length ? `${ivPlural(ch.length, 'change')} since ${ivVL(L)} · edited by you today` : `No changes since ${ivVL(L)}`}</span><span class="s">${ch.length ? 'Not ready for Report' : `Same as the ${ivVL(L)} version`}</span></div>`]
-    .concat(IV().versions.slice().reverse().map(v => `<div class="r"><span class="k">${ivYL(v)}</span><span class="v">Made ready by ${v.by === 'you' ? 'you' : v.by}</span>
-      <span class="s">Ready for Report${ivHeldIs(v) ? ' · used in Report 2027 (Draft)' : used ? ' · not imported in Report yet' : ' · not used in a report yet'}</span></div>`)).join('');
+  const vers = [`<div class="r"><span class="k">Working copy</span><span class="v">${ch.length ? `${ivPlural(ch.length, 'change')} since ${ivVL(L)} · edited by you today` : `No changes since ${ivVL(L)}`}</span><span class="s">${ivRevOn() && IV().review ? 'In Review · ' : ''}${ch.length ? (ivRevOn() && IV().review ? 'shared with C40' : 'Draft') : `Same as the ${ivVL(L)} version`}</span></div>`]
+    .concat(IV().versions.slice().reverse().map(v => `<div class="r"><span class="k">${ivYL(v)}</span><span class="v">Made ready by ${v.by === 'you' ? 'you' : v.by}${ivRevOn() && v.decl ? `<br>Review declared done by ${esc(v.decl.by)}, ${v.decl.d} 2027 · C40’s confirmation: ${esc(v.decl.file)}` : ''}</span>
+      <span class="s">Ready to Report${ivHeldIs(v) ? ' · used in Report 2027 (Draft)' : used ? ' · not imported in Report yet' : ' · not used in a report yet'}</span></div>`)).join('');
   return ivPage('about', `<main class="ivmain ivab">${ivCrumbTools(true)}<h1>About this inventory</h1>
     <p class="lead">The settings and facts that apply to every value in Emissions Inventory 2026. Report shows them when you import.</p>
     <div class="ivset">${rows}</div>
@@ -7311,7 +7479,7 @@ function ivFacProv(f) {
 function ivFacSavedHtml(f) {
   const s = IV().fsaved, n = ivFacActs(f).length;
   return `<div class="ivsaved" role="status"><span class="m"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#111"/><path d="M4.5 8.3l2.3 2.2 4.7-4.7" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-    ${s.alt ? 'Saved, and your Report 2027 draft is updated.' : s.ready ? `Saved and made ready for Report. ${IV().used ? `Report 2027 (Draft) still uses the ${ivUsedL()} version until you import this one.` : 'Report 2027 (Draft) can import it now.'}`
+    ${s.alt ? 'Saved, and your Report 2027 draft is updated.' : s.ready ? `Saved and marked as Ready to Report. ${IV().used ? `Report 2027 (Draft) still uses the ${ivUsedL()} version until you import this one.` : 'Report 2027 (Draft) can import it now.'}`
       : `Saved. ${esc(f.fuel)} now uses ${ivFacNum(f)} tCO₂e per ${f.unit}. ${ivActs(n).replace(/^1 activity/, '1 activity')} and the inventory total are updated.`}</span>
     <span class="p">${s.ready ? `${f.edited ? f.edited.kind : 'Changed'} by you, ${IV_FICTION.todayLong} · was ${ivFacVal(s.was, f)} · in the ${ivVL(s.ready)} version` : ivFacProv(f)}</span>${s.ready
       ? (s.alt ? '' : `<button class="lk" onclick="go('#/sec/inventory')">Open Report 2027 to import it →</button>`) : altWaiting() ? `<button class="lk" data-alt="savedupd" onclick="altInvOpen()">Update your report →</button>` : ''}</div>`;
@@ -7372,11 +7540,11 @@ function ivFacSetsHtml() {
   const set = t => `<button class="lk" onclick="ivSetOpen()">${t}</button>`;
   return `<div class="ivfsets"><span class="kh">FACTOR SETS IN USE</span><div class="cells">
     <div class="c"><b>IPCC 2006 defaults</b><span>${of('ipcc').length ? cnt('ipcc') : 'None in use'}</span><i>Global defaults, version 2006</i></div>
-    <div class="c"><b>Meridia national factors</b><span>${cnt('meridia')}</span><i>Meridia Energy Agency, 2026</i>${set('Use this set for more factors →')}</div>
+    <div class="c"><b>${IV_FICTION.sets.meridia.name}</b><span>${cnt('meridia')}</span><i>${IV_FICTION.sets.meridia.by}</i>${set('Use this set for more factors →')}</div>
     <div class="c"><b>Riverton’s own factors</b><span>${of('own').length ? cnt('own') : 'None yet'}</span><i>A city factor needs a documented source</i></div>
     <div class="c"><b>More factor sets</b><span>National and international sets</span><i>A set is used where it has a factor for you</i>${set('Choose a set →')}</div></div>
     ${iv.fsaved && iv.fsaved.set ? `<div class="ivsaved" role="status"><span class="m"><svg width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#111"/><path d="M4.5 8.3l2.3 2.2 4.7-4.7" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
-      ${iv.fsaved.alt ? 'Saved, and your Report 2027 draft is updated.' : iv.fsaved.ready ? `Saved and made ready for Report. ${iv.used ? `Report 2027 (Draft) still uses the ${ivUsedL()} version until you import this one.` : 'Report 2027 (Draft) can import it now.'}`
+      ${iv.fsaved.alt ? 'Saved, and your Report 2027 draft is updated.' : iv.fsaved.ready ? `Saved and marked as Ready to Report. ${iv.used ? `Report 2027 (Draft) still uses the ${ivUsedL()} version until you import this one.` : 'Report 2027 (Draft) can import it now.'}`
         : `Saved. ${ivPlural(iv.fsaved.n, 'factor')} now ${iv.fsaved.n === 1 ? 'uses' : 'use'} Meridia national factors 2026. ${ivActs(iv.fsaved.acts)} and the inventory total are updated.`}</span>
       <span class="p">Changed by you, ${IV_FICTION.todayLong} · ${fmt(iv.fsaved.totWas)} → ${fmt(iv.fsaved.totNow)} tCO₂e${iv.fsaved.ready ? ` · in the ${ivVL(iv.fsaved.ready)} version` : ' · open a factor to restore its previous value'}</span>${iv.fsaved.ready
         ? (iv.fsaved.alt ? '' : `<button class="lk" onclick="go('#/sec/inventory')">Open Report 2027 to import it →</button>`) : altWaiting() ? `<button class="lk" data-alt="savedupd" onclick="altInvOpen()">Update your report →</button>` : ''}</div>` : ''}</div>`;
@@ -7410,7 +7578,7 @@ function ivFacPick(fid, key) {
 function ivFacOwn(k, v) { const iv = IV(); if (!iv.fsel) return; iv.fsel[k] = v; const h = document.getElementById('ivfxhost'); if (h) h.innerHTML = ivFacEffectHtml(ivFac(iv.fsel.fid)); } /* the two fields keep their caret */
 function ivFacSave() {
   const iv = IV(), s = iv.fsel, f = s && ivFac(s.fid), p = ivFacPicked(); if (!f || !p || (p.set === 'own' && !p.src)) return;
-  const e = ivFacEffect(f, p.value), wasReady = !ivChanges().length, was = f.value, totWas = ivTotal();
+  const e = ivFacEffect(f, p.value), wasReady = !ivChanges().length && !IV().review, was = f.value, totWas = ivTotal();
   ivFacApply(f, p.set, p.value, p.src, s.restore ? 'Restored' : 'Changed');
   iv.fsaved = { fid: f.id, was, route: location.hash }; iv.fsel = null; iv.fopen = null;
   render();
@@ -7461,7 +7629,7 @@ function ivSetDialog() {
 }
 function ivSetSave() {
   const iv = IV(), on = ivSetRows().filter(r => r.can && iv.fset.ticks[r.f.id]); if (!on.length) return;
-  const wasReady = !ivChanges().length, totWas = ivTotal(), acts = on.reduce((s, r) => s + r.n, 0);
+  const wasReady = !ivChanges().length && !IV().review, totWas = ivTotal(), acts = on.reduce((s, r) => s + r.n, 0);
   on.forEach(r => ivFacApply(r.f, 'meridia', r.nat, '', 'Changed'));
   iv.fset = null; iv.fopen = null; iv.fsel = null; iv.fsaved = { set: true, n: on.length, acts, totWas, totNow: ivTotal(), route: location.hash };
   render();
@@ -7536,7 +7704,7 @@ function cxPlan(pdf) {
   const lost = k => pdf && ['framework', 'authors', 'credits', 'sources'].includes(k); /* an uploaded plan: more is not found */
   const fix = f => (lost(f.k) ? Object.assign(f, { v: null }) : f);
   return {
-    about: [F('title', 'Name of the plan', 'Riverton Climate Action Plan 2024–2035' + (pdf ? '' : ' (Ready for Report)'), 'CAP-002', 1), F('type', 'Type of plan', 'Integrated (mitigation + adaptation)', 'CAP-004', 5),
+    about: [F('title', 'Name of the plan', 'Riverton Climate Action Plan 2024–2035' + (pdf ? '' : ' (Ready to Report)'), 'CAP-002', 1), F('type', 'Type of plan', 'Integrated (mitigation + adaptation)', 'CAP-004', 5),
       F('pstatus', 'Status', 'Adopted, in implementation', 'CAP-005', 2), F('adopted', 'Approved', '14 November 2024 · Riverton City Council', 'CAP-102', 2), F('concl', 'Concludes', '2035', 'CAP-103', 2),
       F('pbound', 'Boundary', 'Municipal boundary of Riverton, the same as the inventory', 'CAP-105', 3), F('authors', 'Primary authors', 'City of Riverton, Environment &amp; Sustainability Department', 'CAP-101', 2),
       F('framework', 'Framework used', 'GCoM Common Reporting Framework', 'CAP-104', 4), F('psectors', 'Sectors covered', 'Energy &amp; Buildings, Transport, Waste, Adaptation, Cross-cutting', 'CAP-111', 6),
@@ -7624,7 +7792,7 @@ const cxNums = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Ei
 function cxPage(pdf) {
   const c = ST.cap, x = CX(), P = cxPlan(pdf), n = cxCount(), acts = cxActs(), M = CITY().mon, ro = ST.submitted;
   const things = fields => { const g = cxGapsOf(fields).length; return g ? ` · ${g} thing${g === 1 ? '' : 's'} not in your plan` : ''; };
-  const src = pdf ? 'AI-read from Riverton_Climate_Action_Plan_2024-2035.pdf · 20 May 2027' : 'Imported from Plan · Riverton Climate Action Plan 2024–2035 (Ready for Report) · 18 May 2027';
+  const src = pdf ? 'AI-read from Riverton_Climate_Action_Plan_2024-2035.pdf · 20 May 2027' : 'Imported from Plan · Riverton Climate Action Plan 2024–2035 (Ready to Report) · 18 May 2027';
   const hint = '<span class="micro">Click a value to change it.</span>';
   const np = (k, btn, line) => `<p class="qx-intro" style="font-size:16px;">${line}</p><span>${x.np[k] ? '<span class="micro">Not part of this prototype.</span>' : ro ? '' : `<button class="qx-b2" onclick="CX().np['${k}'] = true; render()">${btn}</button>`}</span>`;
   const nxt = shellSecs().find((z, i, l) => z.route && i > l.findIndex(y => y.id === 'cap') && z.st !== 'overview');
@@ -7785,6 +7953,90 @@ IV_FICTION.gas = { 'gas-s': [55.93, 0.14, 0.03], 'oil-s': [73.66, 0.28, 0.16], '
 /* Waste has no activities in the fiction: its sub-sector figures are split by a share per gas [CO₂, CH₄, N₂O] */
 IV_FICTION.wasGas = { 'Solid waste disposal': [0.03, 0.97, 0], 'Biological treatment': [0, 0.6, 0.4], 'Incineration & open burning': [0.92, 0.03, 0.05], 'Wastewater': [0, 0.7, 0.3] };
 IV_FICTION.factors.forEach(f => { const g = IV_FICTION.gas[f[0]]; if (!g || Math.abs(g[0] + g[1] + g[2] - f[3]) > 1e-9) console.warn('factor per gas does not sum to the factor: ' + f[0]); });
+/* ================================================================== [City] the Inventory app's data set belongs to the city (build instruction "C40 content review in Inventory", Part B, 14 December 2026)
+   IV_FICTION is what the Inventory app reads. Riverton's set is written above. Each city's set is kept in IV_CITY and put into IV_FICTION when the city is loaded (ivLoadCity, called by loadCity),
+   so ST.iv, which is built from IV_FICTION, is the city's own. The national set keeps the key "meridia" (the key means "the national set"); its words are the city's.
+   Puerto Sonrisa: every sub-sector total equals CITIES.sonrisa.rows (the content pack's section 3), so Report, Monitor and Inventory agree: 17.320.000 tCO₂e.
+   Fiction written by the build track, not approved by Michael. No real city's figures. */
+const IV_CITY_KEYS = ['acts', 'subs', 'staNote', 'other', 'firstReady', 'pop', 'energy', 'energyPp', 'gridGen', 'about', 'factors', 'sets', 'gas'];
+const IV_CITY = { riverton: {} }; IV_CITY_KEYS.forEach(k => { IV_CITY.riverton[k] = IV_FICTION[k]; });
+IV_FICTION.sets.meridia.by = 'Meridia Energy Agency, 2026';
+IV_CITY.sonrisa = (() => {
+  const GRID = 0.12, /* a grid with a large share of hydropower: well below Riverton's 0,300 */
+    ANE = 'Agencia Nacional de Energía de Valdorada', STAT = ANE + ', fuel statistics 2026', SALES = ANE + ', fuel sales 2026 · vehicle register',
+    GAS = 'Gas de la Bahía', SEP = 'Sonrisa Energía Pública, metered sales 2026', BUS = 'Metrobús Sonrisa', PORT = 'Port and Coast Authority';
+  const Sx = (id, sub, act, amt, unit, desc, src) => [id, sub, act, unit === 'MWh' ? 'Grid-supplied' : 'Direct', amt, unit === 'TJ' ? 1 : 0, unit, null, null, null, desc, src];
+  const T = (id, sub, veh, act, amt, unit, src, desc) => [id, sub, act, unit === 'MWh' ? 'Grid-supplied' : 'Direct', amt, unit === 'MWh' ? 0 : 1, unit, null, null, null, desc, src, veh];
+  const acts = [
+    Sx('res-lpg', 'res', 'LPG', 9000.0, 'TJ', 'LPG for cooking and water heating in homes 2026', STAT),
+    Sx('res-gas', 'res', 'Natural gas', 4493.8, 'TJ', 'Residential gas sales 2026', GAS + ', residential sales 2026'),
+    Sx('res-el', 'res', 'Electricity', 6333333, 'MWh', 'Residential electricity use 2026, cooling included', SEP),
+    Sx('com-gas', 'com', 'Natural gas', 3200.0, 'TJ', 'Commercial gas sales 2026', GAS + ', commercial sales 2026'),
+    Sx('com-lpg', 'com', 'LPG', 1200.0, 'TJ', 'LPG for restaurants, hotels and markets 2026', STAT),
+    Sx('com-dsl', 'com', 'Diesel oil', 1144.4, 'TJ', 'Diesel for stand-by generators 2026', STAT),
+    Sx('com-el', 'com', 'Electricity', 7250000, 'MWh', 'Commercial and institutional electricity use 2026, cooling included', SEP),
+    Sx('ind-gas', 'ind', 'Natural gas', 18400.0, 'TJ', 'Industrial gas sales 2026', GAS + ', industrial sales 2026'),
+    Sx('ind-dsl', 'ind', 'Diesel oil', 3200.0, 'TJ', 'Diesel for boilers and generators in industry 2026', STAT),
+    Sx('ind-lpg', 'ind', 'LPG', 3339.1, 'TJ', 'LPG in food processing and light industry 2026', STAT),
+    Sx('ind-el', 'ind', 'Electricity', 5750000, 'MWh', 'Industrial electricity use 2026', SEP),
+    Sx('agr-dsl', 'agr', 'Diesel oil', 283.4, 'TJ', 'Farm and fishing-harbour diesel 2026', STAT),
+    Sx('agr-el', 'agr', 'Electricity', 75000, 'MWh', 'Farm electricity use 2026, irrigation pumps included', SEP),
+    Sx('fug-ch4', 'fug', 'Gas distribution leakage', 9286, 't CH₄', 'Leakage from the city gas grid 2026', GAS + ', leakage report 2026'),
+    T('onr-pc-gso', 'onr', 'Passenger car', 'Motor gasoline', 42000.0, 'TJ', SALES, 'Passenger cars, motor gasoline 2026'),
+    T('onr-pc-dsl', 'onr', 'Passenger car', 'Diesel oil', 4200.0, 'TJ', SALES, 'Passenger cars, diesel oil 2026'),
+    T('onr-pc-el', 'onr', 'Passenger car', 'Electricity', 400000, 'MWh', 'Sonrisa Energía Pública, charging statistics 2026', 'Passenger cars, charging 2026'),
+    T('onr-lt-gso', 'onr', 'Light truck', 'Motor gasoline', 6400.0, 'TJ', SALES, 'Light trucks, motor gasoline 2026'),
+    T('onr-lt-dsl', 'onr', 'Light truck', 'Diesel oil', 5600.0, 'TJ', SALES, 'Light trucks, diesel oil 2026'),
+    T('onr-st-dsl', 'onr', 'Single unit truck', 'Diesel oil', 11000.0, 'TJ', SALES, 'Single unit trucks, diesel oil 2026'),
+    T('onr-bus-dsl', 'onr', 'Bus', 'Diesel oil', 9600.0, 'TJ', BUS + ', fuel log 2026', 'City buses, diesel oil 2026 (3.650 of 4.800 buses)'),
+    T('onr-bus-el', 'onr', 'Bus', 'Electricity', 240000, 'MWh', BUS + ', depot charging 2026', 'Electric bus rapid transit, depot charging 2026 (1.150 buses)'),
+    T('onr-mc-gso', 'onr', 'Motorcycle', 'Motor gasoline', 8759.0, 'TJ', SALES, 'Motorcycles, motor gasoline 2026'),
+    T('onr-mc-el', 'onr', 'Motorcycle', 'Electricity', 76667, 'MWh', 'Sonrisa Energía Pública, charging statistics 2026', 'Electric motorcycles, charging 2026'),
+    T('onr-ct-dsl', 'onr', 'Combination truck', 'Diesel oil', 9800.0, 'TJ', SALES + ' · ' + PORT + ', gate counts', 'Combination trucks to and from the port, diesel oil 2026'),
+    T('rail-el', 'rail', 'Urban rail', 'Electricity', 900000, 'MWh', 'Metro de Puerto Sonrisa, traction power 2026', 'Metro lines 1 and 2, electric traction 2026'),
+    T('rail-ic-el', 'rail', 'Intercity rail', 'Electricity', 333333, 'MWh', 'Ferrocarriles de Valdorada, traction power 2026', 'Suburban trains inside the city boundary, electric traction 2026'),
+    T('rail-fr-dsl', 'rail', 'Freight rail', 'Diesel oil', 418.4, 'TJ', 'Ferrocarriles de Valdorada, fuel log 2026', 'Freight trains to the port, diesel traction 2026'),
+    T('wat-fer-dsl', 'wat', 'Ferry vessel', 'Diesel oil', 1100.0, 'TJ', PORT + ', ferry fuel log 2026', 'Bay ferries, diesel oil 2026'),
+    T('wat-car-dsl', 'wat', 'Cargo vessel', 'Diesel oil', 3600.0, 'TJ', PORT + ', bunker sales 2026', 'Cargo vessels on journeys inside the bay, diesel oil 2026'),
+    T('wat-oth-dsl', 'wat', 'Other vessel', 'Diesel oil', 859.6, 'TJ', PORT + ', bunker sales 2026', 'Tugs, pilot boats and fishing vessels, diesel oil 2026'),
+    T('avi-jet', 'avi', '', 'Jet kerosene', 8153.8, 'TJ', ANE + ', fuel sales 2026 · Aeropuerto Internacional de la Bahía', 'Jet kerosene sold at Aeropuerto Internacional de la Bahía 2026'),
+    T('off-dsl', 'off', '', 'Diesel oil', 863.7, 'TJ', PORT + ', terminal fuel log 2026 · ' + ANE, 'Port cargo handling and construction machinery, diesel oil 2026')];
+  const rows = CITIES.sonrisa.rows, pop = CITIES.sonrisa.pop;
+  /* total energy and energy per capita are worked out from the activities: the fuels in TJ plus the electricity at 0,0036 TJ per MWh */
+  const tj = acts.reduce((t, a) => t + (a[6] === 'TJ' ? a[4] : a[6] === 'MWh' ? a[4] * 0.0036 : 0), 0);
+  return {
+    acts,
+    subs: [['res', 'Residential buildings', 'Residential', 'LPG, natural gas, electricity'], ['com', 'Commercial & institutional buildings', 'Commercial & institutional', 'natural gas, LPG, diesel oil, electricity'],
+           ['ind', 'Industrial buildings & facilities', 'Industrial', 'natural gas, diesel oil, LPG, electricity'], ['agr', 'Agriculture', 'Agriculture', 'diesel oil, electricity'],
+           ['fug', 'Fugitive emissions', 'Fugitive', 'gas distribution leakage']],
+    staNote: IV_FICTION.staNote,
+    other: { tra: rows.tra, was: rows.was },
+    /* the version Report 2027 holds. In a C40 city a Ready to Report version carries the declaration that the review is done (Part D, 5.6) */
+    firstReady: { d: '12 May', by: 'Camila Rojas', decl: { by: 'Camila Rojas', d: '12 May', file: 'C40 confirmation - Emissions Inventory 2026.pdf' } },
+    pop, energy: fmt(Math.round(tj / 100) * 100), energyPp: fmt1(Math.round(tj * 1000 / pop * 10) / 10), gridGen: '1.240.000',
+    about: [['Accounting year', '1 Jan – 31 Dec 2026', ''], ['Boundary', 'Same as the city boundary', 'Puerto Sonrisa municipality, Valdorada'], ['Methodology', 'GPC · BASIC level', ''],
+            ['GWP values', 'IPCC AR5 (100-year)', 'CH₄ 28 · N₂O 265'], ['Gases', 'CO₂, CH₄, N₂O', ''], ['Population in the inventory year', '6.940.000', 'Instituto de Estadística de Valdorada, 2026 estimate'],
+            ['Level of confidence', 'Medium', 'High · Medium · Low, as CDP and C40 ask for it'], ['Compiled with', 'Inventory (Digital Service)', '']],
+    factors: [['gas-s', 'Natural gas', 'stationary', 56.1, 'TJ', 'ipcc'], ['lpg-s', 'LPG', 'stationary', 63.1, 'TJ', 'ipcc'], ['dsl-s', 'Diesel oil', 'stationary', 74.1, 'TJ', 'ipcc'],
+      ['gso-m', 'Motor gasoline', 'mobile', 69.3, 'TJ', 'ipcc'], ['dsl-m', 'Diesel oil', 'mobile', 74.1, 'TJ', 'ipcc'], ['jet-m', 'Jet kerosene', 'mobile', 71.5, 'TJ', 'ipcc'],
+      ['el', 'Electricity', 'grid', GRID, 'MWh', 'meridia'], ['ch4', 'Gas distribution leakage', 'gwp', 28, 't CH₄', 'ar5']],
+    sets: {
+      ipcc: IV_FICTION.sets.ipcc, ar5: IV_FICTION.sets.ar5,
+      meridia: { name: 'Valdorada national factors', row: 'Valdorada national', note: 'Valdorada national factor 2026', opt: ANE + ', national factors 2026', meta: 'Valdorada · 2026', setLine: 'Valdorada national factors · 2026', region: 'Valdorada',
+        long: ANE + ', national factors 2026', src: ANE + ', national factors 2026', by: ANE + ', 2026',
+        values: { 'gas-s': 55.8, 'lpg-s': 62.7, 'dsl-s': 73.6, 'gso-m': 68.6, 'dsl-m': 73.6, el: GRID } },
+      own: { name: 'Puerto Sonrisa’s own factors', row: 'Puerto Sonrisa’s own', note: 'Puerto Sonrisa’s own factor', opt: 'Your own factor', meta: 'Puerto Sonrisa', setLine: 'Puerto Sonrisa’s own factors', region: 'Puerto Sonrisa' },
+    },
+    gas: Object.assign({}, IV_FICTION.gas, { el: [0.1194, 0.0002, 0.0004] }),
+  };
+})();
+function ivLoadCity() { Object.assign(IV_FICTION, IV_CITY[SCENARIO_CITY[S.scenario]] || IV_CITY.riverton); }
+/* every city's activities must give the sub-sector totals of its rows, and its factor parts must sum to the factor */
+(() => { const c = IV_CITY.sonrisa, f = id => c.factors.find(x => x[0] === id)[3], fid = (sub, act) => act === 'Electricity' ? 'el' : sub === 'fug' ? 'ch4' : c.factors.find(x => x[1] === act && x[2] === (IV_FICTION.traSubs.some(t => t[0] === sub) ? 'mobile' : 'stationary'))[0];
+  [['sta', c.subs], ['tra', IV_FICTION.traSubs]].forEach(([k, subs]) => subs.forEach(([sub], i) => [1, 2].forEach(col => {
+    const sum = c.acts.filter(a => a[1] === sub && (a[3] === 'Direct' ? 1 : 2) === col).reduce((t, a) => t + ivRound(a[4] * f(fid(a[1], a[2]))), 0);
+    if (sum !== (CITIES.sonrisa.rows[k][i][col] || 0)) console.warn('Puerto Sonrisa: the activities of ' + sub + ' give ' + sum + ', the rows say ' + CITIES.sonrisa.rows[k][i][col]); })));
+  c.factors.forEach(x => { const g = c.gas[x[0]]; if (!g || Math.abs(g[0] + g[1] + g[2] - x[3]) > 1e-9) console.warn('Puerto Sonrisa: factor per gas does not sum to the factor: ' + x[0]); }); })();
 /* the three parts of a factor at the value it has (a factor the city changed keeps the proportions of its default) */
 function ivGasParts(fid, value) {
   const g = IV_FICTION.gas[fid], f = IV_FICTION.factors.find(x => x[0] === fid); if (!g || !f) return [value, 0, 0];
@@ -8003,7 +8255,8 @@ function qxSetN(id, n, v, ev) {
 const QX_FILE = 'Riverton inventories 2019-2025.xlsx';
 /* "Add a file" opens an overlay with a place to drop the file (Michael, 10 December 2026). In the prototype a click takes a made-up file */
 function qxFile(id) { openOv('qxfile'); OV.qx = id; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
-function qxFileTake(name) { if (OV && OV.px) { const a = OV.px; closeOv(); pxO(a, 'file', name || 'Progress note 2026.pdf'); return; }
+function qxFileTake(name) { if (OV && OV.ivdecl) { closeOv(); IV().decl.file = name || IV_DECL_FILE; render(); const b = document.querySelector('.ivdlg .ivbtn.pri'); if (b) b.focus(); return; }
+  if (OV && OV.px) { const a = OV.px; closeOv(); pxO(a, 'file', name || 'Progress note 2026.pdf'); return; }
   const id = (OV && OV.qx) || 'o2'; closeOv(); QX().a[id] = name || QX_FILE; QX().edit[id] = false; render(); qxSaved('qxchg-' + id); const el = document.getElementById('qxchg-' + id); if (el) el.focus({ preventScroll: true }); }
 /* No "Saved" signal in this block at all, neither beside the answer nor the page's status at the title: the check mark, the fold and the
    count in the bar say it (Michael, 10 and 11 December 2026). */
@@ -8023,10 +8276,10 @@ function ivRepWhy(held, L, sub, type) {
       .map(a => { const f = ivFac(a.fid); return `${ivFuelLc(f)} factor, ${ivFacVal(held.snap[a.id].f, f)} → ${ivFacVal(L.snap[a.id].f, f)} per ${f.unit}`; }))]).join('; ');
 }
 /* what a newer version would change in this report */
-function repInvNew() {
+function repInvNew(fromInv) { /* fromInv: asked by Inventory's own overlay "Update your report", which shows the waiting changes in every city */
   if (!ST.inv.imported || !ST.inv.ver) return null;
   const app = ['sta', 'tra', 'was'].filter(k => ST.inv.secs[k] && ST.inv.secSrc[k] === 'app');
-  const held = repHeldV(), w = altWaiting() && held === ivLatest() ? altWaiting().ch.length : 0, L = w ? altWorkV() : ivLatest();
+  const held = repHeldV(), w = (fromInv || !ivRevOn()) && altWaiting() && held === ivLatest() ? altWaiting().ch.length : 0, /* a C40 city: Report sees a newer version only when it is Ready to Report (5.7) */ L = w ? altWorkV() : ivLatest();
   if (!app.length || !held || held === L) return null;
   const A = ivReportRows(held), B = ivReportRows(L), cells = [];
   app.forEach(k => A[k].forEach((r, i) => [1, 2, 3].forEach(c => {
@@ -8051,14 +8304,14 @@ function repInvNotice() {
   if (n && n.waiting) return `<div class="repnote" role="status">${repIcon()}<div class="t"><b>${altHas(n.waiting)}</b>
       <span>This report uses the ${ivVL(n.held)} version</span></div>
       <button class="rbtn" data-alt="repnote" onclick="openOv('invnew')">Update your report</button></div>`;
-  if (n) return `<div class="repnote" role="status">${repIcon()}<div class="t"><b>A newer version of Emissions Inventory 2026 is ready for Report</b>
+  if (n) return `<div class="repnote" role="status">${repIcon()}<div class="t"><b>A newer version of Emissions Inventory 2026 is Ready to Report</b>
       <span>Made ready ${ivYL(n.L)} by ${repByName(n.L)} · ${n.cells.length ? repN(n.cells.length, 'change') : 'no values change'} · this report uses the ${ivVL(n.held)} version</span></div>
       <button class="rbtn" onclick="openOv('invnew')">Review and import</button></div>`;
   return ''; /* V3.1 fix 5: no confirmation bar after the import — the Saved signal confirms it */
 }
 /* the changes-only import (R2-7), in the existing overlay chrome */
 function invNewOv() {
-  const n = repInvNew();
+  const n = repInvNew(!!(OV && OV.inv));
   if (!n) return '';
   const inv = !!(OV && OV.inv), nv = `${n.waiting} value${n.waiting === 1 ? '' : 's'}`; /* V3.5 §18.4: the same overlay, opened on top of Inventory */
   const band = inv ? `<span class="bandtag">${chip('report')}Report</span> This is your Report 2027 draft, opened from Inventory · nothing changes in it until you apply`
@@ -8232,10 +8485,110 @@ function suiteHomeRow() {
 /* ================================================================== [Inventory] V3.1 fix 4 — Inventory: the label says what you are looking at (pack 30.10)
    The chip describes the copy on the screen: with changes since the last ready version it is WORKING (dashed), and the text says
    which version Report keeps using. Counts and versions come from state. */
+/* ================================================================== [Review] C40's content review in a C40 city (build instruction "C40 content review in Inventory", Part D, 14 December 2026)
+   Follows OEF's drawing of 14 December: C40 reviews outside the app. The app shares the inventory read-only with C40's reviewer (state In Review), and records the City Manager's
+   declaration with an evidence file at Ready to Report. Nothing in the app blocks the city. Built as drawn, not improved (Michael). Everything hangs on ORG().review, never on the city's name.
+   State: IV().review = { since } while shared · IV().ended = { d, why: 'draft' | 'done' } when the sharing has ended · a version's decl = { by, d, file } · IV().decl = the dialog's tick and file.
+   Defaults R2 to R8 of the instruction are built as written. */
+const ivRevOn = () => !!ORG().review;
+const IV_DECL_FILE = 'C40 confirmation - Emissions Inventory 2026, 20 May.pdf';
+function ivStateKey() { return ivRevOn() && IV().review ? 'review' : ivIsWorking() ? 'draft' : 'ready'; }
+const IV_STATE_NAME = { draft: 'Draft', review: 'In Review', ready: 'Ready to Report' };
+function ivSendOpen() { const iv = IV(); iv.stMenu = false; iv.stPop = null; iv.menu = false; render(); openOv('ivsend'); const b = document.querySelector('#ovhost .mfoot .btn'); if (b) b.focus(); }
+function ivSendGo() { const iv = IV(); closeOv(); iv.review = { since: IV_FICTION.today }; iv.ended = null; render(); ivMailOpen('sent'); }
+function ivMailOpen(kind) { openOv('ivmail'); OV.mail = kind; renderOv(); const b = document.querySelector('#ovhost .mfoot .btn'); if (b) b.focus(); }
+/* out of review, back to Draft (default R3): the sharing ends, and sending again sends a new email */
+function ivUnshare() { const iv = IV(); iv.review = null; iv.ended = { d: IV_FICTION.today, why: 'draft' }; iv.manualWork = true; iv.stMenu = false; iv.stPop = null; render(); }
+function ivUnsharePop() {
+  return `<span class="ivstpop" role="dialog" aria-label="Set to Draft" onclick="event.stopPropagation()"><span class="lb">Set to Draft</span><b>Emissions Inventory 2026 goes back to Draft.</b><span class="tx">C40’s reviewer can no longer open it. To share it again, send it for review again. A new email is sent.</span>
+    <span class="bt"><button class="go" onclick="event.stopPropagation(); ivUnshare()">Set to Draft</button><button class="no" onclick="event.stopPropagation(); ivSetStatus('close')">Cancel</button></span></span>`;
+}
+/* the status line while shared. where: 'row' (Your inventories, the popover is the status control's) or 'ov' (Overview, its own popover) */
+function ivShareLine(where) {
+  const iv = IV(), R = CITY().reviewer; if (!ivRevOn() || !iv.review) return '';
+  return `<span class="ivshare">Shared with C40 since ${iv.review.since} · ${R.name} can read and download · <span class="ivstw"><button class="ivlink" onclick="event.stopPropagation(); ivStopAsk('${where}')">Stop sharing</button>${where === 'ov' && iv.stPop === 'unshare' ? ivUnsharePop() : ''}</span></span>`;
+}
+function ivStopAsk(where) { const iv = IV(); iv.stMenu = false; iv.stPop = 'unshare'; iv.stWhere = where; render(); const b = document.querySelector('.ivstpop .go'); if (b) b.focus(); }
+/* Ready to Report in a C40 city: the declaration and the evidence (5.6). Every way there goes through the dialog */
+function ivDeclBlock() {
+  const d = IV().decl || {}, miss = !d.tick && !d.file ? 'the declaration and C40’s confirmation' : !d.tick ? 'the declaration' : !d.file ? 'C40’s confirmation' : '';
+  return `<div class="ivdecl"><div class="ck">C40 REVIEW</div>
+    <label class="tk"><span class="cb ${d.tick ? 'on' : ''}" role="checkbox" aria-checked="${!!d.tick}" tabindex="0" onclick="ivDeclTick()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();ivDeclTick()}">${d.tick ? '✓' : ''}</span>
+      <span onclick="ivDeclTick()">C40 has reviewed this inventory, and I declare the review done.</span></label>
+    <div class="fl">${d.file ? `<span class="fn">${esc(d.file)}</span><button class="ivlink" onclick="ivDeclRemove()">Remove</button>` : `<button class="ivbtn" id="ivdeclfile" onclick="ivDeclFile()">Attach C40’s confirmation</button>`}</div>
+    <div class="ms" role="status">${miss ? `Still missing: ${miss}.` : 'The review is declared done. C40’s reviewer gets an email.'}</div></div>`;
+}
+const ivDeclOk = () => { const d = IV().decl || {}; return !!(d.tick && d.file); };
+function ivDeclTick() { const d = IV().decl; d.tick = !d.tick; render(); const c = document.querySelector('.ivdecl .cb'); if (c) c.focus(); }
+function ivDeclFile() { openOv('qxfile'); OV.ivdecl = true; renderOv(); const d = document.getElementById('qx-drop'); if (d) d.focus(); }
+function ivDeclRemove() { IV().decl.file = null; render(); const b = document.getElementById('ivdeclfile'); if (b) b.focus(); }
+/* the yellow button of the dialog in a C40 city: the version (when something changed), the declaration on it, the sharing ends (default R7), the second email */
+function ivDeclGo() {
+  const iv = IV(); if (!ivDeclOk()) return;
+  const dlg = iv.dialog, decl = { by: CITY().user.name, d: IV_FICTION.today, file: iv.decl.file };
+  if (dlg && dlg.then === 'update') invOvUpdateCore(dlg.back);
+  else if (ivChanges().length) { const s = iv.saved, fsv = iv.fsaved; ivMakeReady(); if (dlg && dlg.then === 'choice') { if (s) iv.saved = Object.assign({}, s, { ready: ivLatest() }); if (fsv) iv.fsaved = Object.assign({}, fsv, { ready: ivLatest() }); } }
+  ivLatest().decl = decl;
+  if (iv.review) iv.ended = { d: IV_FICTION.today, why: 'done' };
+  iv.review = null; iv.manualWork = false; iv.dialog = false; iv.decl = null;
+  render(); ivMailOpen('done');
+}
+/* ---- Part E: what C40's reviewer sees. ST.rev = { demo, back, last }. demo: opened from the email preview, the session's state is kept, a way back to the City Manager.
+   Not demo: the log-in scenario "C40 reviewer, Puerto Sonrisa" (revPreset). The view is the inventory's own pages, read-only: the templates are the city's, and revStrip takes
+   away every control that edits, changes the state or leads out (a list of what is taken away, so a new control must be added to it). Guards on the functions themselves stand behind it. */
+const revOn = () => typeof ST !== 'undefined' && !!ST && !!ST.rev;
+const REV_ROUTE = /^#\/inventory\/2026(\/(stationary|transportation|waste|ippu|afolu|about|factors))?$/;
+function revOpen() { ST.rev = { demo: true, back: location.hash }; if (location.hash === '#/inventory/2026') render(); else go('#/inventory/2026'); scrollTo(0, 0); }
+function revOut() { if (ST.rev && ST.rev.demo) revBack(); else logOut(); } /* the reviewer has no profile page: the name and the avatar open the menu, which holds Log out */
+function revBack() { const b = (ST.rev && ST.rev.back) || '#/inventory/2026'; ST.rev = null; if (location.hash === b) render(); else go(b); }
+/* the scenario: shared three days before the prototype's today, two changes made by the city since */
+function revPreset() {
+  const iv = IV(); ST.rev = { demo: false, last: { d: '19 May', t: '16:05', by: CITY().user.name } };
+  iv.review = { since: '17 May' }; iv.manualWork = true;
+  [['onr-bus-dsl', 9450.0, '18 May'], ['res-gas', 4520.0, '19 May']].forEach(([id, amt, when]) => { const a = iv.acts.find(x => x.id === id), wasAmt = a.amt, wasEm = ivEm(a); a.amt = amt; a.edited = { when, wasAmt, wasEm, kind: 'Edited' }; });
+}
+function revLast() {
+  const r = ST.rev, L = ivLatest(), u = CITY().user.name;
+  if (r.last && !r.demo) return `${r.last.d} 2027, ${r.last.t} by ${r.last.by}`;
+  return ivChanges().length ? `${IV_FICTION.today} 2027, ${IV_DL_TIME} by ${u}` : `${ivYL(L)} by ${L.by === 'you' ? u : L.by}`;
+}
+function revBar() {
+  const c = CITY(), R = c.reviewer, U = c.user;
+  return `<div class="ivfrom ivrev" role="status"><div class="al"><div class="t">${ST.rev.demo ? `<span class="demo">You are seeing what ${R.name} at C40 sees</span>` : ''}<b>${c.name} has shared Emissions Inventory 2026 with you for review.</b>
+    <span>You can read and download it. Send your feedback to ${U.name}, ${U.email}, outside Digital Service.</span></div>${ST.rev.demo ? ` <button class="u" onclick="revBack()">Back to ${U.name}</button>` : ''}</div></div>`;
+}
+/* when the sharing has ended (back to Draft, or Ready to Report): one page */
+function revEnded() {
+  const c = CITY(), e = IV().ended || { d: IV_FICTION.today, why: 'draft' };
+  return `${ST.rev.demo ? `<div class="ivfrom ivrev" role="status"><div class="al"><div class="t"><span class="demo">You are seeing what ${c.reviewer.name} at C40 sees</span><b>The sharing has ended.</b></div> <button class="u" onclick="revBack()">Back to ${c.user.name}</button></div></div>` : ''}
+  <main class="ivmain revend"><span class="kick">${c.name}</span><h1>Emissions Inventory 2026 is no longer shared with you</h1>
+    <p class="lead">The sharing ended on ${e.d} 2027.${e.why === 'done' ? ` ${c.name} declared the review done on ${e.d} 2027.` : ''}</p>
+    <p class="lead">Questions go to ${c.user.name}, ${c.user.email}.</p></main>`;
+}
+/* read-only: every control that edits, changes the state or leads out of the shared inventory is taken away, and the status lines say what the reviewer is looking at */
+const REV_OFF = /\b(ivOpen|ivAddOpen|ivFacOpen|ivSetOpen|ivMenu|ivConv|ivPop|ivRestore|ivFacRestore|ivDialogOpen|ivSendOpen|ivStopAsk|ivSetStatus|altInvOpen|fromBack|ivGwp\w*|ivFacPick|ivSetTick)\(|IV\(\)\.gwp|go\('#\/(?!inventory\/2026)/;
+function revStrip() {
+  const v = document.getElementById('view'); if (!v) return;
+  const line = `${ivChip()}<span>As it stands now · last changed ${revLast()}</span>`;
+  v.querySelectorAll('.ivstrip').forEach(e => { e.innerHTML = `<div class="l">${line}</div>`; });
+  v.querySelectorAll('.ivstat').forEach(e => { e.innerHTML = line; });
+  if (!v.querySelector('.ivstrip, .ivstat')) { const h = v.querySelector('main h1'); if (h) h.insertAdjacentHTML('afterend', `<div class="ivstat revstat">${line}</div>`); }
+  v.querySelectorAll('main .kick').forEach(k => { if (/needs attention/i.test(k.textContent)) { const sec = k.closest('section'); if (sec) sec.remove(); } }); /* the city's own list of things to do, with its links into Report */
+  v.querySelectorAll('.ivshareov, .ivtools .add, .ivmenu').forEach(e => e.remove());
+  v.querySelectorAll('[onclick], [onkeydown]').forEach(e => {
+    if (e.closest('header.top, .ivfrom, nav.ivbar')) return;
+    const oc = (e.getAttribute('onclick') || '') + (e.getAttribute('onkeydown') || ''); if (!REV_OFF.test(oc)) return;
+    if (/^(BUTTON|A)$/.test(e.tagName) && !e.matches('.ivrow, [class*="row"], tr') && !e.querySelector('td')) { e.remove(); return; }
+    e.removeAttribute('onclick'); e.removeAttribute('onkeydown'); e.removeAttribute('tabindex'); e.removeAttribute('role'); e.removeAttribute('aria-label'); e.style.cursor = 'default'; e.classList.add('revoff');
+  });
+  v.querySelectorAll('main [data-help]').forEach(e => { if (/^(Change|\+ |Choose|Use this set)/.test(e.textContent.trim())) e.remove(); });
+  v.querySelectorAll('main').forEach(m => { const w = document.createTreeWalker(m, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) if (/\byou(r)?\b/i.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(/Your working copy/g, 'The inventory as it stands').replace(/your working copy/g, 'as it stands now').replace(/\b[Ee]dited by you\b/g, m0 => m0[0] + 'dited by the city').replace(/changed today by you/g, 'changed by the city'); });
+}
 function ivChip() {
+  if (ivStateKey() === 'review') return '<span class="ivchip rev">IN REVIEW</span>';
   return ivIsWorking()
-    ? '<span class="ivchip work">WORKING<svg aria-hidden="true"><rect/></svg></span>'
-    : '<span class="ivchip">READY FOR REPORT</span>';
+    ? '<span class="ivchip work">DRAFT<svg aria-hidden="true"><rect/></svg></span>'
+    : '<span class="ivchip">READY TO REPORT</span>';
 }
 function ivWorkText(draft) {
   const n = ivChanges().length, L = ivLatest(), used = IV().used;
@@ -8411,6 +8764,7 @@ function ivChoiceShow(o) { /* V3.4 fix 5: the change in words, so a factor can b
 }
 function ivChoiceKeep() { IV().choice = null; render(); }
 function ivChoiceReady() {
+  if (ivRevOn()) { IV().choice = null; ivDialogOpen({ then: 'choice' }); return; } /* a C40 city: the declaration and the file are asked for again (5.7) */
   const iv = IV(), s = iv.saved, fsv = iv.fsaved;
   iv.choice = null;
   ivMakeReady(); /* exactly as Overview's Make ready */
@@ -8421,13 +8775,13 @@ function ivChoiceDialog() {
   const iv = IV(), c = iv.choice, used = iv.used;
   return `<div class="ivdim" onmousedown="if(event.target===this)ivChoiceKeep()"><div class="ivdlg ivchoice" role="dialog" aria-modal="true" aria-labelledby="ivch">
     <div class="band"><span class="chipw">${glyph('inventory', 12, '#fff')}Inventory</span><span class="tx">Your report is not changed</span><button aria-label="Close" onclick="ivChoiceKeep()">✕</button></div>
-    <div class="bd"><h2 id="ivch">This inventory was ready for Report</h2>
-      <p class="lead">Your change makes it a working copy. ${used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version until you make the inventory ready again.` : 'No report uses this inventory yet.'}</p>
+    <div class="bd"><h2 id="ivch">This inventory was Ready to Report</h2>
+      <p class="lead">Your change puts it back in Draft. ${used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version until you make the inventory ready again.` : 'No report uses this inventory yet.'}</p>
       <div><div class="ck">YOUR CHANGE</div>
         <div class="cr"><span class="t"><b>${c.where}</b><span>${c.by}</span></span><span>${c.delta}</span></div>
         <div class="cr tot"><span class="t"><b>Inventory total</b></span><span>${fmt(c.totWas)} → ${fmt(c.totNow)} tCO₂e</span></div></div>
       <div class="rn">You can always make it ready later on Overview.</div></div>
-    <div class="ft"><button class="ivbtn" onclick="ivChoiceKeep()">Keep working</button><button class="ivbtn pri" onclick="ivChoiceReady()">Make it ready for Report now</button></div>
+    <div class="ft"><button class="ivbtn" onclick="ivChoiceKeep()">Keep working</button><button class="ivbtn pri" onclick="ivChoiceReady()">Mark it as Ready to Report now</button></div>
   </div></div>`;
 }
 addEventListener('keydown', e => { if (e.key === 'Escape' && typeof ST !== 'undefined' && ST && ST.iv && ST.iv.choice) ivChoiceKeep(); });
@@ -8455,12 +8809,13 @@ function hiwChip(x, y, label, dashed) {
 function hiwList() {
   return D().invList.map(([y, st], i) => {
     const work = y === '2026' ? ivChanges().length > 0 : st === 'WORKING';
-    return tx(0, 22 + i * 38, 14, 600, y) + hiwChip(52, 22 + i * 38, work ? 'WORKING' : 'READY FOR REPORT', work);
+    if (y === '2026' && ivRevOn() && IV().review) return tx(0, 22 + i * 38, 14, 600, y) + hiwChip(52, 22 + i * 38, 'IN REVIEW', false);
+    return tx(0, 22 + i * 38, 14, 600, y) + hiwChip(52, 22 + i * 38, work ? 'DRAFT' : 'READY TO REPORT', work);
   }).join('');
 }
 function hiwListSub() {
-  return D().invList.map(([y, st]) => y === '2026' ? (ivChanges().length ? '2026 has changes' : '2026 is ready for Report')
-    : st === 'READY' ? (y === '2025' ? '2025 used in Report 2026' : `${y} is ready for Report`) : `${y} working`).join(' · ');
+  return D().invList.map(([y, st]) => y === '2026' ? (ivRevOn() && IV().review ? '2026 is In Review' : ivChanges().length ? '2026 has changes' : '2026 is Ready to Report')
+    : st === 'READY' ? (y === '2025' ? '2025 used in Report 2026' : `${y} is Ready to Report`) : `${y} in Draft`).join(' · ');
 }
 /* Into Report: Inventory's version → the version Report 2027 holds */
 const hiwTW = (s, f) => { /* text width for the box size (canvas; the page's typeface) */
@@ -8511,7 +8866,7 @@ function hiwLinkCell(t, r, svg, n, c, lk) {
 function hiwInto(st, LV, held) {
   const inv = { lab: 'Inventory', ver: LV }, rep = { lab: 'Report 2027', ver: held };
   if (st === 'B') return hiwLinkCell('Into Report', '#/sec/inventory', hiwBoxes({ lab: 'Working copy', ver: '', dash: true }, rep), 'In step',
-    ...(altHeld() ? ['Your changes are not in your Report 2027 draft.', ['Update your report →', 'altInvOpen()']] : ['Your changes are not ready for Report yet.', ['Make it ready on Overview →', "go('#/inventory/2026')"]]));
+    ...(altHeld() ? ['Your changes are not in your Report 2027 draft.', ['Update your report →', 'altInvOpen()']] : ['Your changes are not yet Ready to Report.', ['Make it ready on Overview →', "go('#/inventory/2026')"]]));
   if (st === 'C') return hiwLinkCell('Into Report', '#/sec/inventory', hiwBoxes(inv, { ...rep, dash: true }), 'Newer version',
     `Report 2027 uses ${held} ·`, ['Review and import in Report →', 'repGoNotice()']);
   if (st === 'D') return hiwLinkCell('Into Report', '#/sec/inventory', hiwBoxes(inv, { lab: 'Report 2027', ver: '', dash: true }), 'Not in Report',
@@ -8722,13 +9077,17 @@ const invOvFocus = back => { const el = back && document.querySelector(back); if
 function invOvNot(mute) { if (!OV || !OV.inv) return; if (mute) ALT().invMute = true; const back = OV.back; closeOv(); invOvFocus(back); }
 /* Update my report: a ready version with every waiting change, the draft takes it, the user stays on the page. Nothing opens in Report */
 function invOvUpdate() {
-  const iv = IV(), s = iv.saved, fsv = iv.fsaved, back = OV && OV.back;
+  if (ivRevOn()) { const back = OV && OV.back; OV.back = null; closeOv(); ivDialogOpen({ then: 'update', back }); return; } /* a C40 city: not quiet. The dialog of 5.6 first, then the version and the update (5.7) */
+  invOvUpdateCore(OV && OV.back);
+}
+function invOvUpdateCore(back) {
+  const iv = IV(), s = iv.saved, fsv = iv.fsaved;
   altReadyVersion();
   const n = repInvNew(); repTakeNew(n);
   iv.upd = { v: ivVL(n.L), ks: n.apply.map(x => 'c:' + x.ck), open: [...new Set(n.apply.map(x => x.k))] }; /* for the "just updated" state when she is back in Report (§18.5) */
   if (s) iv.saved = Object.assign({}, s, { ready: ivLatest(), alt: true });
   if (fsv) iv.fsaved = Object.assign({}, fsv, { ready: ivLatest(), alt: true });
-  closeOv(); render(); invOvFocus(back);
+  if (OV) closeOv(); render(); invOvFocus(back);
 }
 /* ---- 15.1 "When", unchanged: called by every save in the inventory, with whether a number changed */
 function altInvSaved(changed) {
@@ -8743,6 +9102,34 @@ function altCellOf(a) { const x = ivSubInfo(a.sub); if (!x) return null; const i
   return r ? { name: `${r[0]}, ${REP_COL[c]}`, val: r[c] } : null; }
 /* ---- §18.3 Inventory, arriving from Report: the bar under the tabs, and the way back */
 const FROM_WORD = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+/* ---- Download (build instruction "C40 content review in Inventory", Part C, 14 December 2026). Make-believe: no file is made. One format, CSV, so a plain button and no menu.
+   The confirmation is Daniel's Alert (component list, 06 Patterns, 335:42570, the same bar as "You came here from your Report 2027 draft").
+   Its second line says which state of the inventory the file is a copy of: a reader who has the file must be able to tell later. The download stands for the copy on the screen. */
+const IV_DL_TIME = '14:32';
+function ivDlState() { /* the state's name, the words for the second line, and the part of the file name */
+  const L = ivLatest(), st = typeof ivStateKey === 'function' ? ivStateKey() : (ivIsWorking() ? 'draft' : 'ready');
+  return st === 'ready' ? { name: 'Ready to Report', line: `Ready to Report, version of ${ivYL(L)}`, file: 'Ready-to-Report_2027-' + ivDlDate(L.d) }
+    : { name: st === 'review' ? 'In Review' : 'Draft', line: `${st === 'review' ? 'In Review' : 'Draft'}, as it stood on ${IV_FICTION.today} 2027, ${IV_DL_TIME}`, file: (st === 'review' ? 'In-Review' : 'Draft') + '_2027-' + ivDlDate(IV_FICTION.today) + '_' + IV_DL_TIME.replace(':', '') };
+}
+const ivDlDate = d => { const [n, m] = String(d).split(' '); return ({ May: '05', June: '06' }[m] || '05') + '-' + String(n).padStart(2, '0'); };
+/* 14 December 2026 (later), Michael: more like a traditional download. The click opens Daniel's overlay, which says what the user is about to download: the file's name, its format,
+   which state of the inventory it is a copy of, and what is in it. "Download" then confirms in the same overlay. Still make-believe: no file is made. The Alert bar of the first build is gone. */
+function ivDownload() { const d = ivDlState(), iv = IV(); iv.menu = false; iv.stMenu = false; iv.stPop = null; render(); openOv('ivdl'); OV.dl = { line: d.line, file: `${CITY().name.replace(/ /g, '-')}_Emissions-Inventory-2026_${d.file}.csv` }; renderOv(); const b = document.querySelector('#ovhost .mfoot .btn'); if (b) b.focus(); }
+function ivDlGo() { if (!OV || OV.kind !== 'ivdl') return; OV.done = true; renderOv(); const b = document.querySelector('#ovhost .mfoot .btn'); if (b) b.focus(); }
+function ivDlOv() {
+  const d = OV.dl || {}, n = IV().acts.length, was = (IV_FICTION.other.was || []).length, kb = Math.round((n * 0.31 + 6) * 10) / 10;
+  return `<div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
+      <h2 style="padding-right:28px;">${OV.done ? 'Emissions Inventory 2026 downloaded as CSV' : 'Download Emissions Inventory 2026'}</h2>
+      <span class="sub">${OV.done ? 'The file is in your downloads folder. Prototype: no file is really made.' : 'You get a copy of the inventory as one file.'}</span>
+      <div class="ivmail ivdlf">
+        <div class="hd"><span class="fn">${esc(d.file || '')}</span><span><i>Format</i>CSV · about ${String(kb).replace('.', ',')} KB</span><span><i>Copy of</i><b>${d.line || ''}</b></span></div>
+        <div class="bd"><p class="sg">IN THE FILE</p>
+          <ul><li>${n} activities with amount, unit, emission factor, emissions and source</li><li>${was} waste rows, and the totals per sector and sub-sector</li><li>The emission factors and where they come from</li><li>About this inventory: year, boundary, method and gases</li></ul></div>
+      </div>
+    </div>
+    <div class="mfoot">${OV.done ? '<span></span><span></span><button class="btn" onclick="closeOv()">Close</button>' : '<button class="u" onclick="closeOv()">Cancel</button><span></span><button class="btn" onclick="ivDlGo()">Download</button>'}</div></div>`;
+}
+function ivDlBar() { return ''; } /* the first build's confirmation bar: no longer used */
 function ivFromBar() {
   const f = IV().from; if (!f) return '';
   const n = f.ids ? f.ids.length : 0;
@@ -8782,11 +9169,14 @@ let lastRoute = null, LAST_REPORT = '#/report'; /* V2.1: the suite menu returns 
 function render(){
   closeMenu();
   const route = views[location.hash] ? location.hash : '#/out';
+  document.body.classList.toggle('revmode', revOn());
+  if (revOn() && !REV_ROUTE.test(route)) { go('#/inventory/2026'); return; } /* the reviewer: any other route leads back to the shared inventory */
   if (route === '#/report' || route === '#/review' || route.startsWith('#/sec/')) LAST_REPORT = route;
   const y = scrollY;
   const app = route.startsWith('#/inventory') ? 'inventory' : route.startsWith('#/monitor') ? 'monitor' : null;
   if ((route === '#/monitor/recognition' && !orgHas('monitor', 'recognition')) || (route === '#/monitor/council-report' && !cityHas('summary'))) { go('#/monitor'); return; }
-  document.getElementById('view').innerHTML = app && !cityHas(app) ? notPart(app) : cityOut(views[route]());
+  document.getElementById('view').innerHTML = app && !cityHas(app) ? notPart(app) : route.startsWith('#/cities') ? pubOut(views[route]()) : cityOut(views[route]());
+  if (revOn()) revStrip();
   lbxMount(); /* at once, so code that puts the cursor in a field right after the render finds the Listbox's button */
   frameMount(); /* Version 4: the flags for the stylesheet and the condensing top */
   /* keep your place on in-place updates (edits, toggles); only jump to top on a page change */
@@ -8880,7 +9270,9 @@ addEventListener('hashchange', render);
     { id: 'firsttime', name: 'Riverton, the first time', email: 'elena.vidal@riverton.gov', pass: 'riverton',
       note: 'Same city, reporting for the first time. Empty report, no earlier reports — the apps still hold Riverton’s data.' },
     { id: 'sonrisa', name: 'Puerto Sonrisa, day 2 (C40 city)', email: CITIES.sonrisa.user.email, pass: 'sonrisa',
-      note: 'City Manager in a C40 member city of 7 million. Report and Monitor are built for this city, the other apps are not yet.' },
+      note: 'City Manager in a C40 member city of 7 million. Report, Inventory and Monitor are built for this city.' },
+    { id: 'reviewer', name: 'C40 reviewer, Puerto Sonrisa', email: CITIES.sonrisa.reviewer.email, pass: 'c40',
+      note: 'C40’s reviewer of a C40 city. Sees one inventory that the city has shared for review, read-only, and nothing else of the city.' },
   ];
   window.SCENARIO = 'riverton';
   window.scenarioNow = () => SCENARIOS.find(o => o.id === SCENARIO) || SCENARIOS[0];
@@ -8913,7 +9305,7 @@ addEventListener('hashchange', render);
     </div>
   </div>`;
   /* no <form>: a sandboxed preview blocks form submission, so the button and Enter call this directly */
-  window.logIn = function () { if (window.guidesReset) guidesReset(); S.scenario = scenarioNow().id; initState(); goNext(); };
+  window.logIn = function () { if (window.guidesReset) guidesReset(); S.scenario = scenarioNow().id; initState(); if (S.scenario === 'reviewer') revPreset(); goNext(); };
   addEventListener('hashchange', () => { if (location.hash === '#/login') { const b = document.querySelector('.dlogin .dl-go'); if (b) b.focus(); } });
 })();
 
@@ -9038,7 +9430,8 @@ addEventListener('hashchange', render);
   /* ---- Emissions over the years. With targets (Monitor): the reported line with a wash, a stippled path to the targets, open squares
      for the targets. Without (Inventory): points only, the base year in the tint, carried in stippled, the latest largest */
   window.chartTrajectory = function (o) {
-    const B = o.base.year, X = y => 90 + (y - B) * (1130 / (2035 - B)), T = o.targets; /* the base year is the city's (2019 for Riverton: 70,625 a year, as before) */
+    const B = o.base.year, T = o.targets, per0 = 1130 / (2035 - B), per = !T && per0 * (2026 - B) > 500 ? 494 / (2026 - B) : per0, tight = per < 65, X = y => 90 + (y - B) * per;
+    /* Inventory's chart ends at 2026 and is 570 wide: a base year far back is drawn closer so 2026 stays inside. Where the years stand close (tight), the 2023 figure ends at its point so it does not run into 2025's (Puerto Sonrisa, 14 December 2026) */ /* the base year is the city's (2019 for Riverton: 70,625 a year, as before) */
     const top = Math.max(o.base.total, o.t23, o.t25, o.tot, T ? T.t2030.total : 0, T ? T.t2035.total : 0), fits = top <= 1800000, step = fits ? 500000 : chartNice(top / 3);
     const Y = fits ? v => 380 - v / 1e6 * 200 : v => 380 - Math.max(0, v) / (3 * step) * 300;
     let s = '', pl = '';
@@ -9062,7 +9455,7 @@ addEventListener('hashchange', render);
         + `<line class="dv-gap" x1="${r2(X(2024))}" y1="${r2(Y(3 * step))}" x2="${r2(X(2024))}" y2="${r2(Y(0))}"/>`;
     }
     s += tx(X(B), Y(o.base.total) - 54, 14, 500, fmt(o.base.total), { a: 'c' }) + pill(X(B), Y(o.base.total) - 34, 'base year')
-      + tx(X(2023), Y(t23) - 36, 14, 500, fmt(t23), { a: 'c' })
+      + tx(X(2023) + (tight ? 2 : 0), Y(t23) - 36, 14, 500, fmt(t23), { a: tight ? 'r' : 'c' })
       + tx(X(2025) - 40, Y(t25) - 36, 14, 500, fmt(t25), { a: 'c' })
       + tx(X(2026), Y(o.tot) - 56, 18, 500, fmt(o.tot), { a: 'c' }) + pill(X(2026), Y(o.tot) - 34, `${cut}%`);
     if (T) {
@@ -9151,7 +9544,7 @@ addEventListener('hashchange', render);
    (7 and 8 December 2026, Michael). The view itself is views['#/inventory'] further up.
    The latest inventory (2026) is open by default, so the tabs are live on Your inventories too. */
   function ivBar(cur, dir) {
-    return `<nav class="stepbar ivbar ${dir}" aria-label="Inventory pages">${IV_TABS.map(([id, nm, r]) => {
+    return `<nav class="stepbar ivbar ${dir}" aria-label="Inventory pages">${IV_TABS.filter(t => !(revOn() && t[0] === 'home')).map(([id, nm, r]) => {
       const [la, lh] = tabLabel(nm, dir);
       if (id === cur) return `<span class="seg cur" aria-current="page"${la}>${lh}</span>`;
       const [a, b] = ivBarLines(id);
@@ -9182,17 +9575,42 @@ addEventListener('hashchange', render);
     <circle cx="444" cy="284" r="9" fill="#fff"/><circle cx="444" cy="284" r="5.5" fill="#0C0C0C"/>
     <text x="460" y="283" fill="#0C0C0C" font-family="Instrument Sans, system-ui, sans-serif" font-size="20" font-weight="500">Riverton</text>
   </svg>`;
+  /* Puerto Sonrisa's map (14 December 2026, drawn by the build track in the manner of Riverton's): a port city on a wide bay to the west, the harbour districts low by the water,
+     the hillside neighbourhoods to the south. Fiction, as the city is. */
+  const IV_BOUND_S = 'M285 22L430 18L570 52L668 128L712 244L700 366L648 456L548 520L420 544L300 540L160 520C172 480 240 400 255 340C270 290 235 250 225 190C215 130 250 70 285 22Z';
+  const IV_MAP_S = `<svg class="rvmap" viewBox="0 0 816 565" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
+    <rect width="816" height="565" fill="#F2F2F0"/>
+    <path d="${IV_BOUND_S}" fill="#E3E0DB"/>
+    <g stroke="#D6D2CB"><path d="M430 18L440 0"/><path d="M668 128L816 80"/><path d="M700 366L816 400"/><path d="M548 520L570 565"/><path d="M300 540L290 565"/></g>
+    <g stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M340 276C460 262 620 250 816 214"/><path d="M340 276C390 190 430 90 470 0"/><path d="M340 276C400 360 470 460 520 565"/><path d="M340 276C320 180 300 90 300 30"/><path d="M340 276C310 370 250 450 190 510"/></g>
+    <g stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M300 150C380 170 470 160 560 120"/><path d="M290 400C370 380 470 400 600 380"/><path d="M450 120C470 210 450 320 480 430"/><path d="M580 150C600 240 590 330 610 420"/></g>
+    <path d="M0 0H300C250 70 215 130 225 190C235 250 270 290 255 340C240 400 190 440 170 500C162 525 150 545 140 565H0Z" fill="#A6CFDE" fill-opacity=".6"/>
+    <g stroke="#F2F2F0" stroke-width="5" stroke-linecap="square"><path d="M232 226H196"/><path d="M240 246H200"/><path d="M250 266H206"/><path d="M258 286H218"/></g>
+    <ellipse cx="96" cy="402" rx="22" ry="10" fill="#F2F2F0"/>
+    <path d="M816 322C700 304 600 352 480 332C400 320 320 352 256 340" stroke="#0076A1" stroke-width="4" stroke-linecap="round"/>
+    <path d="M620 565C600 500 560 440 520 340" stroke="#0076A1" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="${IV_BOUND_S}" stroke="#0C0C0C" stroke-width="1.5" stroke-dasharray="3 4" stroke-linejoin="round"/>
+    <g fill="#A3A19C"><circle cx="742" cy="62" r="3.5"/><circle cx="756" cy="452" r="3.5"/><circle cx="238" cy="552" r="3.5"/></g>
+    <g fill="#5F5E5A" ${IV_T}><text x="650" y="48">SAN ISIDRO</text><text x="716" y="476">VILLA AURORA</text><text x="252" y="556">PUNTA GRIS</text><text x="372" y="486">LAS LOMAS</text><text x="262" y="214">BAJO HONDO</text><text x="686" y="520">10 KM</text></g>
+    <g fill="#0076A1" ${IV_T}><text x="28" y="150">BAHÍA DE</text><text x="28" y="166">VALDORADA</text><text x="540" y="318">RÍO CLARO</text></g>
+    <path d="M664 532H744M664 527V537M744 527V537" stroke="#0C0C0C" stroke-width="1.5"/>
+    <circle cx="340" cy="276" r="9" fill="#fff"/><circle cx="340" cy="276" r="5.5" fill="#0C0C0C"/>
+    <text x="356" y="270" fill="#0C0C0C" font-family="Instrument Sans, system-ui, sans-serif" font-size="20" font-weight="500">Puerto Sonrisa</text>
+  </svg>`;
   /* 8 December (Michael): the page follows Daniel's layout ("Inventory / Your inventories - design", Figma 335:39408):
      a headline over a large map and a black figures card, a headline over one list card. Ours on top: the drawn map and the frame round the open inventory. */
   const IV_NUM = ['None', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
   /* ---- the status control on the row of the open inventory.
-     V3.5 has no status you set by hand: an inventory is Working when it has changes since the last version, else Ready for Report.
+     V3.5 has no status you set by hand: an inventory is Working when it has changes since the last version, else Ready to Report.
      Ready to Working sets a mark (IV().manualWork). Working to Ready with changes makes a version (V3.5's ivMakeReady), without changes it takes the mark away. */
   const IV_CHEV = '<svg class="cv" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   function ivIsWorking() { return ivChanges().length > 0 || !!IV().manualWork; }
   window.ivSetStatus = function (a) {
     const iv = IV();
     if (a === 'menu') { iv.stMenu = !iv.stMenu; iv.stPop = null; }
+    else if (ivRevOn() && a === 'review') { iv.stMenu = false; iv.stPop = null; if (ivStateKey() !== 'review') { ivSendOpen(); return; } }
+    else if (ivRevOn() && a === 'ready') { iv.stMenu = false; iv.stPop = null; if (ivStateKey() !== 'ready') { ivDialogOpen(); return; } }
+    else if (ivRevOn() && a === 'work' && ivStateKey() === 'review') { iv.stMenu = false; iv.stPop = 'unshare'; iv.stWhere = 'row'; }
     else if (a === 'work' || a === 'ready') { iv.stMenu = false; iv.stPop = (a === 'work') === ivIsWorking() ? null : a; }
     else if (a === 'close') { iv.stMenu = false; iv.stPop = null; }
     else if (a === 'go') {
@@ -9212,20 +9630,26 @@ addEventListener('hashchange', render);
     const keeps = used ? `Report 2027 keeps using the ${ivUsedL()} version.` : 'No report uses this inventory yet.';
     const opt = (id, t, d, on) => `<button class="o" role="option" aria-selected="${on}" onclick="event.stopPropagation(); ivSetStatus('${id}')"><span><b>${t}</b><em>${d}</em></span>${on ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 7.3l2.7 2.7L11 4.3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</button>`;
     const menu = iv.stMenu ? `<span class="ivstmenu" role="listbox" aria-label="Status of Emissions Inventory 2026" onclick="event.stopPropagation()"><span class="lb">Status</span>`
-      + opt('work', 'Working', 'You are still editing. Report keeps the version it has.', w)
-      + opt('ready', 'Ready for Report', 'A version that Report can import.', !w) + `</span>` : '';
-    const P = iv.stPop === 'work' ? ['Set to Working', 'Emissions Inventory 2026 becomes a working copy.',
-        `${keeps} What you change here reaches Report only when you make the inventory ready again and import it there.`, 'Set to Working']
-      : iv.stPop === 'ready' ? (n ? ['Make ready for Report', 'A new version is made, as the inventory stands now.',
-        `${ivPlural(n, 'change')} since the ${ivVL(L)} version. Report 2027 does not change by itself. It gets the new version when you import it in Report.`, 'Make ready for Report']
-        : ['Make ready for Report', 'Emissions Inventory 2026 is ready for Report again.',
-        `Nothing has changed since the ${ivVL(L)} version, so no new version is made. ${used ? `Report 2027 keeps using the ${ivUsedL()} version.` : 'No report uses this inventory yet.'}`, 'Make ready for Report'])
+      + (ivRevOn() ? opt('work', 'Draft', 'You are editing. C40 cannot see this inventory.', ivStateKey() === 'draft')
+          + opt('review', 'In Review', 'C40’s reviewer can read it. You can keep editing.', ivStateKey() === 'review')
+          + opt('ready', 'Ready to Report', 'The review is declared done. A version that Report can import.', ivStateKey() === 'ready')
+        : opt('work', 'Draft', 'You are still editing. Report keeps the version it has.', w)
+          + opt('ready', 'Ready to Report', 'A version that Report can import.', !w)) + `</span>` : '';
+    const P = iv.stPop === 'work' ? ['Set to Draft', 'Emissions Inventory 2026 goes back to Draft.',
+        `${keeps} What you change here reaches Report only when you make the inventory ready again and import it there.`, 'Set to Draft']
+      : iv.stPop === 'ready' ? (n ? ['Mark as Ready to Report', 'A new version is made, as the inventory stands now.',
+        `${ivPlural(n, 'change')} since the ${ivVL(L)} version. Report 2027 does not change by itself. It gets the new version when you import it in Report.`, 'Mark as Ready to Report']
+        : ['Mark as Ready to Report', 'Emissions Inventory 2026 is Ready to Report again.',
+        `Nothing has changed since the ${ivVL(L)} version, so no new version is made. ${used ? `Report 2027 keeps using the ${ivUsedL()} version.` : 'No report uses this inventory yet.'}`, 'Mark as Ready to Report'])
       : null;
-    const pop = P ? `<span class="ivstpop" role="dialog" aria-label="${P[0]}" onclick="event.stopPropagation()"><span class="lb">${P[0]}</span><b>${P[1]}</b><span class="tx">${P[2]}</span>
+    const pop = iv.stPop === 'unshare' ? (iv.stWhere === 'ov' ? '' : ivUnsharePop()) : P ? `<span class="ivstpop" role="dialog" aria-label="${P[0]}" onclick="event.stopPropagation()"><span class="lb">${P[0]}</span><b>${P[1]}</b><span class="tx">${P[2]}</span>
       <span class="bt"><button class="go" onclick="event.stopPropagation(); ivSetStatus('go')">${P[3]}</button><button class="no" onclick="event.stopPropagation(); ivSetStatus('close')">Cancel</button></span></span>` : '';
-    return `<span class="ivstw"><button class="ivst btn" aria-haspopup="listbox" aria-expanded="${!!iv.stMenu}" aria-label="Status: ${w ? 'Working' : 'Ready for Report'}. Change status" onclick="event.stopPropagation(); ivSetStatus('menu')" onkeydown="event.stopPropagation()">${ivChip()}${IV_CHEV}</button>${menu}${pop}</span>`;
+    return `<span class="ivstw"><button class="ivst btn" aria-haspopup="listbox" aria-expanded="${!!iv.stMenu}" aria-label="Status: ${IV_STATE_NAME[ivStateKey()]}. Change status" onclick="event.stopPropagation(); ivSetStatus('menu')" onkeydown="event.stopPropagation()">${ivChip()}${IV_CHEV}</button>${menu}${pop}</span>`;
   }
 
+/* the reviewer cannot edit: the functions that change the inventory or its state do nothing in the reviewer's view (behind revStrip, which takes the controls away) */
+['ivOpen', 'ivAddOpen', 'ivFacOpen', 'ivSetOpen', 'ivMenu', 'ivConv', 'ivPop', 'ivRestore', 'ivFacRestore', 'ivDialogOpen', 'ivSendOpen', 'ivStopAsk', 'ivSetStatus', 'altInvOpen', 'ivSave', 'ivAddSave', 'ivFacSave', 'ivSetSave', 'ivMakeReady', 'ivUnshare', 'ivDeclGo', 'ivSendGo', 'fromBack']
+  .forEach(n => { const f = window[n]; if (typeof f === 'function') window[n] = function () { if (revOn()) return; return f.apply(this, arguments); }; });
 if (!location.hash) location.hash = '#/out';
 render();
 </script>
