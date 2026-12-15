@@ -2336,6 +2336,211 @@ body.v4 .dpane .invpanel table.sub td{font-size:16px;}
 }
 @media (max-width:699px){ body.v4 .seccol div[style*="border:1px solid var(--ink)"] span[style*="font-size:22px"]{font-size:40px !important;} }
 /* ---- Report / Emissions Inventory, expanded (Part C, 10 December 2026; sketch 393:25131) ---- */
+/* ---- [Final design] 16 December 2026: Page header, section statement, buttons M and S, links, cards, List progress, the dark figures card. Values from the Figma page "Final screens and components 1508". */
+body.v4 .ph{display:flex; flex-direction:column; gap:24px; padding-bottom:32px; margin:0 0 24px; align-items:stretch;}
+body.v4 .ph-ctx{display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:44px;}
+body.v4 .ph-eye{font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251;}
+body.v4 .ph-util{display:flex; align-items:center; gap:24px; margin-left:auto;}
+body.v4 .ph-body{display:flex; align-items:flex-end; gap:32px;}
+body.v4 .ph-text{flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:24px;}
+body.v4 .dpane .content .ph h1{font:400 128px/.9 var(--serif); letter-spacing:-.03em; margin:0; color:#1B1B1B; white-space:normal; height:auto;}
+body.v4 .dpane .content .ph .ph-desc{font:500 24px/1.4 var(--sans); letter-spacing:-.01em; color:#1B1B1B; margin:0; max-width:800px;}
+body.v4 .ph-status{display:flex; align-items:center; gap:8px; flex-wrap:wrap; font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .ph-act{display:flex; gap:8px; flex-wrap:wrap;}
+body.v4 .ph-fig{flex:none; display:flex; flex-direction:column; align-items:flex-end; gap:8px; text-align:right;}
+body.v4 .ph-fig .n{display:flex; align-items:baseline; gap:8px;} body.v4 .ph-fig .n b{font:500 52px/1.05 var(--sans); letter-spacing:-.02em; color:#1B1B1B;} body.v4 .ph-fig .n em{font:400 12px/1.3 var(--mono); font-style:normal; letter-spacing:.06em; color:#525251;}
+body.v4 .ph-fig .c{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .st{display:flex; flex-direction:column; gap:8px; margin:0 0 24px;}
+body.v4 .st-row{display:flex; align-items:flex-end; justify-content:space-between; gap:32px;}
+body.v4 .dpane .content .st h2{font:400 72px/1 var(--serif) !important; letter-spacing:-.01em; margin:0; color:#1B1B1B;}
+body.v4 .dpane .content .st .st-desc{font:500 18px/1.3 var(--sans); color:#1B1B1B; margin:0; max-width:800px;}
+body.v4 .fbtn{box-sizing:border-box; display:inline-flex; align-items:center; gap:12px; height:44px; padding:0 24px; border-radius:9999px; border:1px solid #1B1B1B; background:none; color:#1B1B1B; font:500 16px/1.5 var(--sans); cursor:pointer; text-decoration:none; white-space:nowrap;}
+body.v4 .fbtn.pri{background:#1B1B1B; color:#fff;} body.v4 .fbtn.pri:hover{background:#37393B;}
+body.v4 .fbtn.act{background:#FFE50E; border-color:#FFE50E; color:#1B1B1B;} body.v4 .fbtn.act:hover{background:#F2D900; border-color:#F2D900;}
+body.v4 .fbtn.sec:hover{background:#1B1B1B; color:#F7F5F2;}
+body.v4 .fbtn.s{height:36px; padding:0 16px; gap:8px; font-size:14px;}
+body.v4 .fbtn:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .flink{font:400 14px/1.45 var(--sans); color:#1B1B1B; text-decoration:none; cursor:pointer; white-space:nowrap;}
+body.v4 .flink.arr:hover{text-decoration:underline; text-underline-offset:3px;}
+body.v4 .flink.inv{color:#F7F5F2; text-decoration:underline; text-decoration-color:#FFE50E; text-decoration-thickness:2px; text-underline-offset:4px;}
+body.v4 .fcard{background:#fff; border:1px solid #DCDAD7; border-radius:14px; padding:24px 32px; display:flex; flex-direction:column;}
+body.v4 .fc-eye{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#525251;}
+body.v4 .dpane .content.rov{padding:80px max(80px, calc((100% - 1248px)/2)) 0; display:block;}
+body.v4 .rov .ph{margin-bottom:32px;}
+body.v4 .rov-cols{display:grid; grid-template-columns:minmax(0,752fr) minmax(0,472fr); gap:24px; align-items:start;}
+body.v4 .rov-col{display:flex; flex-direction:column; gap:24px; min-width:0;} body.v4 .rov-col .st{margin:0;}
+body.v4 .fcard.lp{padding:16px 32px;}
+body.v4 .lp-i{display:flex; flex-direction:column; gap:8px; padding:24px 0; border-bottom:1px solid #DCDAD7;} body.v4 .lp-i:last-child{border-bottom:0;}
+body.v4 .lp-i.go{cursor:pointer;} body.v4 .lp-i.go:hover .nm{text-decoration:underline; text-underline-offset:3px;} body.v4 .lp-i:focus-visible{outline:2px solid #006DFF; outline-offset:4px; border-radius:4px;}
+body.v4 .lp-h{display:flex; align-items:center; gap:12px;} body.v4 .lp-h .dq-si{margin-right:4px;}
+body.v4 .lp-h .nm{font:500 16px/1.5 var(--sans); color:#1B1B1B;}
+body.v4 .lp-b{display:flex; flex-direction:column; gap:8px; padding-left:36px;}
+body.v4 .lp-track{height:4px; border-radius:2px; background:#DCDAD7; margin-top:4px; overflow:hidden;} body.v4 .lp-track i{display:block; height:100%; border-radius:2px; background:var(--dq-data);}
+body.v4 .lp-m{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .dq-tag.outline{border:1px solid #1B1B1B; padding:3px 7px;}
+body.v4 .fdark{background:#1B1B1B; border-radius:14px; padding:32px; display:flex; flex-direction:column; color:#F7F5F2;}
+body.v4 .fdark .kf{display:flex; flex-direction:column; gap:8px; padding:24px 0; border-bottom:1px solid rgba(247,245,242,.16);} body.v4 .fdark .kf:first-child{padding-top:0;} body.v4 .fdark .kf:last-child{border-bottom:0; padding-bottom:0;}
+body.v4 .fdark .lb, body.v4 .fdark .cp{font:400 14px/1.45 var(--sans); color:#A5A3A1;}
+body.v4 .fdark .fg{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;} body.v4 .fdark .fg b{font:500 52px/1.05 var(--sans); letter-spacing:-.02em; color:#F7F5F2;} body.v4 .fdark .fg b.sf{font:400 72px/1 var(--serif); letter-spacing:-.01em;}
+body.v4 .fdark .fg em{font:400 12px/1.3 var(--mono); font-style:normal; letter-spacing:.06em; color:#A5A3A1;}
+body.v4 .fdark .kf.mon{gap:16px;} body.v4 .fdark .kf.mon .h{font:500 16px/1.5 var(--sans); color:#F7F5F2;} body.v4 .fdark .rw{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+body.v4 .fcard.miss{padding:24px 32px 8px; gap:0;} body.v4 .fcard.miss .fc-eye{margin-bottom:20px;}
+body.v4 .fcard.miss .ms{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid #DCDAD7; font:400 14px/1.45 var(--sans); color:#1B1B1B;} body.v4 .fcard.miss .ms:last-child{border-bottom:0;} body.v4 .fcard.miss .g{color:#525251;}
+body.v4 .dpane .content .ph h1{font:400 128px/.9 var(--serif) !important;}
+body.v4 .fdark .cp{white-space:normal;}
+body.v4 .dpane .content.sec .card.fcard.cpf{padding:32px; gap:0; margin:0 0 56px; box-shadow:none;}
+body.v4 .dpane .content.sec .seccol > .st{margin-top:0;}
+body.v4 .cpf .pfgrid{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:32px 48px;}
+body.v4 .cpf .pf.wide2{grid-column:1 / -1;}
+body.v4 .pf.fd{display:flex; flex-direction:column; gap:8px; min-width:0;}
+body.v4 .pf.fd .plab{display:flex; align-items:center; gap:8px; min-height:21px;}
+body.v4 .pf.fd .plabel{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .pf.fd .pchip{border-radius:4px; color:#1B1B1B; background:none;} body.v4 .pf.fd .pchip.dashed{border:1px dashed #1B1B1B;} body.v4 .pf.fd .pchip.outline{border:1px solid #1B1B1B;}
+body.v4 .dpane .pf.fd .pval{display:flex; align-items:baseline; gap:10px; border-bottom:1px solid #DCDAD7; padding-bottom:8px;}
+body.v4 .dpane .pf.fd .pval > .val{font:400 16px/1.5 var(--sans); color:#1B1B1B; border-bottom:0 !important; padding:0; display:inline; width:auto; text-decoration:none; background:none;}
+body.v4 .pf.fd .sfx{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .pf.fd .pmeta{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .pf.fd:not(.lock) .pval:hover{border-bottom-color:#1B1B1B;} body.v4 .pf.fd .pval:focus-within{border-bottom-color:#006DFF; box-shadow:0 1px 0 #006DFF;}
+@media (max-width:699px){ body.v4 .cpf .pfgrid{grid-template-columns:1fr; gap:24px;} body.v4 .dpane .content .ph h1{font-size:clamp(44px, 14vw, 72px) !important; line-height:.95 !important;} body.v4 .dpane .content.sec .card.fcard.cpf{padding:20px;} }
+@media (min-width:700px) and (max-width:1099px){ body.v4 .dpane .content .ph h1{font-size:clamp(64px, 10.5vw, 128px) !important;} }
+body.v4 .ph-act .importcta{box-sizing:border-box; display:inline-flex; align-items:center; gap:12px; height:44px; padding:0 24px; border-radius:9999px; border:1px solid #1B1B1B; background:#1B1B1B; color:#fff; font:500 16px/1.5 var(--sans); cursor:pointer; align-self:auto;}
+body.v4 .ph-act .importcta:hover{background:#37393B;}
+body.v4 .pf.fd.lock .pval{border-bottom:0; padding-bottom:0;}
+body.v4 .qx-sth{margin-top:56px;} body.v4 .qx-sth .st{margin-bottom:8px;}
+body.v4 .invbar .l1 > .dq-si{flex:none; margin-right:4px;} body.v4 .invbar .l1 .nm .tr{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+body.v4 .dq-div{display:block; padding:24px 0 0; font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251;}
+body.v4 .dq-btn{display:inline-flex; align-items:center; gap:8px;}
+body.v4 .qx-saving.fnote{border:1px solid #DCDAD7; border-radius:8px; padding:12px 16px; gap:12px; font:400 14px/1.45 var(--sans); color:#525251; margin:0 0 8px;}
+body.v4 .cx-actsec{margin-top:56px; display:flex; flex-direction:column;} body.v4 .cx-actsec .st{margin-bottom:8px;}
+body.v4 .dpane .content.sec .cx-src{font:400 14px/1.45 var(--sans); color:#525251; margin:0 0 16px; max-width:none;}
+body.v4 .ac-list{display:flex; flex-direction:column; gap:8px;}
+body.v4 .ac{background:#fff; border:1px solid #DCDAD7; border-radius:14px;} body.v4 .ac.on{border-color:#006DFF; box-shadow:0 0 0 1px #006DFF;}
+body.v4 .ac-h{all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:12px; padding:16px 24px; min-height:64px; cursor:pointer; border-radius:14px;}
+body.v4 .ac-h:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .ac-h b{font:500 16px/1.5 var(--sans); color:#1B1B1B; margin-left:4px;} body.v4 .ac-h .sp{flex:1;}
+body.v4 .ac-h .lk{flex:none; width:128px; text-align:right; font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .ac-h .cv{flex:none; transition:transform .15s;} body.v4 .ac.on .ac-h .cv{transform:rotate(180deg);}
+body.v4 .ac-b{border-top:1px solid #DCDAD7; padding:24px;}
+body.v4 .ac-b .qx-box.cx-box{background:none; padding:0; border:0;} body.v4 .ac-b .cx-box .cx-white{padding:0;}
+body.v4 .cx-all{display:block; margin-top:16px;}
+body.v4 .fdark.wys{margin-top:56px; gap:16px; padding:32px;}
+body.v4 .fdark.wys .wh{display:flex; align-items:baseline; gap:24px; flex-wrap:wrap;} body.v4 .fdark.wys .e{font:400 12px/1.3 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:#FFE50E;} body.v4 .fdark.wys .m{font:400 14px/1.45 var(--sans); color:#A5A3A1;}
+body.v4 .fdark.wys .wc{display:grid; grid-template-columns:1fr 1fr; gap:24px 48px;}
+body.v4 .dpane .content.sec .fdark.wys p{font:500 18px/1.3 var(--sans); color:#F7F5F2; margin:0 0 12px; max-width:none;}
+body.v4 .fdark.wys .wl{all:unset; font:400 14px/1.45 var(--sans); color:#F7F5F2; cursor:pointer;} body.v4 .fdark.wys button.wl:hover{text-decoration:underline; text-underline-offset:3px;} body.v4 .fdark.wys button.wl:focus-visible{outline:2px solid #FFE50E; outline-offset:2px;}
+body.v4 .cx-f{grid-template-columns:232px minmax(0, 1fr); border-bottom-color:#DCDAD7;}
+@media (max-width:699px){ body.v4 .ac-h{flex-wrap:wrap; padding:14px 16px;} body.v4 .ac-h .sp{display:none;} body.v4 .ac-h .lk{width:auto; flex:1 1 100%; text-align:left; padding-left:36px;} body.v4 .ac-h b{flex:1 1 60%;} body.v4 .ac-b{padding:16px;} body.v4 .fdark.wys .wc{grid-template-columns:1fr;} body.v4 .cx-f{grid-template-columns:1fr;} }
+/* Inventory, 16 December 2026: the context line, statements and descriptions as the final frames draw them (472:69259, 472:69624, 472:69681) */
+body.v4 .dpane .st h2{font:400 72px/1 var(--serif) !important; letter-spacing:-.01em; margin:0; color:#1B1B1B;}
+body.v4[data-app="inventory"] .kick, body.v4[data-app="report"] .kick{font:400 10px/1.3 var(--mono); letter-spacing:.03em; color:#525251;}
+body.v4[data-app="inventory"] .kick::before, body.v4[data-app="report"] .kick::before{content:none;}
+body.v4 .ivcrumb .bc, body.v4 .ivcrumb .bc button{font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251;}
+body.v4 .ivov > div:first-of-type > .kick{display:none;}
+body.v4 .ivmain .meta{font:500 24px/1.4 var(--sans); letter-spacing:-.01em; color:#1B1B1B;}
+body.v4 .ivhome .sub{font:500 24px/1.4 var(--sans); letter-spacing:-.01em;}
+body.v4 .dpane .ivtitle .ph-desc{font:500 24px/1.4 var(--sans); letter-spacing:-.01em; color:#1B1B1B; margin:0; max-width:800px;}
+body.v4 .ivtitle .r b em{font:400 12px/1.3 var(--mono); font-style:normal; letter-spacing:.06em; color:#525251; margin-left:8px;}
+body.v4 .ivhome-st{margin-top:56px;} body.v4 .ivhome-st .st{margin:0;}
+body.v4 .ivhome .grp .hd > div > b{font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251;}
+@media (min-width:1100px){ body.v4 .ivsec > h2{font:400 72px/1 var(--serif); letter-spacing:-.01em;} }
+@media (max-width:1099px){ body.v4 .dpane .st h2{font-size:56px !important;} }
+@media (max-width:699px){ body.v4 .dpane .st h2{font-size:40px !important;} body.v4 .ivmain .meta, body.v4 .ivhome .sub, body.v4 .dpane .ivtitle .ph-desc{font-size:18px;} }
+/* City home and the front page, 16 December 2026 (472:70507, 472:70186): the context line above the title, the second line in italics, the yellow action, the dashed tag on the tool ground */
+body.v4 .dmain > .hero.fhero .ph-eye{color:#fff;}
+body.v4 .dmain > .hero.fhero h1 em, body.v4 .lo .half.l h1 em{font-style:italic;}
+body.v4 .dmain > .hero.fhero .chip{background:none; color:#fff; border:1px dashed #fff; border-radius:4px; padding:3px 7px;}
+body.v4 .dmain > .hero.fhero .heroMeta{font-size:14px;}
+body.v4 .dmain > .hero.fhero .btn.cta{background:#FFE50E; color:#1B1B1B; display:inline-flex; align-items:center; gap:12px;}
+body.v4 .dmain > .hero.fhero .btn.cta:hover{background:#F2D900;}
+body.v4 .ivov .kick:first-child{display:none;}
+body.v4 .invbar .l1 .tr .dq-si.m{display:none;}
+@media (max-width:699px){ body.v4 .invbar .l1 > .dq-si{display:none;} } /* on a phone the bar's status icon is left out: the tag beside the title carries what is missing */
+body.v4 .fcard.src{gap:12px;} body.v4 .dpane .content .fcard.src p{font:400 16px/1.5 var(--sans); color:#1B1B1B; margin:0; max-width:none;}
+body.v4 .ph .yearrow{display:inline-flex; gap:4px; padding:4px; background:#fff; border:1px solid #DCDAD7; border-radius:9999px; margin:0;}
+body.v4 .ph .yearrow .yearpill{height:auto; padding:8px 16px; border-radius:9999px; font:500 16px/1.5 var(--sans); color:#1B1B1B; background:none; border:0;}
+body.v4 .ph .yearrow .yearpill.cur{background:var(--dq-acc); color:var(--dq-on);}
+@media (max-width:1099px){ body.v4 .rov-cols{grid-template-columns:1fr; gap:48px;} body.v4 .dpane .content .st h2{font-size:56px !important;} }
+@media (max-width:699px){
+  body.v4 .dpane .content.rov{padding:32px 20px 0;} body.v4 .ph{gap:16px;} body.v4 .ph-body{flex-direction:column; align-items:flex-start; gap:24px;} body.v4 .ph-fig{align-items:flex-start; text-align:left;}
+  body.v4 .dpane .content .ph h1{font-size:clamp(44px, 14vw, 72px); line-height:.95;} body.v4 .dpane .content .ph .ph-desc{font-size:18px;} body.v4 .dpane .content .st h2{font-size:40px !important;} body.v4 .st-row{flex-direction:column; align-items:flex-start; gap:16px;}
+  body.v4 .ph-ctx{flex-wrap:wrap; min-height:0;} body.v4 .fcard{padding:20px;} body.v4 .fcard.lp{padding:8px 20px;} body.v4 .fdark{padding:24px 20px;} body.v4 .fdark .fg b{font-size:40px;} body.v4 .fdark .fg b.sf{font-size:48px;}
+}
+/* ---- [Questions] Daniel's finalised components, 15 December 2026: Plan section card, Question, Tag, Status icon, Dropdown, Input, Button Secondary S, Link. Colours as his tokens give them. */
+/* the status icons take the app's colour: Daniel's Status icon is bound to the Tool Theme tokens surface/tool/accent (Complete), content/on-tool-accent/primary (the check) and data/accent (In progress).
+   Values per app as the Figma variables give them (read 15 December 2026). The open card's line and the focus line are line/border/active and field/border-focus: azure in every app. */
+body.v4{--dq-acc:#006DFF; --dq-data:#006DFF; --dq-on:#fff;}
+body.v4[data-app="report"]{--dq-acc:#1C3567; --dq-data:#627396;}
+body.v4[data-app="inventory"]{--dq-acc:#0076A1; --dq-data:#0076A1;}
+body.v4[data-app="plan"]{--dq-acc:#037338; --dq-data:#038842;}
+body.v4[data-app="risk"]{--dq-acc:#9C4B00; --dq-data:#D66700;}
+body.v4[data-app="monitor"]{--dq-acc:#75A300; --dq-data:#648C00; --dq-on:#1B1B1B;}
+body.v4[data-app="knowledge"]{--dq-acc:#8140BD; --dq-data:#964BDD;}
+body.v4 .dq-fold{align-items:center; padding:16px 0; flex-wrap:wrap;} body.v4 .dq-fold .dq-si{margin-top:0;}
+body.v4 .dq-fold b{font:500 16px/1.4 var(--sans); color:#1B1B1B;}
+body.v4 .dq-fold .ans{flex:1 1 240px; min-width:0; font:400 14px/1.45 var(--sans); color:#525251; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+@media (max-width:699px){ body.v4 .dq-fold .ans{white-space:normal; flex-basis:100%; padding-left:32px;} }
+body.v4 .dq-card{background:#fff; border:1px solid #DCDAD7; border-radius:14px; margin:0;}
+body.v4 .dq-card.open{border-color:#006DFF; box-shadow:0 0 0 1px #006DFF;}
+body.v4 .dq-head{all:unset; box-sizing:border-box; width:100%; display:flex; align-items:center; gap:16px; padding:32px; cursor:pointer; border-radius:14px;}
+body.v4 .dq-head:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .dq-si{flex:none; display:block;}
+body.v4 .dq-head .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:4px;}
+body.v4 .dq-head .tr{display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+body.v4 .dq-head .ti{font:500 24px/1.4 var(--sans); letter-spacing:-.01em; color:#1B1B1B;}
+body.v4 .dq-head .me{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .dq-head .fg{flex:none; display:flex; align-items:baseline; gap:8px;}
+body.v4 .dq-head .fg b{font:500 24px/1.4 var(--sans); letter-spacing:-.01em; color:#1B1B1B;}
+body.v4 .dq-head .fg .un{font:400 12px/1.3 var(--mono); letter-spacing:.06em; color:#525251;}
+body.v4 .dq-head .cv{flex:none; transition:transform .15s;} body.v4 .dq-card.open .dq-head .cv{transform:rotate(180deg);}
+body.v4 .dq-tag{display:inline-flex; align-items:center; gap:4px; box-sizing:border-box; padding:4px 8px; border-radius:4px; font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#1B1B1B; white-space:nowrap;}
+body.v4 .dq-tag.solid{background:#1B1B1B; color:#F7F5F2;}
+body.v4 .dq-tag.dashed{border:1px dashed #1B1B1B; padding:3px 7px;}
+body.v4 .dq-tag.subtle{background:#DCDAD7;}
+body.v4 .dq-tag.attention{padding-left:0;} body.v4 .dq-tag.attention i{width:8px; height:8px; box-sizing:border-box; border-radius:50%; background:#FFE50E; border:1px solid #1B1B1B;}
+body.v4 .dq-body{border-top:1px solid #DCDAD7; padding:24px 32px 32px; display:flex; flex-direction:column;}
+body.v4 .dpane .content.sec .dq-intro{font:400 16px/1.5 var(--sans); color:#525251; margin:0 0 8px; max-width:820px;}
+body.v4 .dq-body .qx-reward{margin-bottom:8px;}
+body.v4 .dq-q{display:flex; align-items:flex-start; gap:16px; padding:24px 0; border-bottom:1px solid #DCDAD7;}
+body.v4 .dq-q .dq-si{margin-top:1px;}
+body.v4 .dq-q .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0);}
+body.v4 .dq-b{flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px;}
+body.v4 .dpane .content.sec .dq-t{font:500 18px/1.3 var(--sans); color:#1B1B1B; margin:0; max-width:none;}
+body.v4 .dq-h{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .dq-a{display:flex; align-items:center; gap:8px; padding-top:4px; max-width:100%;}
+body.v4 .dq-a.w500{width:500px;}
+body.v4 .dq-in{box-sizing:border-box; width:100%; height:48px; min-height:48px; padding:11px 16px; border:1px solid #DCDAD7; border-radius:8px; background:#fff; font:400 16px/24px var(--sans); color:#1B1B1B; resize:none; display:block; overflow-y:auto;}
+body.v4 .dq-in::placeholder{color:#525251; opacity:1;}
+body.v4 .dq-in:hover:not(:disabled){border-color:#1B1B1B;}
+body.v4 .dq-in:focus, body.v4 .dq-in:focus-visible{outline:none; border-color:#006DFF; box-shadow:inset 0 0 0 1px #006DFF;}
+body.v4 .dq-in:disabled{background:#F7F5F2; color:#525251;}
+body.v4 .dq-nums{width:100%; gap:24px; align-items:flex-start;}
+body.v4 .dq-num{flex:1; min-width:0; display:flex; flex-direction:column; gap:8px;}
+body.v4 .dq-num .lb{font:500 14px/1.45 var(--sans); color:#1B1B1B;}
+body.v4 .dq-num .rw{display:flex; align-items:center; gap:12px;}
+body.v4 .dq-num em{flex:none; font:400 12px/1.3 var(--mono); font-style:normal; letter-spacing:.06em; color:#525251;}
+body.v4 .dq-btn{box-sizing:border-box; height:36px; padding:0 16px; border:1px solid #1B1B1B; border-radius:9999px; background:none; font:500 14px/1 var(--sans); color:#1B1B1B; cursor:pointer;}
+body.v4 .dq-btn:hover:not(:disabled){background:#1B1B1B; color:#F7F5F2;} body.v4 .dq-btn:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .dq-file .fn{font:400 16px/1.5 var(--sans); color:#1B1B1B; overflow-wrap:anywhere;}
+body.v4 .dq-link{all:unset; cursor:pointer; font:400 14px/1.45 var(--sans); color:#525251; text-decoration:underline; text-underline-offset:3px;} body.v4 .dq-link:hover{color:#1B1B1B;} body.v4 .dq-link:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .dq-file .dq-link{margin-left:8px;}
+body.v4 .dq-note{padding-top:20px; font:400 14px/1.45 var(--sans); color:#525251;}
+/* Dropdown (461:38111): the Listbox's mechanics with Daniel's final look: light line, blue 2 px when open or in focus, a white menu with the chosen row on grey and a check */
+body.v4 .lbx.dd .lbx-t{border-color:#DCDAD7; padding:0 16px; gap:8px; color:#1B1B1B;}
+body.v4 .lbx.dd .lbx-t:hover:not(:disabled){border-color:#1B1B1B;}
+body.v4 .lbx.dd.open .lbx-t, body.v4 .lbx.dd .lbx-t:focus-visible{border-color:#006DFF; outline:none; box-shadow:inset 0 0 0 1px #006DFF;}
+body.v4 .lbx.dd.empty .lbx-v{color:#525251;}
+body.v4 .lbx.dd .lbx-t{height:auto; min-height:48px; padding-top:11px; padding-bottom:11px;} body.v4 .lbx.dd .lbx-v{white-space:normal; overflow:visible; text-overflow:clip; text-align:left; line-height:24px;}
+body.v4 .lbx.dd .lbx-l{background:#fff; border:1px solid #DCDAD7; border-radius:14px; padding:4px; box-shadow:0 16px 32px -12px rgba(0,13,64,.25);}
+body.v4 .lbx.dd .lbx-o{color:#1B1B1B; padding:8px 12px; min-height:36px; height:auto; flex:none; box-sizing:border-box; font:400 14px/1.45 var(--sans); white-space:normal; display:flex; align-items:center; justify-content:space-between; gap:12px; border-radius:8px; text-align:left;}
+body.v4 .lbx.dd .lbx-o:hover, body.v4 .lbx.dd .lbx-o:focus{background:#EFEDEA;}
+body.v4 .lbx.dd .lbx-o[aria-selected="true"]{background:#DCDAD7;}
+body.v4 .lbx.dd .lbx-o[aria-selected="true"]::after{content:""; flex:none; width:10px; height:6px; margin:0 3px 3px; border-left:1.5px solid #1B1B1B; border-bottom:1.5px solid #1B1B1B; transform:rotate(-45deg);}
+body.v4 .lbx.dd .lbx-o:focus-visible{box-shadow:inset 0 0 0 1px #1B1B1B;}
+@media (max-width:699px){
+  body.v4 .dq-card{position:relative;} body.v4 .dq-head{padding:20px 48px 20px 20px; flex-wrap:wrap; align-items:flex-start; gap:12px;} body.v4 .dq-head .dq-si{margin-top:4px;} body.v4 .dq-head .tx{flex:1 1 0;} body.v4 .dq-head .ti{font-size:20px; line-height:1.3;} body.v4 .dq-head .fg{flex:1 1 100%; margin-left:32px;}
+  body.v4 .dq-head .cv{position:absolute; right:20px; top:26px;}
+  body.v4 .dq-body{padding:16px 20px 24px;} body.v4 .dq-q{gap:12px;} body.v4 .dq-a.w500{width:100%;} body.v4 .dq-nums{flex-direction:column; gap:16px;} body.v4 .dq-num{width:100%;}
+}
 body.v4 .qx-chip{display:inline-flex; align-items:center; height:26px; padding:0 10px; border-radius:8px; background:#0C0C0C; color:#fff; font:400 12px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; flex:none;}
 body.v4 .qx-chip.dash{background:none; color:var(--ink); border:1px dashed #5F5E5A;}
 body.v4 .qx-saving{display:flex; align-items:center; gap:16px; flex-wrap:wrap; font:400 16px/1.5 var(--sans); color:var(--ink);}
@@ -3182,7 +3387,7 @@ const ORGS = {
           invExtra: true /* Report / Emissions Inventory, expanded: for GCoM's cities (Michael, 10 December 2026) */ },
   c40:  { name: 'C40 Cities', short: 'C40', section: ['profile', 'inv', 'risk', 'cap', 'po', 'ge'],
           monitor: ['overview', 'actions', 'mitigation', 'adaptation'], /* Recognition shows GCoM's badges: not for a C40 city */
-          review: true, /* C40's content review of a plan product, outside the app (OEF's drawing of 14 December 2026): a third state In Review, a declaration with evidence at Ready to Report */
+          review: false, /* 15 December 2026, agreed with OEF 14 December and decided by Michael: the In Review state, the declaration with evidence and the reviewer's view are not kept. A C40 city has the same two states as every city (Draft, Ready to Report). At MVP the city downloads the inventory and sends it to C40 itself. The code of the flow (block "[Review]") stays in the file, switched off by this one value, until it is taken out in the consolidation. */
           /* wordings that name GCoM as the receiver, for a C40 city: [what the templates say, what a C40 city reads].
              Michael, 10 December 2026: "GCoM" becomes "C40" throughout. The footer's line about the service stays. */
           say: [['GCoM', 'C40'], ['GCoM signatory', 'C40 member city'],
@@ -3471,22 +3676,27 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
         <span class="eco">${ds ? 'for city climate teams'
           : '<button onclick="event.stopPropagation();go(\'#/home\')">part of Digital Service</button>'}</span></span>
     </div>
-    <div class="utils"><button class="waffle" aria-label="Digital Service apps" onclick="openMenu()">${SYMBOLS.grid}<span class="lbl">${ds ? 'Tools' : APP_NAME[key]}</span>${SYMBOLS.chevron}</button>
+    <div class="utils"><button class="waffle" aria-label="Digital Service apps" onclick="openMenu()">${SYMBOLS.grid}<span class="lbl">${ds ? 'Digital Service' : APP_NAME[key]}</span>${SYMBOLS.chevron}</button>
       <button class="dwho" type="button" tabindex="-1" aria-hidden="true" onclick="event.stopPropagation();${revOn() ? 'openMenu()' : "go('#/profile')"}">${revOn() ? CITY().reviewer.name + ', C40' : 'Elena Vidal'}</button><button class="avatar" aria-label="${revOn() ? CITY().reviewer.name + ', C40. Menu with Log out' : 'Your profile — Elena Vidal'}" onclick="${revOn() ? 'openMenu()' : "go('#/profile')"}">${revOn() ? CITY().reviewer.initials : CITY().user.initials}</button>
     </div>
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.0.8';
+const PROTO_VERSION = 'V4.0.9';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.0.9', d: '16 December 2026', items: [
+    'The pages follow the final design: a new page top with the title, a short description and the main button, and large headlines above each part of a page.',
+    'Report Overview is new: the sections as a list with their status, the key figures on a dark card, and what is still missing with links.',
+    'City Profile, Emissions Inventory and Climate Action Plan in Report are redrawn. The actions of the plan are now cards of their own.',
+    'The questions the inventory cannot answer are in a new card. An answered question folds to one line, and the next one moves up.',
+    'The Inventory app, City home and the front page have the new page top too.',
+    'A C40 city has the same two inventory states as every city: Draft and Ready to Report.',
+  ] },
   { v: 'V4.0.8', d: '14 December 2026', items: [
     'An inventory is now in Draft or Ready to Report. The old names were Working and Ready for Report.',
     'Puerto Sonrisa, the C40 city, has the Inventory app with its own figures, a map, a Summary for decision makers and public pages.',
-    'A C40 city can send its inventory for review. C40’s reviewer gets an email and can read and download the inventory, but cannot change it. The emails are shown on the screen. None is really sent.',
-    'In a C40 city an inventory becomes Ready to Report only when the city declares the review done and attaches C40’s confirmation.',
-    'A new scenario on the log-in shows what C40’s reviewer sees.',
     'Download in Inventory opens a window that says which file you get and what it is a copy of. No file is really made.' ] },
   { v: 'V4.0.7', d: '11 December 2026', items: [
     'Climate Action Plan in Report is rethought. It lists everything that came with the plan, every action included, and shows the few things the plan does not hold. Click a value to change it.',
@@ -3529,7 +3739,7 @@ function footer(tight, o = {}) {
       <div class="links"><span>Contact</span><span>Methodology</span><span>About</span></div>
     </div>
     <div class="row end">
-      <span class="cop">© 2026 Digital Service. All rights reserved. A service of Global Covenant of Mayors, supported by C40 Cities Climate Leadership Group.${o.version ? ` · Prototype ${PROTO_VERSION} · <a class="vlink" href="#/versions">What is new</a>` : ''}</span>
+      <span class="cop">© 2026 Digital Service. All rights reserved.<br>A service of Global Covenant of Mayors, supported by C40 Cities Climate Leadership Group.${o.version ? ` · Prototype ${PROTO_VERSION} · <a class="vlink" href="#/versions">What is new</a>` : ''}</span>
       <img src="${A.gcom}" width="151" height="51" alt="Global Covenant of Mayors for Climate &amp; Energy">
     </div>
   </footer>`;
@@ -3657,11 +3867,12 @@ const landFields = () => FIELDS.map(f => { const sym = FIELD_SYM[f.id]; return `
 views['#/home'] = () => {
   const d = D();
   return frame({ top: topBar(), hero: `
-  <section class="hero">
-    <h1>${ST.submitted ? 'Riverton’s 2027 report is in review' : d.hero}</h1>
+  <section class="hero fhero">
+    <span class="ph-eye">Your report 2027</span>
+    <h1>${ST.submitted ? 'Riverton’s 2027 report is <em>in review</em>' : d.hero.replace('2027 report', '<em>2027 report</em>')}</h1>
     <div class="heroMeta"><span class="chip">${ST.submitted ? 'IN REVIEW' : 'DRAFT'}</span>
       <span>${ST.submitted ? 'Submitted Friday 21 May 2027, 11:32 — you can still edit until it is approved' : d.heroMeta}</span></div>
-    <div><button class="btn cta" onclick="go('#/report')">${d.cta}</button></div>
+    <div><button class="btn cta" onclick="go('#/report')">${String(d.cta).replace(/\s*→\s*$/, '')} <span aria-hidden="true">→</span></button></div>
   </section>`, body: `
   ${d.hasData && !cityHas('monitor') ? '' : d.hasData ? `${homeMonitorWindow()} <!-- V3 phase 3: Your report 2027 so far → window into Monitor (Figma 438:4992); the badge card is gone (Michael 29.10: Recognition covers it) -->`
     : `<section class="lsec">
@@ -3701,75 +3912,45 @@ views['#/report'] = () => {
     ? 'Submitted Friday 21 May 2027, 11:32 — you can still edit until it is approved'
     : r ? 'Maria Keller updated Report 2027 — Friday 14 May, 16:40'
         : 'Nothing here yet — the report fills in as you go';
+  /* 16 December 2026: the page as Daniel's final frame "Report / Overview" (472:68809) draws it: Page header with the Period switch, two columns each under a statement,
+     the sections as List progress rows, the figures on a dark card, "Still missing" and "Where your data comes from" as cards. The content and its conditions are the build's. */
+  const stTag = x => x.st === 'done' ? dqTag('Complete', 'outline') : x.st === 'prog' ? dqTag('In progress', 'outline') : dqTag(x.route ? 'Not started' : 'Not in this prototype', 'dashed');
+  const cut = d.hasData ? fmt1(MR((1 - invTotal() / CITY().base.total) * 100)) : '';
   return frame({ top: topBar('Report'), tabs: stepBar('overview', 'down'), body: `
-  <!-- V2.1b §3: Report home aligned with the section pages — title block 55px, years right-aligned on the title row,
-       28px to the CTA (top edge 301 = same as the import CTA on City Profile).
-       V2.2 (22.09): the step bar now sits here too (Overview = first step), so the content starts 94px below it like on the section pages -->
-  <div class="content" style="padding-top:94px; padding-bottom:0; padding-left:max(80px, calc((100% - 1280px)/2)); padding-right:max(80px, calc((100% - 1280px)/2));">
-    <div class="titlerow">
-      <div class="titleblock"><span class="micro" style="font-size:14px; line-height:17px;">Your city</span><h1 style="font-size:28px; line-height:34px;">Riverton</h1></div>
-      <div class="yearrow">${years}</div>
-    </div>
-    <div style="display:flex; align-items:center; gap:16px; margin-top:4px;">
-      <button class="btn cta" onclick="go('#/sec/profile')">${d.hasData ? 'Continue report 2027' : 'Start report 2027'} →</button>
-      <span class="micro" style="font-size:13px;"><strong>Reporting deadline: 30 September 2027</strong> · your team shares one draft</span>
-    </div>
-    <div style="margin-top:4px;">
-      <h2 style="font-size:24px; font-weight:700;">Report 2027 <span style="color:var(--grey);">(${ST.submitted ? 'In review' : 'Draft'})</span></h2>
-      <span class="micro" style="font-size:14px; display:block; margin-top:6px;">${statusLine}</span>
-    </div>
-    <div style="display:grid; grid-template-columns:1.5fr 1fr; gap:24px; align-items:start; margin-top:-8px;">
-      <div class="card" style="gap:22px;">
-        <div><h3>Report sections</h3><span class="micro" style="font-size:13px;">${doneCount()} of ${secList().length} complete</span></div>
-        <div style="display:flex; flex-direction:column; gap:22px;">
-        ${secList().map(s => `
-          <div class="secrow nodiv" ${s.route ? `onclick="go('${s.route}')" style="cursor:pointer;"` : ''}>
-            <div class="l1"><span class="nm">${s.nm}${s.route ? ' <span style="color:var(--grey);font-weight:400;">›</span>' : ''}</span>
-              <span class="st ${s.st==='todo'?'todo':''}">${s.st==='done'?'✓ Complete':s.st==='prog'?'In progress':'Not started'}</span></div>
-            <div class="track"><i style="width:${s.pct*100}%"></i></div>
-            <span class="micro">${s.meta}</span>${s.id === 'inv' ? repNewerRow() : ''}
+  <div class="content rov">
+    ${phHead({ ctx: REP_CTX(), util: `<div class="yearrow">${years}</div>`, title: `Riverton report 2027`, desc: 'Reporting deadline: 30 September 2027. Your team shares one draft.',
+      tag: ST.submitted ? 'In review' : 'Draft', tagStyle: ST.submitted ? 'outline' : 'dashed', status: statusLine.replace(' — ', ', ').replace(' — ', '. '),
+      action: `<button class="fbtn pri" onclick="go('#/sec/profile')">${d.hasData ? 'Continue report 2027' : 'Start report 2027'} <span aria-hidden="true">→</span></button>` })}
+    <div class="rov-cols">
+      <div class="rov-col">
+        ${stHead('Report sections', `${doneCount()} of ${secList().length} sections complete`)}
+        <div class="fcard lp">
+        ${secList().map(x => `
+          <div class="lp-i${x.route ? ' go' : ''}" ${x.route ? `onclick="go('${x.route}')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')go('${x.route}')"` : ''}>
+            <div class="lp-h">${DQ_ICON[x.st === 'done' ? 'done' : x.st === 'prog' ? 'part' : 'none']}<span class="nm">${x.nm}</span>${stTag(x)}</div>
+            <div class="lp-b">${x.st === 'prog' ? `<div class="lp-track"><i style="width:${x.pct * 100}%"></i></div>` : ''}<span class="lp-m">${x.meta}</span>${x.id === 'inv' ? repNewerRow() : ''}</div>
           </div>`).join('')}
         </div>
-        <div style="display:flex; justify-content:flex-end;">
-          <button class="btn2" onclick="go('#/review')">Review &amp; Submit →</button>
-        </div>
       </div>
-      <div style="display:flex; flex-direction:column; gap:16px;">
-        <div class="card"><h3>From your report so far</h3>
-          ${d.hasData ? `
-          <div>
-            <div class="insight"><span class="big num">${fmt(invTotal())} <span style="font-size:13px;font-weight:400;">tCO₂e</span></span>
-              <span class="micro">Total emissions 2026 · ${pc(invTotal())} tCO₂e per capita</span>
-              <span class="micro">${invSrc().line}</span></div>
-            <div class="insight"><span class="big num">−${fmt1(MR((1 - invTotal() / CITY().base.total) * 100))}%</span>
-              <span class="micro">vs. 2019 baseline (1.690.000 tCO₂e)</span>
-              <span class="micro">City Profile · Emissions Inventory</span></div>
-            <div class="insight"><span class="big">River flooding</span>
-              <span class="micro">Highest probability hazard · riverside districts most affected</span>
-              <span class="micro">Risk Assessment · completed by Maria Keller</span></div>
-          </div>${D().mon && cityHas('monitor') ? `
-          <div class="monbox"><span class="h">See what your report adds up to</span>
-            <span class="t">Monitor draws the report as it stands today: emissions, actions, adaptation and recognition.</span>
-            <div class="rw"><button class="mb" onclick="go('#/monitor')">Open in Monitor →</button>
-              ${cityHas('summary') ? `<a class="ml" href="#/monitor/council-report" target="_blank" onclick="return monCouncil(this)">${MON_FILE}<span>Summary for decision makers</span></a>` : ''}</div></div>` : '' /* V3.4.9 §17.3: there when Monitor has a report to draw */}`
-          : `<span class="micro" style="font-size:13px;">Insights appear here as your report fills in.</span>`}
+      <div class="rov-col">
+        ${stHead('From your report so far', d.hasData ? `−${cut}% since ${CITY().base.year || 2019}` : 'Nothing yet')}
+        ${d.hasData ? `<div class="fdark">
+          <div class="kf"><span class="lb">Total emissions 2026</span><span class="fg"><b class="num">${fmt(invTotal())}</b><em>tCO₂e</em></span><span class="cp">${pc(invTotal())} tCO₂e per capita · ${invSrc().line}</span></div>
+          <div class="kf"><span class="lb">Against the 2019 baseline</span><span class="fg"><b class="num">−${cut}%</b></span><span class="cp">1.690.000 tCO₂e in 2019 · City Profile · Emissions Inventory</span></div>
+          <div class="kf"><span class="lb">Highest probability hazard</span><span class="fg"><b class="sf">River flooding</b></span><span class="cp">Riverside districts most affected · Risk Assessment · completed by Maria Keller</span></div>
+          ${D().mon && cityHas('monitor') ? `<div class="kf mon"><span class="h">See what your report adds up to</span>
+            <span class="cp">Monitor draws the report as it stands today: emissions, actions, adaptation and recognition.</span>
+            <div class="rw"><button class="fbtn act s" onclick="go('#/monitor')">Open in Monitor <span aria-hidden="true">→</span></button>
+              ${cityHas('summary') ? `<a class="flink inv" href="#/monitor/council-report" target="_blank" onclick="return monCouncil(this)">Summary for decision makers</a>` : ''}</div></div>` : ''}
+        </div>` : `<div class="fcard"><span class="lp-m">Insights appear here as your report fills in.</span></div>`}
+        <div class="fcard miss"><span class="fc-eye">Still missing</span>
+          ${(d.hasData ? [['Bring in your climate action plan', 'Import from Plan', '#/sec/cap'], ['Progress &amp; Outcomes', 'After actions', '#/sec/progress']].concat(orgHas('section', 'ge') ? [['Governance &amp; Equity', '5 questions', '']] : [])
+            : [['Everything, and that is fine', 'Start anywhere', '#/sec/profile'], ['City Profile is the quickest win', '2 minutes', '#/sec/profile']])
+            .map(m => `<div class="ms"><span>${m[0]}</span>${m[2] ? `<a class="flink arr" href="${m[2]}">${m[1]} <span aria-hidden="true">→</span></a>` : `<span class="g">${m[1]}</span>`}</div>`).join('')}
         </div>
-        <div class="card"><h3>Still missing</h3>
-          <ul class="missing">
-            ${d.hasData ? `
-            <li>Bring in your climate action plan <span>import from Plan</span></li>
-            <li>Progress &amp; Outcomes <span>after actions</span></li>
-${orgHas('section', 'ge') ? `
-            <li>Governance &amp; Equity <span>5 questions</span></li>` : ''}`
-            : `<li>Everything — and that’s fine <span>start anywhere</span></li>
-               <li>City Profile is the quickest win <span>2 minutes</span></li>`}
-          </ul>
-        </div>
-        <div class="card" style="gap:12px;"><h3>Where your data comes from</h3>
-          ${d.hasData
-            ? `<span style="font-size:13px;">38 fields imported from Inventory · 14 completed by Maria Keller · 1 edited by you · 4 entered by you</span>`
-            : `<span style="font-size:13px; color:var(--grey);">Nothing imported yet.</span>`}
-          <span class="micro" style="font-size:12px;">Every imported value keeps its source, version and date — see it on the field.</span>
+        <div class="fcard src"><span class="fc-eye">Where your data comes from</span>
+          <p>${d.hasData ? '38 fields imported from Inventory · 14 completed by Maria Keller · 1 edited by you · 4 entered by you' : 'Nothing imported yet.'}</p>
+          <span class="lp-m">Every imported value keeps its source, version and date. See it on the field.</span>
         </div>
       </div>
     </div>
@@ -3820,7 +4001,7 @@ views['#/out'] = () => `
     <section class="lotwo">
      <div class="half l">
       <span class="k">FOR CITY CLIMATE TEAMS</span>
-      <h1>Easy to use,<br>easy to trust</h1>
+      <h1>Easy to use,<br><em>easy to trust</em></h1>
       <p class="losub">Digital Service allows city climate teams to collaborate on climate action and report directly from their work. Six focused apps, one guided path, so working with and reporting on your city’s climate action is easy to do and easy to trust.</p>
       <div class="act"><button class="btn cta" onclick="LOGIN_NEXT=null;go('#/login')">Sign in</button></div>
      </div>
@@ -3877,12 +4058,26 @@ const stLabel = s => s.label ? s.label : s.st === 'done' ? 'Complete' : s.st ===
 const NOT_IN_PROTO = 'Not part of this prototype';
 /* the header of a Report section as Daniel draws it (frame 335:35045): the status as a chip above the title, the title alone,
    the intro at most 930 wide, and the section's action at the right, in line with the foot of the intro (Part A, 10 December 2026) */
+/* ================================================================== [Final design] Daniel's final screens and components (Figma page "Final screens and components 1508", read 16 December 2026).
+   Page header (472:54005): Size=Page = context line (mono 10) with utilities at the right, title serif 128/90%, description Medium 24/140%, a status line (Tag + text 14), the action under it, and an optional figure at the right.
+   Size=Section = context line + a statement in serif 72/100% (+ description Medium 18). Both are written by phHead() and stHead(). */
+function phHead(o) {
+  return `<div class="ph${o.cls ? ' ' + o.cls : ''}">
+      <div class="ph-ctx"><span class="ph-eye">${o.ctx || ''}</span>${o.util ? `<div class="ph-util">${o.util}</div>` : ''}</div>
+      <div class="ph-body"><div class="ph-text">
+        <h1>${o.title}</h1>
+        ${o.desc ? `<p class="ph-desc">${o.desc}</p>` : ''}
+        ${o.status ? `<div class="ph-status">${o.tag ? dqTag(o.tag, o.tagStyle || 'dashed') : ''}<span>${o.status}</span></div>` : ''}
+        ${o.action ? `<div class="ph-act">${o.action}</div>` : ''}
+      </div>${o.figure ? `<div class="ph-fig">${o.figure}</div>` : ''}</div>
+    </div>`;
+}
+const stHead = (ctx, title, desc, right) => `<div class="st"><span class="ph-eye">${ctx}</span><div class="st-row"><h2>${title}</h2>${right || ''}</div>${desc ? `<p class="st-desc">${desc}</p>` : ''}</div>`;
+const REP_CTX = () => 'Your report 2027';
 function secHead(title, intro, action) {
-  return `<div class="rhead">
-        <span class="rchip">${ST.submitted ? 'In review' : 'Draft'}</span>
-        <h1>${title}</h1>
-        <div class="rrow"><p class="sub">${intro}</p>${action || ''}</div>
-      </div>`;
+  return phHead({ ctx: REP_CTX(), title, desc: intro, tag: ST.submitted ? 'In review' : 'Draft', tagStyle: ST.submitted ? 'outline' : 'dashed',
+    status: ST.submitted ? 'Submitted Friday 21 May 2027, 11:32. You can still edit until it is approved.' : D().hasData ? 'Maria Keller updated Report 2027 on Friday 14 May, 16:40. Deadline 30 September 2027.' : 'Nothing here yet. The report fills in as you go.',
+    action: action || '' });
 }
 const unitH = v => String(v).replace(' tCO₂e', '<span class="un">tCO₂e</span>'); /* the unit small and mono beside a figure */
 function stepBar(cur, dir) {
@@ -3925,8 +4120,15 @@ function botNav(cur) {
 }
 
 
-function pfField(label, val, o = {}) {
+function pfField(label, val, o = {}) { return pfField0(label, val, o); }
+function pfField0(label, val, o = {}) {
   const chip = o.chip === null ? '' : (o.chip || 'PREFILLED');
+  /* 16 December 2026, Daniel's final City Profile (472:68887): the tag sits beside the label, the value stands on a line of the full width */
+  if (o.fd) return `<div class="pf fd ${o.wide ? 'wide2' : ''}">
+    <div class="plab"><span class="plabel">${label}</span>${chip ? `<span class="pchip dq-tag ${/PREFILLED/.test(chip) ? 'dashed' : 'outline'} ${/YOU/.test(chip) ? 'you' : ''}">${chip}</span>` : ''}</div>
+    <div class="pval"><span class="val" contenteditable="true" spellcheck="false" data-k="${o.k}">${val}</span>${o.suffix ? `<span class="sfx">${o.suffix.replace(/[()]/g, '')}</span>` : ''}</div>
+    ${o.meta ? `<span class="pmeta">${o.meta}</span>` : ''}
+  </div>`;
   return `<div class="pf ${o.wide ? 'wide2' : ''}">
     <span class="plabel">${label}${o.lock ? ' 🔒' : ''}</span>
     <div class="pval">
@@ -3946,11 +4148,13 @@ views['#/sec/profile'] = () => {
   const p = ST.prof, sv = k => p.state[k];
   const c = k => sv(k) ? sv(k).k : 'PREFILLED';
   const m = k => sv(k) ? sv(k).note : '';
+  const pfField = (l, v, o) => window.pfField0(l, v, Object.assign({ fd: true }, o));
   return frame({ top: topBar('Report'), tabs: stepBar('profile', 'down'), body: `
   <div class="content sec"><div class="seclayout">
     <div class="seccol">
-      ${secHead('City Profile', 'Your city’s basic information', `<button class="importcta" onclick="openOv('pub')">Import public data <span aria-hidden="true">→</span></button>`)}
-      <div class="card"><h3>Your city</h3>
+      ${secHead('City Profile', 'Your city’s basic information, prefilled from public data. Click directly on the value if you want to change it.', `<button class="fbtn pri importcta" onclick="openOv('pub')">Import public data <span aria-hidden="true">→</span></button>`)}
+      ${stHead('Your city', `${p.v.city}, ${p.v.country}. ${p.v.pop} inhabitants.`)}
+      <div class="card fcard cpf">
         <div class="pfgrid">
           ${pfField('City', p.v.city, { k: 'p:city', chip: c('city'), meta: m('city') })}
           ${pfField('Country', p.v.country, { k: 'p:country', chip: c('country'), meta: m('country') })}
@@ -3958,21 +4162,22 @@ views['#/sec/profile'] = () => {
           ${pfField('Population', p.v.pop, { k: 'p:pop', suffix: '(2026 estimate)', chip: c('pop'), meta: m('pop') })}
           ${pfField('Area', p.v.area, { k: 'p:area', chip: c('area'), meta: m('area') })}
         </div>
-        <span class="micro">Click a value to change it.</span>
       </div>
-      <div class="card"><h3>Boundary &amp; geography</h3>
+      ${stHead('Boundary &amp; geography', 'The same boundary as your inventory.')}
+      <div class="card fcard cpf">
         <div class="pfgrid">
           ${pfField('City boundary', p.v.boundary, { k: 'p:boundary', wide: true, chip: c('boundary'), meta: m('boundary') })}
           ${pfField('Geography', p.v.geo, { k: 'p:geo', wide: true, chip: c('geo'), meta: m('geo') })}
           ${p.flood ? pfField('Flood-prone share of urban area', p.v.flood, { k: 'p:flood', wide: true, chip: c('flood'), meta: m('flood') }) : ''}
         </div>
       </div>
-      <div class="card"><h3>Membership &amp; contact</h3>
+      ${stHead('Membership &amp; contact', 'A GCoM signatory since March 2023.')}
+      <div class="card fcard cpf">
         <div class="pfgrid">
-          <div class="pf">
-            <span class="plabel">Membership 🔒</span>
-            <div class="pval"><span class="val" style="border-bottom:none;">GCoM signatory, since March 2023</span></div>
-            <span class="pmeta">Your questions are tailored to your membership — you won’t be asked about this again.</span>
+          <div class="pf fd lock">
+            <div class="plab"><span class="plabel">Membership · Locked</span></div>
+            <div class="pval"><span class="val">GCoM signatory, since March 2023</span></div>
+            <span class="pmeta">Your questions are tailored to your membership. You won’t be asked about this again.</span>
           </div>
           ${pfField('Primary contact', p.v.contact, { k: 'p:contact', chip: c('contact'), meta: m('contact') })}
           ${pfField('Reporting language', p.v.lang, { k: 'p:lang', chip: sv('lang') ? sv('lang').k : 'ENTERED', meta: m('lang') })}
@@ -4135,6 +4340,7 @@ views['#/sec/inventory'] = () => {
           <div style="text-align:right;">
             <span class="num" style="font-size:22px; font-weight:700; display:block;">${repTyped() && !['sta', 'tra', 'was'].some(k => repTypedSt(k).got) ? '—' : unitH(`${fmt(t)} tCO₂e${repAnySoFar() ? ' so far' : ''}`)}</span></div>
         </div>
+        ${qxOn() ? `<div class="qx-sth">${stHead('Fields not covered by your inventory', 'A few things the inventory cannot tell us')}</div>` : ''}
         ${qxEnergyBar()}
         ${qxQuestionsBar()}
       </div>`;
@@ -4338,14 +4544,14 @@ function actFold(a, sel) {
 /* Where you stand — same component on the CAP page and with an action fold-out open */
 function whereYouStand() {
   return `
-    <div class="softcard" style="gap:14px;">
-      <div style="display:flex; justify-content:space-between; gap:16px;">
-        <strong style="font-size:15px;">Where you stand</strong>
-        <span class="micro">Based on Inventory 2026 and your plan</span></div>
-      <div><span style="font-size:13px;">Your heat goal (−40% heat-related admissions by 2030) has 1 supporting action.</span><br>
-        <button class="u" onclick="openKn('sydney')">See the case: Sydney cools the city with more green spaces →</button></div>
-      <div><span style="font-size:13px;">Transportation is ${Math.round(secTotal('tra') / invTotal() * 100)}% of Riverton’s emissions — your report includes 2 transport actions.</span><br>
-        ${helpLink('See how other cities strengthened transport action →')}</div>
+    <div class="fdark wys">
+      <div class="wh"><span class="e">Where you stand</span><span class="m">Based on Inventory 2026 and your plan</span></div>
+      <div class="wc">
+        <div><p>Your heat goal (−40% heat-related admissions by 2030) has 1 supporting action.</p>
+          <button class="wl" onclick="openKn('sydney')">See the case: Sydney cools the city with more green spaces <span aria-hidden="true">→</span></button></div>
+        <div><p>Transportation is ${Math.round(secTotal('tra') / invTotal() * 100)}% of Riverton’s emissions. Your report includes 2 transport actions.</p>
+          <span class="wl" title="Prototype: the help destination is not defined yet.">See how other cities strengthened transport action <span aria-hidden="true">→</span></span></div>
+      </div>
     </div>`;
 }
 views['#/sec/cap'] = () => {
@@ -6794,7 +7000,8 @@ views['#/inventory'] = () => {
   }).join('');
   return frame({ top: topBar('Inventory', '#/inventory'), tabs: ivBar('home', 'down'), body: `
   ${ivDlBar()}<div class="ivhome">
-    <div><h1>Riverton</h1><p class="sub">Riverton, Meridia · your city’s emission inventories live here.</p></div>
+    <div class="ivhome-h"><h1>Riverton, Meridia</h1><p class="sub">Your city’s emission inventories live here.</p></div>
+    <div class="ivhome-st">${stHead('Riverton in 2026', `Riverton emitted ${fmt(kfTot)} tonnes CO₂e in 2026.`)}</div>
     <div class="row1${cityHas('map') ? '' : ' nomap'}">${cityHas('map') ? `<div class="map hasmap">${SCENARIO_CITY[S.scenario] === 'sonrisa' ? IV_MAP_S : IV_MAP}<span class="cap">Map of Riverton — municipal boundary</span></div>` : ''}
       <div class="kfc"><h3>Key figures (2026)</h3>
         <div class="kfg"><div><span>Total GHG emissions</span><b>${fmt(kfTot)}<i>tCO₂e</i></b></div><div><span>GHG emissions per capita</span><b>${fmt1(MR(kfTot / IV_FICTION.pop))}<i>tCO₂e</i></b></div>
@@ -6898,8 +7105,10 @@ function ivFold(sub, title, line, tot, body, opts = {}) {
 }
 function ivSectorTitle(name, k) {
   const tot = ivSecTot(k), sh = ivShares();
-  return `<div class="ivtitle"><div class="l"><h1>${name}</h1>${ivStatus()}</div>
-    <div class="r">${tot === null ? '<b>NE</b><span>not estimated · optional for Riverton</span>' : `<b>${fmt(tot)} tCO₂e</b><span>${sh[k]}% of the inventory · ${fmt(ivTotal())} tCO₂e in total</span>`}</div></div>`;
+  /* 16 December 2026, Daniel's final sector page (472:69681): a description under the name. Stationary energy's is his. The ones for Transportation and Waste are written to match (for Michael to approve). */
+  const lead = { sta: 'Heating, power and fuel use in Riverton’s buildings and facilities, plus fugitive emissions.', tra: 'Road, rail, water and air travel inside Riverton’s boundary, plus off-road vehicles.', was: 'Solid waste, biological treatment, incineration and wastewater generated in Riverton.' }[k];
+  return `<div class="ivtitle"><div class="l"><h1>${name}</h1>${lead ? `<p class="ph-desc">${lead}</p>` : ''}${ivStatus()}</div>
+    <div class="r">${tot === null ? '<b>NE</b><span>not estimated · optional for Riverton</span>' : `<b>${fmt(tot)}<em>tCO₂e</em></b><span>${sh[k]}% of the inventory · ${fmt(ivTotal())} tCO₂e in total</span>`}</div></div>`;
 }
 const ivList = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 /* the bar's second line and the note under the table, per sub-sector */
@@ -7746,16 +7955,18 @@ function cxCount() {
 function cxFold(k) { const o = CX().open; o[k] = !o[k]; render(); }
 function cxAnswer(k, v) { v = String(v).trim(); if (v) CX().a[k] = v; else delete CX().a[k]; render(); }
 function cxAct(ev, id) {
-  if (ev && ev.target.closest('.qx-open')) return;
+  if (ev && ev.target.closest('.qx-open, .ac-b')) return;
   const x = CX(); x.act = x.act === id ? null : id; x.edit = null; render();
   const b = document.getElementById('cxrow-' + id); if (b) b.focus({ preventScroll: true });
 }
 /* a bar in the pattern of the inventory's sectors: title, one grey line, the key fact at the right with a small mono label */
-function cxBar(k, title, line, val, unit, body, outline) {
+function cxBar(k, title, line, val, unit, body, outline, g) {
   const open = !!CX().open[k];
+  /* 16 December 2026, Daniel's Plan section card: the status icon at the left, and what is missing as a tag beside the title (it stood in the grey line) */
+  const icon = g === null ? 'none' : g ? 'part' : 'done', tag = g === null ? dqTag('Not started', 'dashed') : g ? dqTag(`${g} not in your plan`, 'attention') : '';
   return `<div class="invwrap cx-wrap${outline && open ? ' cx-out' : ''}" id="cx-${k}">
     <div class="invbar ${open ? 'open' : ''}"><button class="l1" aria-expanded="${open}" onclick="cxFold('${k}')">
-      <span class="nm">${title}<span class="dev" style="display:block;">${line}</span></span>
+      ${DQ_ICON[icon]}<span class="nm"><span class="tr">${DQ_ICON[icon].replace('dq-si', 'dq-si m')}${title}${tag}</span><span class="dev" style="display:block;">${line}</span></span>
       <span class="v num">${val}${unit ? `<span class="un">${unit}</span>` : ''}</span><span class="chev">⌄</span></button></div>
     ${open ? `<div class="invpanel qx-panel">${body()}</div>` : ''}</div>`;
 }
@@ -7798,28 +8009,34 @@ function cxPage(pdf) {
   const nxt = shellSecs().find((z, i, l) => z.route && i > l.findIndex(y => y.id === 'cap') && z.st !== 'overview');
   const reward = !n.req && n.reqAll ? `<div class="ivfrom qx-reward" role="status"><div class="al"><div class="t"><b>That was all. <i class="k">Climate Action Plan is complete.</i></b>
       <span>${n.came} answers came with your plan, and the last ${n.reqAll} from you.</span></div>${nxt && !ro ? `<button class="u" onclick="go('${nxt.route}')">Next: ${nxt.nm} →</button>` : ''}</div></div>` : '';
-  const row = a => {
-    const f = cxActFields(a), g = cxGapsOf(f).length, on = x.act === a.id, link = cxLinkShort(Object.assign({}, (M.detail || {})[a.id] || {}, a).link);
-    return `<tr class="qx-row${on ? ' on' : ''}" onclick="cxAct(event, '${a.id}')">
-      <td><button class="qx-rowb" id="cxrow-${a.id}" aria-expanded="${on}"><b>${esc(a.nm)}</b><i aria-hidden="true">⌄</i></button></td>
-      <td>${a.sec ? `<span class="pchip">${a.sec.toUpperCase()}</span>` : ''}</td><td class="from">${link || '—'}</td>
-      <td>${a.custom ? '<span class="pchip you">ADDED IN REPORT</span>' : g ? `<span class="qx-st"><i></i>${g} not in your plan</span>` : '<span class="from">Complete</span>'}</td></tr>
-      ${on ? `<tr class="qx-open"><td colspan="4">${cxActBox(a, pdf)}</td></tr>` : ''}`;
+  /* 16 December 2026, Daniel's final Climate Action Plan (472:69165): the actions stand in their own page section under a statement, each one an Action card
+     (status icon, name, what is missing as a tag, the sector as a Subtle tag, what it is linked to, chevron). The open card holds what the row's box held. */
+  const g0 = f => cxGapsOf(f).length;
+  const card = a => {
+    const g = g0(cxActFields(a)), on = x.act === a.id, link = cxLinkShort(Object.assign({}, (M.detail || {})[a.id] || {}, a).link);
+    return `<div class="ac${on ? ' on' : ''}" id="cxact-${a.id}">
+      <button class="ac-h" id="cxrow-${a.id}" aria-expanded="${on}" onclick="cxAct(event, '${a.id}')">${DQ_ICON[g ? 'part' : 'done']}<b>${esc(a.nm)}</b>
+        ${a.custom ? dqTag('Added in Report', 'outline') : g ? dqTag(`${g} not in your plan`, 'attention') : ''}<span class="sp"></span>
+        ${a.sec ? dqTag(a.sec, 'subtle') : ''}<span class="lk">${link || ''}</span>
+        <svg class="cv" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      ${on ? `<div class="ac-b">${cxActBox(a, pdf)}</div>` : ''}</div>`;
   };
+  const actsDone = acts.filter(a => !g0(cxActFields(a))).length;
   return `${reward}
-    <div class="qx-saving">${qxChip(pdf ? 'Read from your plan' : 'Carried from Plan')}<span>${n.came} answers came with your plan. ${n.gaps ? `${n.gaps} thing${n.gaps === 1 ? ' is' : 's are'} not in your plan${n.req ? `, ${n.req} of them required` : ''}.` : 'Nothing is missing.'}</span></div>
+    <div class="qx-saving fnote">${qxChip(pdf ? 'Read from your plan' : 'Carried from Plan')}<span>${n.came} answers came with your plan. ${n.gaps ? `${n.gaps} thing${n.gaps === 1 ? ' is' : 's are'} not in your plan${n.req ? `, ${n.req} of them required` : ''}.` : 'Nothing is missing.'}</span></div>
     <div style="display:flex; flex-direction:column; gap:16px;">
-    ${cxBar('about', 'About the plan', `Riverton Climate Action Plan 2024–2035 · adopted 14 November 2024${things(P.about)}`, '2024–2035', 'PLAN PERIOD', () => cxGrid(P.about, pdf, true) + (ro ? '' : hint))}
-    ${cxBar('mit', 'Mitigation targets', `1 target · −55% by 2035 against 2019 (1.690.000 tCO₂e)${things(P.targets[0].fields)}`, '−' + M.t2035.pct + '%', 'BY ' + M.t2035.year, () => cxGrid(P.targets[0].fields, pdf, true) + (ro ? '' : hint))}
-    ${cxBar('goals', 'Adaptation goals', `2 goals · flood protection by 2032 · heat-related admissions −40% by 2030`, String(P.goals.length), 'GOALS', () => P.goals.map(g => `<b class="cx-h">${g.name}</b>${cxGrid(g.fields, pdf, true)}`).join('') + (ro ? '' : hint))}
-    ${cxBar('other', 'Other targets', 'None in your plan · renewable energy, energy efficiency and other targets go here', 'None', '', () => np('other', 'Add a target', 'Your plan holds no other targets.'))}
-    ${cxBar('plans', 'Other plans and strategies', 'None reported', 'None', '', () => np('plans', 'Add a plan', 'No other plans or strategies are reported.'))}
-    ${cxBar('acts', 'Actions', src, String(acts.length), 'ACTIONS', () => `
-      <div class="cx-top"><span class="micro">These actions come from your plan. Add or change one here if your plan is not up to date.</span><span class="micro">Click an action to see what came with it</span></div>
+    ${cxBar('about', 'About the plan', `Riverton Climate Action Plan 2024–2035 · adopted 14 November 2024`, '2024–2035', 'PLAN PERIOD', () => cxGrid(P.about, pdf, true) + (ro ? '' : hint), false, g0(P.about))}
+    ${cxBar('mit', 'Mitigation targets', `1 target · −55% by 2035 against 2019 (1.690.000 tCO₂e)`, '−' + M.t2035.pct + '%', 'BY ' + M.t2035.year, () => cxGrid(P.targets[0].fields, pdf, true) + (ro ? '' : hint), false, g0(P.targets[0].fields))}
+    ${cxBar('goals', 'Adaptation goals', `2 goals · flood protection by 2032 · heat-related admissions −40% by 2030`, String(P.goals.length), 'GOALS', () => P.goals.map(g => `<b class="cx-h">${g.name}</b>${cxGrid(g.fields, pdf, true)}`).join('') + (ro ? '' : hint), false, g0([].concat(...P.goals.map(g => g.fields))))}
+    ${cxBar('other', 'Other targets', 'None in your plan · renewable energy, energy efficiency and other targets go here', 'None', '', () => np('other', 'Add a target', 'Your plan holds no other targets.'), false, null)}
+    ${cxBar('plans', 'Other plans and strategies', 'None reported', 'None', '', () => np('plans', 'Add a plan', 'No other plans or strategies are reported.'), false, null)}
+    </div>
+    <div class="cx-actsec" id="cx-acts">
+      ${stHead('Priority actions', `${actsDone} of ${acts.length} action${acts.length === 1 ? '' : 's'} complete`, '', ro ? '' : `<button class="fbtn act" ${c.adding ? 'disabled' : ''} onclick="startAdd()"><span aria-hidden="true">+</span> Add action</button>`)}
+      <p class="cx-src">${src}. Add or change an action here if your plan is not up to date.</p>
       ${c.adding ? `<div class="actstack">${addRow()}</div>` : ''}
-      <table class="sub cx-acts"><thead><tr><th>Action</th><th>Sector</th><th>Linked to</th><th>From your plan</th></tr></thead><tbody>${acts.map(row).join('')}</tbody></table>
-      <div class="cx-top">${ro ? '<span></span>' : `<button class="qx-b2" ${c.adding ? 'disabled' : ''} onclick="startAdd()">Add action</button>`}
-        <span class="micro">${acts.length < cxNums.length ? (acts.length === 1 ? 'The one action is' : `All ${cxNums[acts.length].toLowerCase()} actions are`) : `All ${acts.length} actions are`} listed. Nothing is selected here: progress on each of them is reported under Progress &amp; Outcomes.</span></div>`, true)}
+      <div class="ac-list">${acts.map(card).join('')}</div>
+      <span class="micro cx-all">${acts.length < cxNums.length ? (acts.length === 1 ? 'The one action is' : `All ${cxNums[acts.length].toLowerCase()} actions are`) : `All ${acts.length} actions are`} listed. Nothing is selected here: progress on each of them is reported under Progress &amp; Outcomes.</span>
     </div>
     ${whereYouStand()}`;
 }
@@ -8149,7 +8366,7 @@ function qxEnergyBar() {
   return `<div class="invwrap qx-wrap">
     <div class="invbar ${open ? 'open' : ''}">
       <button class="l1" aria-expanded="${open}" onclick="qxFold('e')">
-        <span class="nm">Energy use<span class="dev" id="qx-energy-line" style="display:block;">Worked out from Inventory 2026 · ${x.gov ? 'all figures are in' : '1 field still needs your input'} · ${st === 'in' ? 'included in your report' : st === 'out' ? 'not included' : 'confirm to include in your report'}</span></span>
+        ${DQ_ICON[st === 'in' && x.gov ? 'done' : 'part']}<span class="nm"><span class="tr">${DQ_ICON[st === 'in' && x.gov ? 'done' : 'part'].replace('dq-si', 'dq-si m')}Energy use${x.gov ? '' : dqTag('1 not in your inventory', 'attention')}</span><span class="dev" id="qx-energy-line" style="display:block;">Worked out from Inventory 2026 · ${x.gov ? 'all figures are in' : '1 field still needs your input'} · ${st === 'in' ? 'included in your report' : st === 'out' ? 'not included' : 'confirm to include in your report'}</span></span>
         <span class="v num">${fmt(e.total)}<span class="un">MWh</span></span><span class="chev">⌄</span></button>
     </div>
     ${open ? `<div class="invpanel qx-panel">
@@ -8178,41 +8395,61 @@ function qxEnergySet(v) { const x = QX(); x.energy = v; x.energyVer = repVerName
 function qxGov(v) { QX().gov = String(v).trim(); render(); qxSaved('qx-gov'); const el = document.getElementById('qx-gov'); if (el && !QX().gov) el.focus(); }
 
 /* 3.4 the questions the inventory cannot answer */
+/* ================================================================== [Questions] built from Daniel's finalised components (Figma page "Components", 461:34664), 15 December 2026.
+   Container: Plan section card (461:38636): status icon, title, status tag, meta, the figure "n of m" counting required questions only, chevron. White, radius 14, blue 2 px line when open.
+   Question (461:38785): always shows its answer field. Status icon at the left (dashed = unanswered, check = answered), the Required (solid) or Optional (dashed) Tag,
+   the question Medium 18, an optional hint, then the answer control: Choice = Dropdown (461:38111), Text = Input (461:37770), Numbers = two Inputs with label and unit, File = Button Secondary S, then file name and Remove.
+   An answered question folds to one row with Change, and the next one moves up (10 December, kept 15 December). No Saved badge: the check is the signal.
+   Kept from before, because the components do not draw them: a text answer's field grows with a long answer, Enter saves, and "Add a file" opens the upload overlay.
+   The same classes (dq-…) can carry the questions of other sections later. CAP and Progress & Outcomes still use the earlier qx-… and px-… pieces. */
+const DQ_ICON = { done: '<svg class="dq-si" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="10" fill="var(--dq-acc)"/><path d="M5.8 10.4l2.8 2.8 5.6-6" fill="none" stroke="var(--dq-on)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  part: '<svg class="dq-si" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="var(--dq-data)" stroke-width="1.5"/><path d="M10 1a9 9 0 0 0 0 18z" fill="var(--dq-data)"/></svg>',
+  none: '<svg class="dq-si" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="none" stroke="#525251" stroke-width="1.5" stroke-dasharray="2.5 2.5"/></svg>' };
+const dqTag = (t, style) => `<span class="dq-tag ${style}">${style === 'attention' ? '<i></i>' : ''}${t}</span>`;
 function qxField(q, ro) {
   const a = QX().a[q.id], dis = ro ? ' disabled' : '';
-  if (q.kind === 'select') return `<span class="qx-f sel"><select id="qx-${q.id}" data-lbx="light" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select><i aria-hidden="true">⌄</i></span>`;
-  if (q.kind === 'text') return `<span class="qx-f"><textarea id="qx-${q.id}" rows="1" placeholder="${q.ph}" aria-label="${esc(q.short)}"${dis} oninput="qxGrow(this)" onkeydown="qxKey(event)" onblur="qxSet('${q.id}', this.value, event)">${esc(a || '')}</textarea></span>`;
-  if (q.kind === 'two') return `<span class="qx-two">${q.labels.map((l, n) => `<label><span>${l}</span><span class="qx-f"><input id="qx-${q.id}-${n}" inputmode="numeric" value="${esc(a && a[n] != null ? a[n] : '')}"${dis} onkeydown="qxKey(event)" onblur="qxSetN('${q.id}', ${n}, this.value, event)"><em>${q.unit}</em></span></label>`).join('')}</span>`;
-  return `<span class="qx-file">${a ? `<span>${esc(a)}</span>` : ''}${ro ? '' : `<button class="qx-b2" id="qx-${q.id}" onclick="qxFile('${q.id}')">${a ? 'Replace the file' : 'Add a file'}</button>`}</span>`;
+  if (q.kind === 'select') return `<span class="dq-a w500"><select id="qx-${q.id}" data-lbx="dd" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`;
+  if (q.kind === 'text') return `<span class="dq-a w500"><textarea class="dq-in" id="qx-${q.id}" rows="1" placeholder="${q.ph}" aria-label="${esc(q.short)}"${dis} oninput="qxGrow(this)" onkeydown="qxKey(event)" onblur="qxSet('${q.id}', this.value, event)">${esc(a || '')}</textarea></span>`;
+  if (q.kind === 'two') return `<span class="dq-a dq-nums">${q.labels.map((l, n) => `<label class="dq-num"><span class="lb">${l}</span><span class="rw"><input class="dq-in" id="qx-${q.id}-${n}" inputmode="numeric" value="${esc(a && a[n] != null ? a[n] : '')}"${dis} onkeydown="qxKey(event)" onblur="qxSetN('${q.id}', ${n}, this.value, event)"><em>${q.unit}</em></span></label>`).join('')}</span>`;
+  return a ? `<span class="dq-a dq-file"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 1.75H4.25v12.5h7.5V4z"/><path d="M9.5 1.75V4h2.25"/></svg><span class="fn">${esc(a)}</span>${ro ? '' : `<button class="dq-link" id="qx-${q.id}" onclick="qxFileRemove('${q.id}')">Remove</button>`}</span>`
+    : `<span class="dq-a"><button class="dq-btn" id="qx-${q.id}"${dis} onclick="qxFile('${q.id}')"><span aria-hidden="true">+</span> Add a file</button></span>`;
 }
 function qxQuestion(q, req, ro) {
   const x = QX(), done = qxVal(q), folded = done && !x.edit[q.id];
-  if (folded) return `<div class="qx-q done" id="qxq-${q.id}"><span class="ck">${QX_CHECK}</span><b>${q.short}</b><span class="ans">${qxSay(q)}</span>${ro ? '' : `<button class="u" id="qxchg-${q.id}" onclick="qxEdit('${q.id}')">Change</button>`}</div>`;
-  return `<div class="qx-q" id="qxq-${q.id}">${qxChip(req ? 'Required' : 'Optional', !req)}
-    <p class="qq">${q.q}</p>${q.help ? `<span class="micro">${q.help}</span>` : ''}
-    ${qxField(q, ro)}</div>`;
+  /* an answered question folds to one row and the next one moves up to where it stood (10 December, kept on Michael's word 15 December). Daniel's Question has no folded state: the row is drawn with his pieces */
+  if (folded) return `<div class="dq-q dq-fold done" id="qxq-${q.id}">${DQ_ICON.done}<span class="sr">Answered</span><b>${q.short}</b><span class="ans">${qxSay(q)}</span>${ro ? '' : `<button class="dq-link" id="qxchg-${q.id}" onclick="qxEdit('${q.id}')">Change</button>`}</div>`;
+  return `<div class="dq-q${done ? ' done' : ''}" id="qxq-${q.id}">${DQ_ICON[done ? 'done' : 'none']}<span class="sr">${done ? 'Answered' : 'Not answered'}</span>
+    <div class="dq-b">${dqTag(req ? 'Required' : 'Optional', req ? 'solid' : 'dashed')}
+      <p class="dq-t">${q.q}</p>${q.help ? `<span class="dq-h">${q.help}</span>` : ''}
+      ${qxField(q, ro)}</div></div>`;
 }
+function qxFileRemove(id) { QX().a[id] = ''; QX().edit[id] = false; render(); const b = document.getElementById('qx-' + id); if (b) b.focus({ preventScroll: true }); }
 function qxQuestionsBar() {
   if (!qxOn()) return '';
-  const x = QX(), open = x.open.q, left = qxLeft(), n = INVX.req - left, ro = ST.submitted, fin = !left;
+  const x = QX(), open = x.open.q, left = qxLeft(), n = INVX.req - left, ro = ST.submitted, fin = !left, st = fin ? 'done' : n ? 'part' : 'none';
   const next = shellSecs().find((s, i, l) => s.route && i > l.findIndex(z => z.id === 'inv') && s.st !== 'overview');
-  const opt = QX_OPT.map(q => qxQuestion(q, false, ro)).join(''); /* always written out with their fields, never behind a link (Michael, 10 December 2026) */
-  return `<div class="invwrap qx-wrap" id="qx-questions">
-    <div class="invbar ${open ? 'open' : ''}">
-      <button class="l1" aria-expanded="${open}" onclick="qxFold('q')">
-        <span class="nm">A few things the inventory cannot tell us<span class="dev" style="display:block;">${qxLeftAll() ? `${INVX.left} questions · ${INVX.req} required · ${INVX.left - qxLeftAll()} answered` : `All ${INVX.left} questions answered`}</span></span>
-        <span class="v num">${n} of ${INVX.req}<span class="un">ANSWERED</span></span><span class="chev">⌄</span></button>
-    </div>
-    ${open ? `<div class="invpanel qx-panel">
+  return `<div class="dq-card qx-wrap${open ? ' open' : ''}" id="qx-questions">
+    <button class="dq-head" aria-expanded="${open}" onclick="qxFold('q')">
+      ${DQ_ICON[st]}
+      <span class="tx"><span class="tr"><span class="ti">${INVX.left} questions to complete the report</span>${fin ? '' : dqTag(`${left} missing required question${left === 1 ? '' : 's'}`, 'attention')}</span>
+        <span class="me">${INVX.req} required questions, ${INVX.left - INVX.req} optional</span></span>
+      <span class="fg"><b class="num">${n} of ${INVX.req}</b><span class="un">ANSWERED</span></span>
+      <svg class="cv" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    ${open ? `<div class="dq-body">
       ${fin ? `<div class="ivfrom qx-reward" role="status"><div class="al"><div class="t"><b>That was all. <i class="k">Emissions Inventory is complete.</i></b>
           <span>${qxApp() ? `${INVX.carried} answers came with your inventory, ${INVX.profile} from City Profile, and the last ${INVX.req} from you.` : `The last ${INVX.req} answers came from you.`}</span></div>
           ${next && !ro ? `<button class="u" onclick="go('${next.route}')">Next: ${next.nm} →</button>` : ''}</div></div>`
-        : '<p class="qx-intro">Four short answers and this section is complete. It takes about three minutes. The fields grow if you need more room. Press Enter or click away to save an answer.</p>'}
+        : '<p class="dq-intro">Four short answers and this section is complete. It takes about three minutes. Press Enter or click away to save an answer.</p>'}
+      <div class="dq-list">
       ${QX_Q.map(q => qxQuestion(q, true, ro)).join('')}
-      <div class="qx-q from">${qxChip('From City Profile', true)}<span>Map of your boundary: already uploaded in City Profile, so it is not asked for here.</span><button class="u" onclick="go('#/sec/profile')">See it in City Profile →</button></div>
-      <span class="qx-eye">■ Optional · 2 questions · answer them if you have the figures</span>
-      ${opt}
-      <span class="micro">Progress in this section counts the required questions only. The optional ones never hold you back.</span>
+      <div class="dq-q dq-fold done from">${DQ_ICON.done}<span class="sr">Answered</span><b>Map of your boundary</b>${dqTag('From City Profile', 'subtle')}<span class="ans">Already uploaded, so it is not asked for here.</span><button class="dq-link" onclick="go('#/sec/profile')">See it in City Profile →</button></div>
+      </div>
+      <span class="dq-div">Optional · ${QX_OPT.length} questions · answer them if you have the figures</span>
+      <div class="dq-list">
+      ${QX_OPT.map(q => qxQuestion(q, false, ro)).join('')}
+      </div>
+      <span class="dq-note">Progress in this section counts the required questions only. The optional ones never hold you back.</span>
     </div>` : ''}
   </div>`;
 }
@@ -8226,9 +8463,12 @@ function qxKey(ev) {
 }
 let QX_ENTER = false; /* the answer is being saved with Enter: the cursor goes on to the next question's field */
 function qxGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 6 * 24 + 26) + 'px'; }
-/* an answer is saved when the field is left. A valid one folds to a row, the tab and Overview follow in the same render */
+/* an answer is saved when the field is left or an option is picked. A valid one folds to a row, the tab and Overview follow in the same render */
 function qxCommit(id, ev) {
   const x = QX(), q = QX_Q.concat(QX_OPT).find(z => z.id === id), to = ev && ev.relatedTarget && ev.relatedTarget.id;
+  /* the field was left by pressing something else (a button, a dropdown, another field): the page is written again only when the press is over, so the press is not lost */
+  if (QX_DOWN) { QX_PENDING = () => qxCommit(id, ev); return; }
+  const openId = (document.querySelector('#qx-questions .lbx.open .lbx-t') || {}).id;
   /* when the answer folds, the list gets shorter. The next open question is put exactly where this one stood, so nobody has to scroll
      (Michael, 10 December 2026). If the user has jumped to a field further away, that field is kept where it was instead. */
   const top = e => e ? e.getBoundingClientRect().top : null, here = top(document.getElementById('qxq-' + id)), toWas = to ? top(document.getElementById(to)) : null;
@@ -8240,11 +8480,18 @@ function qxCommit(id, ev) {
   const rw = QX_Q.includes(q) && !qxLeft() ? document.querySelector('.qx-reward') : null; /* the last required answer: the reward is what must be seen */
   if (rw) { const r = rw.getBoundingClientRect(); if (r.top < 96 || r.bottom > innerHeight) scrollBy(0, Math.round(r.top - Math.max(96, (innerHeight - r.height) / 3))); }
   else if (anchor && anchor[0] && anchor[1] != null) scrollBy(0, Math.round(top(anchor[0]) - anchor[1]));
+  if (openId && document.getElementById(openId)) { document.getElementById(openId).click(); return; } /* a dropdown opened by that press stays open */
+  if (OV) return;
   qxSaved(qxVal(q) ? 'qxchg-' + id : q.kind === 'two' ? `qx-${id}-0` : 'qx-' + id);
-  const nf = QX_ENTER && qxVal(q) && nextQ && !rw ? document.getElementById(nextQ.kind === 'two' ? `qx-${nextQ.id}-0` : 'qx-' + nextQ.id) : null;
+  const nf = QX_ENTER && qxVal(q) && nextQ && !rw ? document.getElementById(nextQ.kind === 'two' ? `qx-${nextQ.id}-0` : nextQ.kind === 'select' ? `qx-${nextQ.id}-lbx` : 'qx-' + nextQ.id) : null;
   const el = nf || document.getElementById(to && document.getElementById(to) ? to : qxVal(q) ? 'qxchg-' + id : 'qx-' + id);
   if (el) el.focus({ preventScroll: true });
 }
+let QX_WASLEFT = 0;
+let QX_DOWN = false, QX_PENDING = null;
+addEventListener('pointerdown', () => { QX_DOWN = true; }, true);
+addEventListener('pointerup', () => { QX_DOWN = false; if (QX_PENDING) { const f = QX_PENDING; QX_PENDING = null; setTimeout(f, 0); } }, true);
+addEventListener('pointercancel', () => { QX_DOWN = false; }, true);
 function qxSet(id, v, ev) { const x = QX(), was = x.a[id] || ''; x.a[id] = String(v).trim(); if (x.a[id] === was && !x.edit[id]) return; qxCommit(id, ev); }
 function qxSetN(id, n, v, ev) {
   const x = QX(), a = x.a[id] || (x.a[id] = ['', '']), c = String(v).trim().replace(/[^0-9.,]/g, ''); if (a[n] === c) { if (!(ev && ev.relatedTarget && /^qx-/.test(ev.relatedTarget.id || '') && ev.relatedTarget.id.startsWith('qx-' + id)) && a[0] !== '' && a[1] !== '' && x.edit[id]) qxCommit(id, ev); return; }
@@ -8257,7 +8504,7 @@ const QX_FILE = 'Riverton inventories 2019-2025.xlsx';
 function qxFile(id) { openOv('qxfile'); OV.qx = id; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
 function qxFileTake(name) { if (OV && OV.ivdecl) { closeOv(); IV().decl.file = name || IV_DECL_FILE; render(); const b = document.querySelector('.ivdlg .ivbtn.pri'); if (b) b.focus(); return; }
   if (OV && OV.px) { const a = OV.px; closeOv(); pxO(a, 'file', name || 'Progress note 2026.pdf'); return; }
-  const id = (OV && OV.qx) || 'o2'; closeOv(); QX().a[id] = name || QX_FILE; QX().edit[id] = false; render(); qxSaved('qxchg-' + id); const el = document.getElementById('qxchg-' + id); if (el) el.focus({ preventScroll: true }); }
+  const id = (OV && OV.qx) || 'o2'; closeOv(); QX().a[id] = name || QX_FILE; QX().edit[id] = false; render(); const el = document.getElementById('qxchg-' + id); if (el) el.focus({ preventScroll: true }); }
 /* No "Saved" signal in this block at all, neither beside the answer nor the page's status at the title: the check mark, the fold and the
    count in the bar say it (Michael, 10 and 11 December 2026). */
 function qxSaved() {}
@@ -8265,7 +8512,7 @@ function qxEdit(id, opt) {
   const q = QX_Q.concat(QX_OPT).find(z => z.id === id); if (q.kind === 'file' && !qxVal(q)) { qxFile(id); return; }
   if (opt && !qxVal(q)) { QX().a[id] = q.kind === 'two' ? ['', ''] : ''; }
   QX().edit[id] = true; if (opt) QX().edit.opt = true; render();
-  const el = document.getElementById(q.kind === 'two' ? `qx-${id}-0` : 'qx-' + id); if (el) { el.focus(); if (el.tagName === 'TEXTAREA') qxGrow(el); }
+  const el = document.getElementById(q.kind === 'two' ? `qx-${id}-0` : q.kind === 'select' ? `qx-${id}-lbx` : 'qx-' + id); if (el) { el.focus(); if (el.tagName === 'TEXTAREA') qxGrow(el); }
 }
 const REP_COL = ['', 'direct', 'grid-supplied', 'outside the boundary'];
 /* the activities behind a changed cell: another amount, or an activity added since the held version (V3.4 fix 4: any sector with activities) */
@@ -9271,8 +9518,9 @@ addEventListener('hashchange', render);
       note: 'Same city, reporting for the first time. Empty report, no earlier reports — the apps still hold Riverton’s data.' },
     { id: 'sonrisa', name: 'Puerto Sonrisa, day 2 (C40 city)', email: CITIES.sonrisa.user.email, pass: 'sonrisa',
       note: 'City Manager in a C40 member city of 7 million. Report, Inventory and Monitor are built for this city.' },
+    /* 15 December 2026: the scenario "C40 reviewer, Puerto Sonrisa" is hidden for now (Michael). To show it again: put the entry back and set ORGS.c40.review to true.
     { id: 'reviewer', name: 'C40 reviewer, Puerto Sonrisa', email: CITIES.sonrisa.reviewer.email, pass: 'c40',
-      note: 'C40’s reviewer of a C40 city. Sees one inventory that the city has shared for review, read-only, and nothing else of the city.' },
+      note: 'C40’s reviewer of a C40 city. Sees one inventory that the city has shared for review, read-only, and nothing else of the city.' }, */
   ];
   window.SCENARIO = 'riverton';
   window.scenarioNow = () => SCENARIOS.find(o => o.id === SCENARIO) || SCENARIOS[0];
