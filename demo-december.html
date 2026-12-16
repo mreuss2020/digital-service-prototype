@@ -2383,7 +2383,7 @@ body.v4 .fdark .kf{display:flex; flex-direction:column; gap:8px; padding:24px 0;
 body.v4 .fdark .lb, body.v4 .fdark .cp{font:400 14px/1.45 var(--sans); color:#A5A3A1;}
 body.v4 .fdark .fg{display:flex; align-items:baseline; gap:8px; flex-wrap:wrap;} body.v4 .fdark .fg b{font:500 52px/1.05 var(--sans); letter-spacing:-.02em; color:#F7F5F2;} body.v4 .fdark .fg b.sf{font:400 72px/1 var(--serif); letter-spacing:-.01em;}
 body.v4 .fdark .fg em{font:400 12px/1.3 var(--mono); font-style:normal; letter-spacing:.06em; color:#A5A3A1;}
-body.v4 .fdark .kf.mon{gap:16px;} body.v4 .fdark .kf.mon .h{font:500 16px/1.5 var(--sans); color:#F7F5F2;} body.v4 .fdark .rw{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
+body.v4 .fdark .kf.kmon{gap:16px;} body.v4 .fdark .kf.kmon .h{font:500 16px/1.5 var(--sans); color:#F7F5F2;} body.v4 .fdark .rw{display:flex; align-items:center; gap:16px; flex-wrap:wrap;}
 body.v4 .fcard.miss{padding:24px 32px 8px; gap:0;} body.v4 .fcard.miss .fc-eye{margin-bottom:20px;}
 body.v4 .fcard.miss .ms{display:flex; justify-content:space-between; align-items:center; gap:16px; padding:16px 0; border-bottom:1px solid #DCDAD7; font:400 14px/1.45 var(--sans); color:#1B1B1B;} body.v4 .fcard.miss .ms:last-child{border-bottom:0;} body.v4 .fcard.miss .g{color:#525251;}
 body.v4 .dpane .content .ph h1{font:400 128px/.9 var(--serif) !important;}
@@ -3259,6 +3259,167 @@ body.v4 .savest{position:absolute !important; width:1px; height:1px; overflow:hi
 @media (max-width:699px){ body.v4 .invbar .l1 .nm .tr{justify-content:flex-start;} }
 
 body.v4 .pubwork.fbanner .btn.fbtn.act{background:#FFE50E; border-color:#FFE50E; color:#1B1B1B; height:44px; padding:0 24px; font:500 16px/1.5 var(--sans);} body.v4 .fbtn.arr::after{content:"\2192"; margin-left:0;}
+
+/* a long answer in a table's Dropdown is cut after two lines with "…": nothing may run below the field (Michael, 16 December 2026). The Dropdown variant had let the text overflow */
+body.v4 table.px-t .lbx.dd .lbx-t .lbx-v{overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; white-space:normal; text-overflow:ellipsis; align-self:center;}
+body.v4 table.px-t .lbx.dd .lbx-t{align-items:center;}
+
+body.v4 .lp-h{flex-wrap:wrap;}
+
+/* phone: a team member's role and the "new" card's button go under the text instead of out of the card (found by the scan of 16 December 2026, both were so before) */
+@media (max-width:699px){ body.v4 .dpane .softcard.tmrow, body.v4 .dpane .card.newrow{flex-direction:column !important; align-items:flex-start !important;} body.v4 .dpane .softcard.tmrow .selwrap{max-width:100%;} }
+
+@media (max-width:699px){ body.v4 .softcard.tmrow{flex-direction:column !important; align-items:flex-start !important;} body.v4 .softcard.tmrow > div{min-width:0; max-width:100%;} body.v4 .softcard.tmrow .micro, body.v4 .softcard.tmrow span{overflow-wrap:anywhere;} body.v4 .softcard.tmrow .selwrap{max-width:100%;} }
+
+@media (max-width:699px){ body.v4 .softcard.tmrow .selwrap{width:100%; box-sizing:border-box;} body.v4 .softcard.tmrow .selwrap .sel{width:100%; padding:0 36px 0 16px; text-overflow:clip;} }
+
+/* ---- [Report] Climate Action Plan, simpler to approach (build instruction 16.12.2026). Only final components: Field row, Tag, Link, Button, Checkbox, Input, Status icon */
+body.v4 .cx-part{display:flex; flex-direction:column; padding:0 0 8px;} body.v4 .cx-part + .cx-part{margin-top:16px;}
+body.v4 .cx-lab{display:block; font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251; padding:8px 0 4px;}
+body.v4 .cx-fold{display:flex; align-items:center; justify-content:space-between; gap:16px; border-top:1px solid #DCDAD7; border-bottom:1px solid #DCDAD7;}
+body.v4 .cx-part.came:not(.open) .cx-fold{border-bottom-color:transparent;}
+body.v4 .cx-fb{all:unset; box-sizing:border-box; flex:1; display:flex; align-items:center; gap:12px; padding:16px 0; cursor:pointer;} body.v4 .cx-fb:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .cx-fb b{font:500 16px/1.5 var(--sans); color:#1B1B1B; flex:1;} body.v4 .cx-fb svg{flex:none; transition:transform .15s;} body.v4 .cx-part.came.open .cx-fb svg{transform:rotate(180deg);}
+body.v4 .dpane .content.sec .cx-part .cx-sum{margin:16px 0 4px; font:400 16px/1.5 var(--sans); color:#1B1B1B; max-width:820px;} body.v4 .cx-from{display:block; margin:0 0 8px;}
+body.v4 .cx-click{display:block; margin-top:12px;}
+body.v4 .flink.ul{all:unset; cursor:pointer; font:500 14px/1.45 var(--sans); color:#1B1B1B; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;}
+body.v4 .flink.sub{all:unset; cursor:pointer; font:500 14px/1.45 var(--sans); color:#525251; text-decoration:underline; text-underline-offset:3px; white-space:nowrap;} body.v4 .flink.sub:hover{color:#1B1B1B;}
+body.v4 .flink.act{all:unset; cursor:pointer; display:inline-flex; align-items:center; gap:4px; font:500 16px/1.5 var(--sans); color:#1B1B1B; white-space:nowrap; border-bottom:2px solid #FFE50E; padding-bottom:1px;}
+body.v4 .flink.ul:focus-visible, body.v4 .flink.sub:focus-visible, body.v4 .flink.act:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .fbtn.ter{border-color:transparent; padding:0 8px;} body.v4 .fbtn.ter:hover{text-decoration:underline; text-underline-offset:3px;}
+body.v4 .fbtn:disabled{background:#DCDAD7; border-color:#DCDAD7; color:#A5A3A1; cursor:default;}
+/* the row: name, control, status, required or optional. A control that opens (tick boxes, a text to specify) takes the width under the name's line */
+body.v4 .cx-gap .cx-ctl{grid-area:f; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:12px;}
+body.v4 .cx-gap .cx-ctl:has(.cx-multi.open){grid-area:auto; grid-column:2 / -1; grid-row:2;}
+body.v4 .cx-gap.dr{grid-template-columns:232px minmax(0,1fr) 0 auto;}
+body.v4 .cx-ans, body.v4 .cx-prop{display:inline-flex; align-items:baseline; gap:12px; flex-wrap:wrap;} body.v4 .cx-ans .v, body.v4 .cx-prop .v{font:400 16px/1.5 var(--sans); color:#1B1B1B;}
+body.v4 .cx-gap.prop .qx-f{display:flex; flex-direction:column; gap:6px; align-items:flex-start;} body.v4 .cx-why, body.v4 .cx-spec em, body.v4 .cx-sub em{font:400 14px/1.45 var(--sans); font-style:normal; color:#525251;}
+body.v4 .cx-gap .savechip.st{grid-area:st; position:static; opacity:1; animation:none; justify-self:end;}
+body.v4 .cx-gap .qx-f input.wide{width:100%; max-width:520px;}
+body.v4 .cx-nw{display:inline-flex; align-items:baseline; gap:12px; flex-wrap:wrap;} body.v4 .cx-nw em{font:400 12px/1.3 var(--mono); font-style:normal; letter-spacing:.06em; color:#525251;}
+body.v4 .cx-gap .qx-f input.cx-n{width:140px;} body.v4 .cx-gap .qx-f input.cx-n.y{width:72px;}
+body.v4 .cx-multi{display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;}
+body.v4 .cx-multi.open{display:flex; flex-direction:column; align-items:flex-start; gap:16px; width:100%;} body.v4 .cx-tagrow{display:flex; gap:8px; flex-wrap:wrap;}
+body.v4 .cx-multi .dq-tag.subtle, body.v4 .cx-f .dq-tag.subtle{white-space:normal;}
+body.v4 .cx-ticks{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px 32px; width:100%;} body.v4 .cx-ticks.c3{grid-template-columns:repeat(3, minmax(0,1fr));} body.v4 .cx-ticks.c1{grid-template-columns:1fr;}
+/* Checkbox (472:54350) */
+body.v4 .fck{display:flex; align-items:flex-start; gap:12px; cursor:pointer; font:400 16px/1.5 var(--sans); color:#1B1B1B; position:relative;}
+body.v4 .fck input{position:absolute; opacity:0; width:20px; height:20px; margin:2px 0 0; cursor:pointer;}
+body.v4 .fck i{flex:none; box-sizing:border-box; width:20px; height:20px; margin-top:2px; border:1px solid #1B1B1B; border-radius:4px; background:#fff; display:inline-flex; align-items:center; justify-content:center;}
+body.v4 .fck input:checked + i{background:#1B1B1B;} body.v4 .fck input:checked + i::after{content:""; width:10px; height:5px; margin-bottom:3px; border-left:1.5px solid #fff; border-bottom:1.5px solid #fff; transform:rotate(-45deg);}
+body.v4 .fck input:focus-visible + i{outline:2px solid #006DFF; outline-offset:2px;} body.v4 .fck input:disabled + i{border-color:#A5A3A1; background:#DCDAD7;} body.v4 .fck:hover i{box-shadow:0 0 0 1px #1B1B1B;}
+body.v4 .cx-grps{display:flex; flex-direction:column; width:100%; border-top:1px solid #DCDAD7;}
+body.v4 .cx-g{display:flex; flex-direction:column; border-bottom:1px solid #DCDAD7;} body.v4 .cx-g.on{padding-bottom:16px;}
+body.v4 .cx-gh{all:unset; box-sizing:border-box; display:flex; align-items:center; gap:12px; padding:12px 0; cursor:pointer;} body.v4 .cx-gh:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .cx-gh b{font:500 16px/1.5 var(--sans); color:#1B1B1B; flex:1;} body.v4 .cx-gh .m{font:400 14px/1.45 var(--sans); color:#525251;} body.v4 .cx-gh svg{transition:transform .15s;} body.v4 .cx-g.on .cx-gh svg{transform:rotate(180deg);}
+body.v4 .cx-spec, body.v4 .cx-sub{display:flex; flex-direction:column; gap:8px; width:100%; max-width:520px;} body.v4 .cx-spec label, body.v4 .cx-subl{font:500 14px/1.45 var(--sans); color:#1B1B1B;}
+body.v4 .cx-gap .cx-spec input.dq-in{height:48px; min-height:48px; width:100%; padding:11px 16px; border:1px solid #DCDAD7; border-radius:8px; background:#fff;}
+body.v4 .cx-gap .cx-spec input.dq-in:focus{border:1px solid #006DFF; box-shadow:inset 0 0 0 1px #006DFF; padding:11px 16px;}
+body.v4 .cx-save{display:flex; align-items:center; gap:16px; flex-wrap:wrap; padding-top:24px;}
+/* carried rows with more than one part */
+body.v4 .cx-f .v.parts{display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 10px;} body.v4 .cx-f .v .sep{font-style:normal; color:#525251;} body.v4 .cx-f .v .part{display:inline-flex; align-items:baseline; gap:6px;} body.v4 .cx-f .v .part small{font:400 14px/1.45 var(--sans); color:#525251;}
+/* other targets and plans */
+body.v4 .cx-olist{display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:8px 0 24px;} body.v4 .cx-olist + .cx-olist{border-top:1px solid #DCDAD7; padding-top:16px;} body.v4 .cx-olist .ac-list, body.v4 .cx-olist > .ac{width:100%;}
+body.v4 .cx-none{display:flex; align-items:center; justify-content:space-between; gap:24px; width:100%; font:400 16px/1.5 var(--sans); color:#525251;}
+body.v4 .ac-h.st{cursor:default;} body.v4 .ac-h .lk.wide{width:auto; flex:0 1 auto; text-align:left;} body.v4 .ac-h:disabled{cursor:default;}
+/* answer by question */
+body.v4 .cx-headb{display:inline-flex; gap:12px; flex-wrap:wrap; justify-content:flex-end;}
+body.v4 .ac.qc .qt{display:flex; flex-direction:column; gap:2px; margin-left:4px; min-width:0;} body.v4 .ac.qc .qt .m{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .ac.qc .fgq{display:inline-flex; align-items:baseline; gap:8px;} body.v4 .ac.qc .fgq b{font:500 24px/1.4 var(--sans); letter-spacing:-.01em; margin:0;} body.v4 .ac.qc .fgq .un{font:400 12px/1.3 var(--mono); letter-spacing:.06em; color:#525251;}
+body.v4 .lbx.dd .lbx-h{display:block; padding:12px 12px 4px; font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251;}
+@media (max-width:899px){ body.v4 .cx-gap.dr{grid-template-columns:minmax(0,1fr) auto;} body.v4 .cx-gap .cx-ctl, body.v4 .cx-gap .cx-ctl:has(.cx-multi.open){grid-area:f; grid-column:auto; grid-row:auto; width:100%;} }
+@media (max-width:699px){ body.v4 .cx-ticks, body.v4 .cx-ticks.c3{grid-template-columns:1fr;} body.v4 .cx-none{flex-direction:column; align-items:flex-start; gap:12px;} body.v4 .cx-fold{flex-wrap:wrap;} body.v4 .cx-headb{justify-content:flex-start;} body.v4 .ac.qc .ac-h{flex-wrap:nowrap; align-items:flex-start;} body.v4 .ac.qc .ac-h .sp{display:none;} body.v4 .ac.qc .qt{flex:1;} }
+
+body.v4 .cx-gap .qx-f .flink.sub, body.v4 .cx-gap .qx-f .flink.ul, body.v4 .cx-f .flink.ul, body.v4 .cx-multi .flink.ul{font:500 14px/1.45 var(--sans); width:auto; height:auto; min-height:0; padding:0; border:0;}
+body.v4 .cx-saved{grid-area:st; justify-self:end; display:inline-flex; align-items:center; gap:4px; padding:4px 8px; border-radius:4px; background:var(--dq-acc); color:var(--dq-on); font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase;}
+body.v4 table.px-t .cx-spec{margin-top:8px;} body.v4 table.px-t .cx-spec input.dq-in, body.v4 .dq-q .cx-spec input.dq-in{box-sizing:border-box; height:48px; width:100%; padding:11px 16px; border:1px solid #DCDAD7; border-radius:8px; background:#fff; font:400 16px/24px var(--sans);}
+body.v4 .dq-q .cx-spec{margin-top:4px;}
+
+/* ---- [Report] Governance & Equity (build instruction 16.12.2026): final components only. Start blocks, folding blocks, the sector plan table, the evidence row, "Not asked" lines */
+body.v4 .gepage .ge-p{display:flex; flex-direction:column;}
+body.v4 .ge-sq{display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding:24px 0; border-top:1px solid #DCDAD7;} body.v4 .dq-intro + .ge-sq{border-top:0; padding-top:8px;}
+body.v4 .ge-sqh{display:flex; align-items:flex-start; gap:16px; width:100%;} body.v4 .ge-sqh .dq-t{flex:1;} body.v4 .ge-sqh .qx-chip{flex:none; margin-top:3px;}
+body.v4 .ge-n{flex:none; width:28px; height:28px; border-radius:50%; border:1px solid #1B1B1B; display:inline-flex; align-items:center; justify-content:center; font:500 14px/1 var(--sans); color:#1B1B1B;}
+body.v4 .ge-sq > .dq-h, body.v4 .ge-sq > .cx-ticks, body.v4 .ge-sq > .cx-spec, body.v4 .ge-sq > .ge-cons{margin-left:44px; width:calc(100% - 44px);}
+body.v4 .ge-cons{display:block; box-sizing:border-box; padding:12px 16px; border-radius:8px; background:#F7F5F2; border:1px solid #DCDAD7; font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .gtc{cursor:help;} body.v4 .gtc:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .cx-gap.ge{align-items:start;} body.v4 .cx-gap.ge > .l{padding-top:3px;} body.v4 .cx-gap .cx-ctl.wide{width:100%;}
+body.v4 textarea.dq-in.line, body.v4 .cx-gap textarea.dq-in.line{height:auto; min-height:28px; padding:0 0 3px; border:0; border-bottom:1px solid #1B1B1B; border-radius:0; background:none; box-shadow:none; font:400 16px/1.5 var(--sans); width:100%; max-width:640px;}
+body.v4 textarea.dq-in.line:focus{border-bottom:2px solid #006DFF; padding-bottom:2px; box-shadow:none;}
+body.v4 .dq-a.w720{width:720px; max-width:100%;}
+body.v4 .ge-ev{display:inline-flex; align-items:center; gap:8px 12px; flex-wrap:wrap;} body.v4 .ge-ev .dq-tag{white-space:normal; text-transform:none; font:400 12px/1.3 var(--mono); letter-spacing:.02em;}
+body.v4 .ge-ev .dq-tag button{all:unset; cursor:pointer; margin-left:6px; font:400 14px/1 var(--sans);} body.v4 .ge-ev .dq-tag button:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .ge-lk{display:inline-flex; flex-direction:column; gap:4px;} body.v4 .ge-lk input, body.v4 .ge-pg input{width:260px; max-width:100%; height:28px; padding:0 0 3px; border:0; border-bottom:1px solid #1B1B1B; background:none; font:400 16px/1.5 var(--sans); color:#1B1B1B; outline:none; border-radius:0;}
+body.v4 .ge-lk input:focus, body.v4 .ge-pg input:focus{border-bottom:2px solid #006DFF; padding-bottom:2px;} body.v4 .ge-lk em{font:400 14px/1.45 var(--sans); font-style:normal; color:#525251;}
+body.v4 .ge-pg{display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap; width:100%; font:400 14px/1.45 var(--sans); color:#525251;} body.v4 .ge-pg input{width:200px;}
+body.v4 .ge-bud{display:flex; gap:16px 40px; flex-wrap:wrap;} body.v4 .ge-bud label{display:flex; flex-direction:column; gap:6px; font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .ge-b .cx-fb .ge-bm{font:400 14px/1.45 var(--sans); color:#525251; white-space:nowrap;} body.v4 .ge-b + .ge-b{margin-top:0;} body.v4 .ge-b .cx-fold{border-bottom-color:transparent;} body.v4 .ge-b.open .cx-fold{border-bottom-color:#DCDAD7;}
+body.v4 .ge-b.open{padding-bottom:24px;}
+body.v4 .dpane .content.sec .ge-act{font:400 14px/1.45 var(--sans); color:#525251; margin:16px 0 0; max-width:820px;}
+body.v4 .ge-l2{margin-top:16px;}
+body.v4 .ge-tw{width:100%;} body.v4 table.ge-t{width:100%; border-collapse:collapse; margin-top:8px;}
+body.v4 table.ge-t th{font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#525251; text-align:left; padding:16px 16px 12px 0; border-bottom:1px solid #1B1B1B;}
+body.v4 table.ge-t tbody th{font:400 16px/1.5 var(--sans); letter-spacing:0; text-transform:none; color:#1B1B1B; border-bottom:1px solid #DCDAD7; padding:16px 16px 16px 0; vertical-align:top; white-space:nowrap;}
+body.v4 table.ge-t td{padding:14px 16px 14px 0; border-bottom:1px solid #DCDAD7; vertical-align:top;} body.v4 table.ge-t td:nth-child(3){width:40%;}
+body.v4 table.ge-t .lbx.dd{width:auto; display:inline-block;} body.v4 table.ge-t .lbx.dd .lbx-t{width:auto; min-height:28px; height:auto; padding:0 0 3px; border:0; border-bottom:1px solid #1B1B1B; border-radius:0; background:none; box-shadow:none; gap:8px;}
+body.v4 table.ge-t .lbx.dd.open .lbx-t, body.v4 table.ge-t .lbx.dd .lbx-t:focus-visible{border-bottom:2px solid #006DFF; padding-bottom:2px;} body.v4 table.ge-t .lbx.dd.empty .lbx-v{color:#1B1B1B;}
+body.v4 .ge-na{display:flex; flex-direction:column; margin-top:16px; border-top:1px solid #DCDAD7;} body.v4 .ge-na > div{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid #DCDAD7; font:400 14px/1.45 var(--sans); color:#525251;} body.v4 .ge-na > div > span:nth-child(2){flex:1;}
+body.v4 .ge-pl{padding-top:24px; border-top:0;} body.v4 .ge-w .invbar .l1 .v:empty{display:none;}
+body.v4 .gepage .dq-q:last-child{border-bottom:0;}
+body.v4 .btn.cta:disabled{background:#DCDAD7 !important; color:#A5A3A1 !important; cursor:default;}
+@media (max-width:699px){
+  body.v4 .ge-sq > .dq-h, body.v4 .ge-sq > .cx-ticks, body.v4 .ge-sq > .cx-spec, body.v4 .ge-sq > .ge-cons{margin-left:0; width:100%;} body.v4 .ge-sqh{flex-wrap:wrap;} body.v4 .ge-sqh .dq-t{flex:1 1 calc(100% - 60px);}
+  body.v4 table.ge-t thead{display:none;} body.v4 table.ge-t, body.v4 table.ge-t tbody, body.v4 table.ge-t tr, body.v4 table.ge-t th, body.v4 table.ge-t td{display:block; width:auto !important;}
+  body.v4 table.ge-t tr{padding:16px 0; border-bottom:1px solid #DCDAD7;} body.v4 table.ge-t tbody th{border:0; padding:0 0 8px; font-weight:500; white-space:normal;} body.v4 table.ge-t td{border:0; padding:8px 0;}
+  body.v4 table.ge-t td::before{content:attr(data-l); display:block; font:400 14px/1.45 var(--sans); color:#525251; margin-bottom:4px;}
+  body.v4 .ge-na > div{flex-wrap:wrap;} body.v4 .ge-b .cx-fb{flex-wrap:wrap;} body.v4 .ge-b .cx-fb .ge-bm{white-space:normal; flex:1 1 100%; padding-left:28px;} body.v4 .dq-a.w720{width:100%;}
+}
+
+body.v4 table.ge-t td:nth-child(2){white-space:nowrap; width:1%;} body.v4 table.ge-t .lbx.dd .lbx-v{white-space:nowrap;} body.v4 table.ge-t td:nth-child(4){width:26%;}
+@media (max-width:699px){ body.v4 table.ge-t td:nth-child(2){white-space:normal;} }
+
+@media (max-width:699px){ body.v4 .fcard.miss .ms{flex-wrap:wrap;} body.v4 .fcard.miss .ms .flink{white-space:normal;} }
+
+/* the Saved sign lies on top of the page and never takes a click */
+body.v4 .savechip{pointer-events:none;}
+
+/* ---- Selection dot (Michael, 16 December 2026). The final components have a Checkbox and no radio, so the dot for "one of these" takes the Checkbox's measures and colours:
+   20 px, a 1 px line, filled when chosen, with a dot in the ground's colour where the Checkbox has its check. Light grounds and the dark overlays (Layer=Inverse). */
+body.v4 .radio, body.v4 .ivfpanel .or .rd, body.v4 .ivgwp .op .rd{box-sizing:border-box; width:20px; height:20px; margin-top:0; border:1px solid #1B1B1B; border-radius:50%; background:#fff; box-shadow:none; flex:none; position:relative; display:inline-flex; align-items:center; justify-content:center;}
+body.v4 .secrow3.on .radio, body.v4 .pickrow.on .radio, body.v4 .ivfpanel .or.on .rd, body.v4 .ivgwp .op.on .rd{border:1px solid #1B1B1B; background:#1B1B1B; box-shadow:none;}
+body.v4 .secrow3.on .radio::after, body.v4 .pickrow.on .radio::after, body.v4 .ivfpanel .or.on .rd::after, body.v4 .ivgwp .op.on .rd::after{content:""; position:static; inset:auto; width:8px; height:8px; border-radius:50%; background:#fff;}
+body.v4 .modal .radio{border-color:#F7F5F2; background:transparent;}
+body.v4 .modal .secrow3.on .radio, body.v4 .modal .pickrow.on .radio{border-color:#F7F5F2; background:#F7F5F2;}
+body.v4 .modal .secrow3.on .radio::after, body.v4 .modal .pickrow.on .radio::after{background:#1B1B1B;}
+body.v4 .modal .dim3 .radio{border-color:#A5A3A1 !important;}
+
+/* ---- [Inventory] Create new inventory (16 December 2026): the overlay's own bits. Everything else is the import overlay's. */
+body.v4 .modal .ivc-ctx{display:block; font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#A5A3A1; margin-bottom:8px;}
+body.v4 .modal .ivc-lab{display:block; font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#A5A3A1; margin-top:24px;}
+body.v4 .modal .ivc-f{display:flex; flex-direction:column; gap:8px; margin-top:24px; align-items:flex-start;}
+body.v4 .modal .ivc-fl{font:500 14px/1.45 var(--sans); color:#F7F5F2;}
+body.v4 .modal .ivc-f .lbx{width:360px; max-width:100%;} body.v4 .modal .ivc-f .lbx .lbx-t{width:100%; height:48px;}
+body.v4 .modal .ivc-f input{width:100%; height:48px; padding:0 16px; font:400 16px var(--sans);}
+body.v4 .modal .ivc-f input::placeholder{color:#A5A3A1;} body.v4 .modal .ivc-f input:focus-visible{outline:0; border-color:#006DFF;}
+body.v4 .modal .ivc-opts{display:flex; flex-direction:column; gap:12px;} body.v4 .modal .ivc-opts:empty{display:none;}
+body.v4 .modal .ivc-opts .secrow3{display:flex; gap:16px; align-items:flex-start; text-align:left; padding:20px 24px; background:transparent; border:1px solid rgba(247,245,242,.16); cursor:pointer;}
+body.v4 .modal .ivc-opts .secrow3:hover{background:rgba(247,245,242,.06);}
+body.v4 .modal .ivc-opts .secrow3.on{background:rgba(247,245,242,.16); border:2px solid #F7F5F2; padding:19px 23px;}
+body.v4 .modal .ivc-opts .secrow3:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .modal .ivc-opts .secrow3 .radio{margin-top:2px;}
+body.v4 .modal .ivc-ot{display:flex; flex-direction:column; gap:2px; flex:1; min-width:0;} body.v4 .modal .ivc-ot .t{font:500 16px/1.5 var(--sans); color:#F7F5F2;}
+body.v4 .modal .ivc-ot .micro{font:400 14px/1.45 var(--sans) !important; color:#A5A3A1;}
+body.v4 .modal .ivc-file{display:flex; align-items:center; gap:16px; padding:20px 24px; border:1px dashed rgba(247,245,242,.16); border-radius:14px; flex-wrap:wrap;}
+body.v4 .modal .ivc-read{align-items:center; gap:6px;}
+body.v4 .modal .ivc-rows > div{display:flex; gap:16px; padding:14px 0; border-bottom:1px solid rgba(247,245,242,.16);}
+body.v4 .modal .ivc-rows span{width:200px; flex:none; font:400 14px/1.45 var(--sans); color:#A5A3A1;} body.v4 .modal .ivc-rows b{font:500 16px/1.5 var(--sans); color:#F7F5F2;}
+body.v4 .modal .ivc-note{display:block; margin-top:16px; font:400 14px/1.45 var(--sans);}
+body.v4 .modal .ivc-cks{display:flex; flex-direction:column; gap:12px;} body.v4 .modal .ivc-ck{display:flex; align-items:center; gap:12px; font:500 16px/1.5 var(--sans); color:#F7F5F2; cursor:pointer;}
+body.v4 .modal .ivc-ck .cb{display:inline-flex; align-items:center; justify-content:center; font-size:13px; line-height:1; cursor:pointer;} body.v4 .modal .ivc-ck .cb:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .modal .ivc-gwp{display:flex; flex-direction:column; gap:4px; margin-top:24px; padding-top:20px; border-top:1px solid rgba(247,245,242,.16);} body.v4 .modal .ivc-gwp b{font:500 16px/1.5 var(--sans); color:#F7F5F2;}
+body.v4 .modal h2:focus{outline:0;}
+body.v4 .ivhome #ivnew-btn{cursor:pointer;}
+@media (max-width:760px){ body.v4 .modal .ivc-file .ivc-ot{flex-basis:100%;} body.v4 .modal .ivc-rows > div{flex-direction:column; gap:2px;} body.v4 .modal .ivc-rows span{width:auto;} body.v4 .modal .ivc-opts .secrow3{padding:16px;} body.v4 .modal .ivc-opts .secrow3.on{padding:15px;} }
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -3795,7 +3956,8 @@ function secList() {
       pct: c.imported ? pxCount().done / (pxCount().all || 1) : 0,
       label: c.imported && pxCount().left ? pxCount().left + ' line' + (pxCount().left === 1 ? '' : 's') + ' left' : '',
       meta: !c.imported ? 'Opens when your plan is imported' : pxCount().left ? pxCount().left + ' of ' + pxCount().all + ' lines left' : 'Answered for ' + pxSay() },
-    { id: 'ge', nm: 'Governance & Equity', route: null, st: 'todo', pct: 0, meta: '5 questions · direct entry' },
+    { id: 'ge', nm: 'Governance & Equity', route: '#/sec/ge', st: orgHas('section', 'ge') ? geCount().st : 'todo', pct: orgHas('section', 'ge') ? geCount().ans / (geCount().all || 1) : 0,
+      label: orgHas('section', 'ge') && geCount().st === 'prog' ? geCount().reqLeft + ' required left' : '', meta: orgHas('section', 'ge') ? geMeta() : '' },
   ].filter(s => orgHas('section', s.id)); /* the organisation decides the sections: Governance & Equity is C40's (Michael, 10 December 2026) */
 }
 const doneCount = () => secList().filter(s => s.st === 'done').length;
@@ -3839,10 +4001,17 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.1.0';
+const PROTO_VERSION = 'V4.1.1';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.1.1', d: '16 December 2026', items: [
+    'Report, Climate Action Plan is simpler to approach: each field has the control that fits its question, co-benefits are in four groups, a new action is added in the same card as the others, and you can answer one question for all actions at a time.',
+    'Report has a new tab for C40 cities, Governance & Equity. Three answers at the start decide which questions follow.',
+    'The "Saved" label now lights up for two seconds right beside the value you filled in. In Progress & Outcomes it no longer lands on the row below.',
+    'Where you choose one of several, the dot for the chosen one is now a filled circle of the same size as the others.',
+    'Report, Progress & Outcomes: a long answer in a drop-down list is cut with "…" and no longer spills onto a new line.',
+    'Report, Overview: the line about Monitor stays inside its dark card.' ] },
   { v: 'V4.1.0', d: '16 December 2026', items: [
     'The whole prototype now uses the final design: the same colours, buttons, labels and drop-down lists on every page.',
     'The logo is the final one, with white leaves. The coloured logo at the foot of the pages is gone.',
@@ -4048,7 +4217,7 @@ views['#/home'] = () => {
   </section>`}
   <section class="lsec" style="border-bottom:none;">
     <span class="kicker">New in Digital Service</span>
-    <div class="card" style="flex-direction:row; align-items:center; justify-content:space-between; gap:24px;">
+    <div class="card newrow" style="flex-direction:row; align-items:center; justify-content:space-between; gap:24px;">
       <div style="display:flex; flex-direction:column; gap:6px;">
         <strong style="font-size:20px;">Report now reads your plan as PDF</strong>
         <span class="sub">Upload Riverton’s climate action plan and Report extracts targets, goals and actions for you to check — nothing enters your draft until you approve it.</span>
@@ -4104,13 +4273,13 @@ views['#/report'] = () => {
           <div class="kf"><span class="lb">Total emissions 2026</span><span class="fg"><b class="num">${fmt(invTotal())}</b><em>tCO₂e</em></span><span class="cp">${pc(invTotal())} tCO₂e per capita · ${invSrc().line}</span></div>
           <div class="kf"><span class="lb">Against the 2019 baseline</span><span class="fg"><b class="num">−${cut}%</b></span><span class="cp">1.690.000 tCO₂e in 2019 · City Profile · Emissions Inventory</span></div>
           <div class="kf"><span class="lb">Highest probability hazard</span><span class="fg"><b class="sf">River flooding</b></span><span class="cp">Riverside districts most affected · Risk Assessment · completed by Maria Keller</span></div>
-          ${D().mon && cityHas('monitor') ? `<div class="kf mon"><span class="h">See what your report adds up to</span>
+          ${D().mon && cityHas('monitor') ? `<div class="kf kmon"><span class="h">See what your report adds up to</span>
             <span class="cp">Monitor draws the report as it stands today: emissions, actions, adaptation and recognition.</span>
             <div class="rw"><button class="fbtn act s" onclick="go('#/monitor')">Open in Monitor <span aria-hidden="true">→</span></button>
               ${cityHas('summary') ? `<a class="flink inv" href="#/monitor/council-report" target="_blank" onclick="return monCouncil(this)">Summary for decision makers</a>` : ''}</div></div>` : ''}
         </div>` : `<div class="fcard"><span class="lp-m">Insights appear here as your report fills in.</span></div>`}
         <div class="fcard miss"><span class="fc-eye">Still missing</span>
-          ${(d.hasData ? [['Bring in your climate action plan', 'Import from Plan', '#/sec/cap'], ['Progress &amp; Outcomes', 'After actions', '#/sec/progress']].concat(orgHas('section', 'ge') ? [['Governance &amp; Equity', '5 questions', '']] : [])
+          ${(d.hasData ? [['Bring in your climate action plan', 'Import from Plan', '#/sec/cap'], ['Progress &amp; Outcomes', 'After actions', '#/sec/progress']].concat(orgHas('section', 'ge') && geCount().st !== 'done' ? [['Governance &amp; Equity', geCount().st === 'todo' ? 'Start with three answers' : `${geCount().reqLeft} required left`, '#/sec/ge']] : [])
             : [['Everything, and that is fine', 'Start anywhere', '#/sec/profile'], ['City Profile is the quickest win', '2 minutes', '#/sec/profile']])
             .map(m => `<div class="ms"><span>${m[0]}</span>${m[2] ? `<a class="flink arr" href="${m[2]}">${m[1]} <span aria-hidden="true">→</span></a>` : `<span class="g">${m[1]}</span>`}</div>`).join('')}
         </div>
@@ -4754,7 +4923,7 @@ views['#/profile'] = () => {
   const u = ST.user;
   const uf = (label, key) => `<div class="pf"><span class="plabel">${label}</span>
     <div class="pval"><span class="val" style="font-size:15px; font-weight:400;" contenteditable="true" spellcheck="false" data-k="u:${key}">${u[key]}</span></div></div>`;
-  const member = (nm, tag, meta, role) => `<div class="softcard" style="flex-direction:row; align-items:center; justify-content:space-between; gap:16px; padding:18px 24px;">
+  const member = (nm, tag, meta, role) => `<div class="softcard tmrow" style="flex-direction:row; align-items:center; justify-content:space-between; gap:16px; padding:18px 24px;">
     <div style="display:flex; flex-direction:column; gap:3px;">
       <span style="font-size:14px; font-weight:700;">${nm}${tag ? ` <span class="pchip" style="margin-left:6px;">${tag}</span>` : ''}</span>
       <span class="micro num">${meta}</span></div>
@@ -4804,7 +4973,7 @@ views['#/profile'] = () => {
       <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
         <h3>Team &amp; permissions</h3>
         <button class="btn2" title="Joins the prototype in the next increment">+ Add colleague</button></div>
-      ${member('Elena Vidal (you)', 'GCoM CONTACT', 'elena.vidal@riverton.gov · GCoM contact for Riverton', 'City Manager')}
+      ${member('Elena Vidal (you)', 'GCoM CONTACT', `${CITY().user.email || 'elena.vidal@riverton.gov'} · GCoM contact for Riverton`, 'City Manager')}
       ${member('Maria Keller', '', 'maria.keller@riverton.gov · Last active 14 May', 'City User')}
       ${member('Jonas Berg', '', 'jonas.berg@riverton.gov · Invited — awaiting first login', 'City User')}
       <div class="pfgrid">
@@ -4871,8 +5040,8 @@ views['#/review'] = () => {
        ['Risk Assessment', 'Completed by Maria Keller, 14 May', ''],
        ['Climate Action Plan', `Imported from your plan · ${ST.cap.imported ? cxActs().length : 10} actions`, '#/sec/cap'],
        ['Progress & Outcomes', ST.cap.imported ? `Answered for ${pxSay()}` : 'Answered for every target, goal and action', '#/sec/progress'],
-       ['Governance & Equity', '5 questions answered', '']].filter(x => x[0] !== 'Governance & Equity' || orgHas('section', 'ge')).map(([nm, meta, route]) => ({
-         nm, meta, route, st: '✓ Complete' }))
+       ['Governance & Equity', orgHas('section', 'ge') ? geMeta() : '', '#/sec/ge']].filter(x => x[0] !== 'Governance & Equity' || orgHas('section', 'ge')).map(([nm, meta, route]) => ({
+         nm, meta, route, st: nm === 'Governance & Equity' ? ({ done: '✓ Complete', prog: 'In progress', todo: 'Not started' })[geCount().st] : '✓ Complete' }))
     : secList().map(s => ({ nm: s.nm, meta: s.meta + (s.id === 'inv' ? repNewerTail() : ''), route: s.route,
         st: s.st === 'done' ? '✓ Complete' : s.st === 'prog' ? 'In progress' : 'Not started' }));
   const list = rows.map(x => `
@@ -4915,8 +5084,8 @@ views['#/review'] = () => {
         <span class="kicker" style="font-size:11px; color:var(--grey);">Report sections — ${doneCount() + ' of ' + secList().length /* V3.2 fix 3: from Report's state, as Overview */} complete</span>
         ${list}
         <div style="display:flex; align-items:center; gap:18px; margin-top:12px;">
-          <button class="btn cta" onclick="openOv('submit')">Submit to GCoM</button>
-          <span class="micro" style="font-size:13px;">Draft → In review → Approved by GCoM · only a City Manager can submit — you are signed in as one</span>
+          <button class="btn cta" ${orgHas('section', 'ge') && geCount().st !== 'done' ? 'disabled title="Governance &amp; Equity has required answers left"' : ''} onclick="openOv('submit')">Submit to GCoM</button>
+          <span class="micro" style="font-size:13px;">${orgHas('section', 'ge') && geCount().st !== 'done' ? `Governance &amp; Equity has ${geCount().st === 'todo' ? 'not been started' : geCount().reqLeft + ' required answer' + (geCount().reqLeft === 1 ? '' : 's') + ' left'}. It must be complete before you can submit. ` : ''}Draft → In review → Approved by GCoM · only a City Manager can submit — you are signed in as one</span>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:16px;">
@@ -5058,6 +5227,7 @@ function ovBody() {
   if (OV.kind === 'pub') return pubOv();
   if (OV.kind === 'inv') return invOv();
   if (OV.kind === 'invnew') return invNewOv();
+  if (OV.kind === 'ivcreate') return ivCreateOv();
   if (OV.kind === 'cap') return capOv();
   if (OV.kind === 'qxfile') return `
     <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
@@ -5160,6 +5330,136 @@ function twoPane(band, step, body, foot, about) {
       ${about || ''}
     </div>
   </div>`;
+}
+/* ================================================================== [Inventory] Create new inventory (Michael, 16 December 2026)
+   "+ New inventory" on Your inventories opens this overlay. Three ways in: upload, copy, blank.
+   Sketch: Figma, page "Demo - December", section "Draft · Inventory / Create new inventory (16.12)" (497:10701).
+   Steps: upload and copy 3 (year and way in · the file or the inventory · emission factors), blank 2 (year and way in · emission factors).
+   GWP is stated, not chosen: IPCC AR5 is the standard (Michael, 16 December).
+   Prototype: the new inventory is a row on Your inventories. Like the other years it cannot be opened, only Emissions Inventory 2026 is built out. */
+const IVC_WAYS = [['up', 'Upload an inventory', 'Bring in an inventory you have in an eCRF file. The file is checked before anything is saved.', 'Next: Choose the file'],
+  ['copy', 'Use a copy of an inventory', 'Start from one of your earlier inventories, or from a public one, and change what is different this year.', 'Next: Choose the inventory'],
+  ['blank', 'Start with a blank inventory', 'Empty tables for every sector. You choose the emission factors and fill in the rest yourself.', 'Next: Emission factors']];
+const IVC_WHAT = [['act', 'Activity data'], ['fac', 'Emission factors'], ['keys', 'Notation keys and their explanations'], ['src', 'Sources and notes']];
+const IVC_GWP = 'IPCC AR5 (100-year)';
+const ivAllInv = () => ((typeof ST !== 'undefined' && ST && ST.iv && ST.iv.created) || []).concat(D().invList);
+const ivcFree = () => { const taken = ivAllInv().map(r => r[0]), out = []; for (let y = 2027; y >= 2020; y--) if (!taken.includes(String(y))) out.push(String(y)); return out; };
+const ivcOther = () => CITIES[SCENARIO_CITY[S.scenario] === 'sonrisa' ? 'riverton' : 'sonrisa'].name;
+const ivcFile = () => `${CITY().name} eCRF ${OV.c.year}.xlsx`;
+const ivcFromName = () => OV.c.pub ? `${OV.c.pub}, Emissions Inventory 2026` : `Emissions Inventory ${ivAllInv()[OV.c.from][0]}`;
+function ivCreateOpen() {
+  IV(); OV = { kind: 'ivcreate', step: 1, inv: true, back: '#ivnew-btn' };
+  OV.c = { year: ivcFree()[0] || '', way: null, file: null, reading: false, from: 0, pub: null, q: '', what: { act: true, fac: true, keys: true, src: false }, fac: null };
+  ivcRender('ivc-year-lbx');
+}
+function ivcRender(focusId) { renderOv(); lbxMount(); const el = focusId && document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
+function ivcSet(k, v, focusId) { OV.c[k] = v; ivcRender(focusId); }
+function ivcWay(w) { const c = OV.c; if (c.way !== w) { c.way = w; c.fac = null; } ivcRender('ivc-way-' + w); }
+function ivcGo(n) {
+  const c = OV.c; ovTimers.forEach(clearTimeout); ovTimers = []; c.reading = false;
+  if (n === 2 && c.way === 'blank') n = 3;
+  if (n === 3 && !c.fac) c.fac = ivcFacs()[0][0];
+  OV.step = n; ivcRender('ivc-h');
+}
+function ivcBack() { ivcGo(OV.step === 3 && OV.c.way !== 'blank' ? 2 : 1); }
+function ivcTake(name) { const c = OV.c; c.reading = true; c.file = null; ivcRender(); ovTimers.push(setTimeout(() => { if (!OV || OV.kind !== 'ivcreate') return; c.reading = false; c.file = name || ivcFile(); ivcRender('ivc-next'); }, 900)); }
+function ivcFrom(i) { OV.c.from = i; OV.c.pub = null; ivcRender('ivc-from-' + i); }
+function ivcPub(name) { OV.c.pub = name; ivcRender('ivc-pubrow'); }
+function ivcSearch(v) { OV.c.q = v; const el = document.getElementById('ivc-pub'); if (el) el.innerHTML = ivcPubHtml(); }
+function ivcPubHtml() {
+  const c = OV.c, q = c.q.trim().toLowerCase(), o = ivcOther();
+  if (q.length < 2) return '';
+  if (!o.toLowerCase().includes(q)) return `<span class="micro" role="status">No public inventory found for “${esc(c.q.trim())}”.</span>`;
+  return `<button class="secrow3 ${c.pub ? 'on' : ''}" id="ivc-pubrow" role="radio" aria-checked="${!!c.pub}" onclick="ivcPub('${o}')"><span class="radio"></span>
+    <div class="ivc-ot"><span class="t">${o}, Emissions Inventory 2026</span><span class="micro">Public · GPC, BASIC level</span></div></button>`;
+}
+function ivcWhat(k) { OV.c.what[k] = !OV.c.what[k]; if (k === 'fac') OV.c.fac = null; ivcRender('ivc-what-' + k); }
+/* the factor choices of the last step follow the way in */
+function ivcFacs() {
+  const c = OV.c, S2 = IV_FICTION.sets, out = [];
+  if (c.way === 'copy' && c.what.fac) out.push(['keep', 'Keep the factors from the copy', `The factors used in ${ivcFromName()}, activity by activity.`]);
+  if (c.way === 'up') out.push(['keep', 'Keep the factors from the file', 'The factors the file has for each activity.']);
+  out.push(['ipcc', S2.ipcc.name, 'The global default factor for every activity.']);
+  if (SCENARIO_CITY[S.scenario] !== 'sonrisa') out.push(['nat', S2.meridia.long, 'National factors where they exist, and the IPCC defaults for the rest.']);
+  out.push(['later', 'Choose later', 'The inventory is created without factors. You choose them on the Emission factors page.']);
+  return out;
+}
+function ivcCreate() {
+  const c = OV.c, iv = IV(), fac = ivcFacs().find(f => f[0] === c.fac), how = c.way === 'up' ? `Uploaded from ${c.file}` : c.way === 'copy' ? `A copy of ${ivcFromName()}` : 'Started blank';
+  const facLine = c.fac === 'later' ? 'no emission factors chosen yet' : c.fac === 'keep' ? (c.way === 'up' ? 'the factors of the file' : 'the factors of the copy') : fac[1];
+  const pct = c.way === 'blank' ? 0 : c.way === 'copy' && !c.what.act ? 0 : 1;
+  (iv.created = iv.created || []).unshift([c.year, 'WORKING', pct, `Created today · ${how} · ${facLine} · GWP ${IVC_GWP}`, true]);
+  iv.created.sort((a, b) => b[0] - a[0]);
+  OV.inv = false; closeOv();
+  if (location.hash !== '#/inventory') go('#/inventory'); else render();
+  const row = document.getElementById('ivrow-' + c.year); if (row) { row.scrollIntoView({ block: 'center' }); row.focus({ preventScroll: true }); }
+}
+function ivCreateOv() {
+  const c = OV.c, n = c.way === 'blank' ? 2 : 3, shown = OV.step === 3 ? n : OV.step, name = `Emissions Inventory ${c.year}`;
+  const band = `<span class="bandtag">${chip('inventory')}Inventory</span> A new inventory stays a draft in the Inventory app until you mark it Ready to Report`;
+  const about = rows => `<aside class="ovabout"><strong style="font-size:16px;">You are making:<br>${name}</strong>${rows.map(([k, v]) => `<div><span class="k3">${k}</span><span class="v3">${v}</span></div>`).join('')}</aside>`;
+  const head = (ctx, h, sub) => `<div><span class="ivc-ctx">${ctx}</span><h2 id="ivc-h" tabindex="-1">${h}</h2><span class="sub" style="display:block; margin-top:8px;">${sub}</span></div>`;
+  const wayName = { up: 'Upload from an eCRF file', copy: 'A copy of an inventory', blank: 'A blank inventory' }[c.way];
+  const after = ['Afterwards', 'The inventory is added to Your inventories as a draft'];
+  const foot = (backLabel, backFn, note, nextLabel, nextFn, ok) => `<button onclick="${backFn}">${backLabel}</button><span class="micro">${note}</span>
+      <button class="btn${ok ? '' : ' dis'}" id="ivc-next" ${ok ? '' : 'disabled'} onclick="${nextFn}">${nextLabel}</button>`;
+  const NOTE = 'Nothing is created until the last step.';
+  const opt = (id, on, title, sub, fn) => `<button class="secrow3 ${on ? 'on' : ''}" id="${id}" role="radio" aria-checked="${on}" onclick="${fn}"><span class="radio"></span>
+        <div class="ivc-ot"><span class="t">${title}</span><span class="micro">${sub}</span></div></button>`;
+  if (OV.step === 1) {
+    const free = ivcFree(), have = ivAllInv().map(r => r[0]), W = IVC_WAYS.find(w => w[0] === c.way);
+    const steps = !c.way ? [['Step 1 · you are here', 'The year and the way in'], ['Then', 'The steps follow from the way in you choose']]
+      : [['Step 1 · you are here', 'The year and the way in']].concat(c.way === 'blank' ? [] : [['Step 2', c.way === 'up' ? 'The file is read and checked' : 'Choose the inventory to copy']], [[`Step ${n}`, 'Emission factors'], after]);
+    return twoPane(band, `Step 1 of ${n}`, `
+      ${head('Inventory · New inventory', 'Create a new inventory', 'Choose the year it covers and how you want to start. Everything can be changed afterwards.')}
+      <label class="ivc-f"><span class="ivc-fl">Inventory year</span>
+        <select id="ivc-year" data-lbx="dark" aria-label="Inventory year" onchange="ivcSet('year', this.value, 'ivc-year-lbx')">${free.map(y => `<option value="${y}"${y === c.year ? ' selected' : ''}>${y}</option>`).join('')}</select>
+        <span class="micro">${CITY().name} already has ${have.length === 1 ? 'an inventory' : 'inventories'} for ${ivList(have)}.</span></label>
+      <span class="ivc-lab" id="ivc-wl">How do you want to start?</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivc-wl">${IVC_WAYS.map(([k, t, s]) => opt('ivc-way-' + k, c.way === k, t, s, `ivcWay('${k}')`)).join('')}</div>`,
+      foot('Cancel', 'closeOv()', NOTE, W ? W[3] : 'Next', 'ivcGo(2)', !!(c.way && c.year)), about(steps));
+  }
+  if (OV.step === 2 && c.way === 'up') {
+    const fileBox = c.reading ? `<div class="dropzone ivc-read" role="status"><strong style="font-size:16px;">Checking every cell…</strong><span class="micro">${ivcFile()}</span></div>`
+      : c.file ? `<div class="ivc-file"><div class="ivc-ot"><span class="t">${esc(c.file)}</span><span class="micro">Read and checked. No errors.</span></div>${dqTag('Checked', 'outline')}<button class="flink inv ul" onclick="ivcSet('file', null, 'ivc-drop')">Choose another file</button></div>
+        <span class="ivc-lab">What the file holds</span>
+        <div class="ivc-rows">${[['Inventory year', c.year], ['Methodology', 'GPC, BASIC level'], ['Sectors with data', 'Stationary energy, Transportation, Waste'], ['Not reported', 'IPPU and AFOLU, notation key NE'], ['Emission factors', 'In the file, for every activity']].map(([k, v]) => `<div><span>${k}</span><b>${v}</b></div>`).join('')}</div>`
+      : `<button class="dropzone live" id="ivc-drop" onclick="ivcTake()" ondragover="event.preventDefault(); this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault(); ivcTake(event.dataTransfer && event.dataTransfer.files[0] && event.dataTransfer.files[0].name)">
+          <span style="font-size:20px;" aria-hidden="true">↥</span><strong style="font-size:16px;">Drop your eCRF file here, or click to choose one</strong>
+          <span class="micro">Prototype: a click uses ${ivcFile()}</span></button>`;
+    return twoPane(band, 'Step 2 of 3', `
+      ${head('New inventory · Upload', 'Upload your inventory file', `An eCRF file for ${c.year}. Every cell is checked first, and nothing is saved until the file is clean.`)}
+      <span class="ivc-lab">The file</span>${fileBox}
+      <span class="micro ivc-note">If a cell fails the check, nothing is saved. The cells are listed here with what is wrong, and you upload the corrected file.</span>`,
+      foot('← Back', 'ivcBack()', NOTE, 'Next: Emission factors', 'ivcGo(3)', !!c.file),
+      about([['Inventory year', c.year], ['Way in', wayName]].concat(c.file ? [['File', esc(c.file)]] : [], [after])));
+  }
+  if (OV.step === 2) {
+    const any = IVC_WHAT.some(([k]) => c.what[k]);
+    return twoPane(band, 'Step 2 of 3', `
+      ${head('New inventory · Copy', 'Choose the inventory to copy', `The copy is the starting point for ${c.year}. Change the values that are different this year.`)}
+      <span class="ivc-lab" id="ivc-il">Your inventories</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivc-il">${ivAllInv().map(([y, st, , meta], i) => opt('ivc-from-' + i, !c.pub && c.from === i, `Emissions Inventory ${y}`,
+        (y === '2026' ? (ivStateKey() === 'ready' ? 'Ready to Report' : 'Draft') : st === 'READY' ? 'Ready to Report' : 'Draft') + ' · GPC, BASIC level' + (y === '2026' ? ` · completed ${ivYL(ivLatest())}` : meta ? ' · ' + meta.split(' · ')[0] : ''), `ivcFrom(${i})`)).join('')}</div>
+      <label class="ivc-f"><span class="ivc-fl">Or a public inventory from another city</span>
+        <input type="text" id="ivc-q" placeholder="Search for a city" value="${esc(c.q)}" autocomplete="off" oninput="ivcSearch(this.value)"></label>
+      <div id="ivc-pub" class="ivc-opts" role="radiogroup" aria-label="Public inventories found">${ivcPubHtml()}</div>
+      <span class="ivc-lab">What to copy</span>
+      <div class="ivc-cks">${IVC_WHAT.map(([k, l]) => `<label class="ivc-ck"><span class="cb ${c.what[k] ? 'on' : ''}" id="ivc-what-${k}" role="checkbox" aria-checked="${c.what[k]}" tabindex="0" onclick="ivcWhat('${k}')" onkeydown="if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); ivcWhat('${k}'); }">${c.what[k] ? '✓' : ''}</span><span onclick="ivcWhat('${k}')">${l}</span></label>`).join('')}</div>`,
+      foot('← Back', 'ivcBack()', any ? NOTE : 'Tick at least one thing to copy.', 'Next: Emission factors', 'ivcGo(3)', any),
+      about([['Inventory year', c.year], ['Way in', wayName], ['Copied from', ivcFromName()], after]));
+  }
+  const facs = ivcFacs(), what = IVC_WHAT.filter(([k]) => c.what[k]).map(([, l], i) => (i ? l.toLowerCase() : l).replace(' and their explanations', ''));
+  const lead = c.way === 'copy' && c.what.fac ? `The copy brings the factors used in ${ivcFromName()}. Keep them, or apply a set from the factor library.`
+    : c.way === 'up' ? 'The file has its own factors. Keep them, or apply a set from the factor library.' : 'Choose the set of factors the inventory starts with. You can change a single factor later.';
+  return twoPane(band, `Step ${shown} of ${n}`, `
+      ${head('New inventory · Emission factors', 'Emission factors', lead)}
+      <span class="ivc-lab" id="ivc-fl">Emission factors</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivc-fl">${facs.map(([k, t, s]) => opt('ivc-fac-' + k, c.fac === k, t, s, `ivcSet('fac', '${k}', 'ivc-fac-${k}')`)).join('')}</div>
+      <div class="ivc-gwp"><span class="ivc-fl">GWP values</span><b>${IVC_GWP}</b><span class="micro">The standard for every inventory.</span></div>`,
+      foot('← Back', 'ivcBack()', 'The inventory is added as a draft. Your report is not touched.', 'Create inventory', 'ivcCreate()', !!c.fac),
+      about([['Inventory year', c.year], ['Way in', wayName]].concat(c.way === 'copy' ? [['Copied from', ivcFromName()], ['What is copied', ivList(what)]] : c.way === 'up' ? [['File', esc(c.file)]] : [],
+        [['Methodology', 'GPC, BASIC level'], ['GWP values', IVC_GWP], after])));
 }
 function invOv() {
   const has = D().hasData;
@@ -5265,104 +5565,13 @@ function invOv() {
     invAbout(srcKey === 'app' ? 'inv' : srcKey));
 }
 /* ---------- [Report] V2.1 §4.2 — add action on the page (Figma 324:3583), Report-only ---------- */
-const ADD_SECTORS = ['Energy & Buildings', 'Transport', 'Waste', 'Adaptation', 'Cross-cutting'];
 const ADD_TARGETS = ['Mitigation: −55% by 2035 vs. 2019',
   'Adaptation goal 1 — flood protection by 2032',
   'Adaptation goal 2 — heat-related admissions −40% by 2030'];
 CITIES.riverton.targets = ADD_TARGETS.slice();
-function startAdd() {
-  if (ST.cap.adding) return;
-  ST.cap.adding = { nm: '', sec: '', st: 'Scoping', link: '', fin: 'Not secured', start: '', full: '', red: '', desc: '' };
-  ST.cap.addOpen = true;
-  render();
-  const el = document.getElementById('addrow');
-  if (el) { el.scrollIntoView({ block: 'center', behavior: 'smooth' }); const t = el.querySelector('[data-k="ad:nm"]'); if (t) t.focus(); }
-}
-function cancelAdd() { ST.cap.adding = null; render(); }
-function setAdd(key, v) { if (ST.cap.adding) { ST.cap.adding[key] = v; updAddBtn(); } }
-function addBtnClick(e) {
-  const b = document.getElementById('addbtn');
-  if (b && b.disabled) { hideHelp(); const t = document.querySelector('[data-k="ad:nm"]'); if (t) t.focus(); }
-}
-function updAddBtn() {
-  const f = ST.cap.adding; if (!f) return;
-  const b = document.getElementById('addbtn');
-  if (b) b.disabled = !f.nm.trim();
-  const w = document.getElementById('addbtnwrap');
-  if (w) { if (f.nm.trim()) delete w.dataset.help; else w.dataset.help = HELP_TEXT.addbtn; }
-  const ti = document.getElementById('addtitle'); if (ti) ti.textContent = f.nm.trim() || 'New action';
-  const hi = document.getElementById('addhint'); if (hi) hi.hidden = !!f.nm.trim();
-  const sec = document.getElementById('addsec');
-  if (sec) sec.firstChild.textContent = (f.sec || 'Choose sector').toUpperCase();
-  const lt = document.getElementById('addlink');
-  if (lt) lt.classList.toggle('ph', !f.link);
-}
-function addRow() {
-  const f = ST.cap.adding, open = ST.cap.addOpen;
-  const ph = (key, text, num, size) => `<span class="val ph ${num ? 'num' : ''}" style="font-size:${size || 14}px;" contenteditable="true" spellcheck="false"
-    data-k="ad:${key}" data-ph="${text}">${f[key] || ''}</span>`;
-  const pf = (label, inner) => `<div class="pf"><span class="plabel">${label}</span><div class="pval">${inner}</div></div>`;
-  const sel = (label, opts, cur, key, phText, id) => `<span class="selwrap ${cur ? '' : 'ph'}" ${id ? `id="${id}"` : ''}><select class="sel" aria-label="${label}"
-      onchange="setAdd('${key}', this.value)">
-      ${phText ? `<option value="" ${cur ? '' : 'selected'} disabled>${phText}</option>` : ''}
-      ${opts.map(o => `<option ${o === cur ? 'selected' : ''}>${o}</option>`).join('')}
-    </select><span class="caret">⌄</span></span>`;
-  return `<div class="actrow adding" id="addrow">
-    <div class="l1">
-      <span class="nm2" id="addtitle">${f.nm.trim() ? esc(f.nm.trim()) : 'New action'}</span> <!-- V3.1 fix 2 -->
-      <span class="pchip pick" id="addsec">${(f.sec || 'Choose sector').toUpperCase()}<select aria-label="Sector" onchange="setAdd('sec', this.value)">
-        <option value="" ${f.sec ? '' : 'selected'} disabled>Choose sector</option>
-        ${ADD_SECTORS.map(o => `<option ${o === f.sec ? 'selected' : ''}>${o}</option>`).join('')}</select></span>
-      <span class="pchip">REPORT-ONLY</span>
-      <span class="sec2">${f.st}</span>
-      <span class="chev" style="color:var(--grey); font-size:11px; display:inline-block; cursor:pointer; ${open ? 'transform:rotate(180deg);' : ''}"
-        onclick="ST.cap.addOpen=!ST.cap.addOpen;render()">⌄</span>
-    </div>
-    ${open ? `<div class="foldout">
-      <span class="micro">Added by you — Report-only: your plan is not changed</span>
-      <div class="addfield"><span class="lb" onclick="document.getElementById('addnm').focus()">Action name <i>Required</i></span>
-        <span class="val ph addbox" id="addnm" role="textbox" aria-label="Action name" aria-required="true" aria-describedby="addnmhelp" contenteditable="true" spellcheck="false"
-          data-k="ad:nm" data-ph="e.g. Shore power for river ferries">${esc(f.nm || '')}</span>
-        <span class="hl" id="addnmhelp">This is how the action appears in your report and in Progress &amp; Outcomes.</span></div>
-      <label style="display:flex; gap:10px; align-items:flex-start;">
-        <span class="cb on" role="checkbox" aria-checked="true">✓</span>
-        <strong style="font-size:13px;">Include this action in Riverton’s report — Progress &amp; Outcomes will ask for its status and results</strong>
-      </label>
-      <div class="addfield"><span class="lb sm">Description</span>
-        <span class="val ph addbox desc" role="textbox" aria-label="Description" aria-multiline="true" contenteditable="true" spellcheck="false"
-          data-k="ad:desc" data-ph="Describe the action in one or two sentences">${esc(f.desc || '')}</span></div>
-      <div class="pfgrid">
-        ${pf('Status', sel('Status', CAP_STATUSES, f.st, 'st'))}
-        ${pf('Linked target', sel('Linked target', ADD_TARGETS, f.link, 'link', 'Choose a target', 'addlink'))}
-        ${pf('Project start', yearSel(f.start, "setAdd('start', this.value)", 'font-size:14px;', 'YYYY'))}
-        ${pf('Expected full implementation', yearSel(f.full, "setAdd('full', this.value)", 'font-size:14px;', 'YYYY'))}
-        ${pf('Finance', sel('Finance', CAP_FIN, f.fin, 'fin'))}
-        ${pf('Estimated reduction at completion', ph('red', '—', true) + '<span class="num" style="font-size:14px;">tCO₂e per year</span>')}
-      </div>
-      <div class="addfoot">
-        <button class="u" onclick="cancelAdd()">Cancel</button>
-        <span class="addr"><span class="addhint" id="addhint" ${f.nm.trim() ? 'hidden' : ''}>Give the action a name first</span>
-        <span class="addbtnwrap" id="addbtnwrap" ${f.nm.trim() ? '' : `data-help="${HELP_TEXT.addbtn}"`} onclick="addBtnClick(event)">
-          <button class="btn r6" id="addbtn" ${f.nm.trim() ? '' : 'disabled'} onmousedown="event.preventDefault()" onclick="applyAdd()">Add to report</button></span></span>
-      </div>
-    </div>` : ''}
-  </div>`;
-}
-function applyAdd() {
-  const f = ST.cap.adding;
-  if (!f) return;
-  /* read every field from the page — the button swallows the blur, so the last edit may not have been stored yet */
-  document.querySelectorAll('[data-k^="ad:"]').forEach(el => { f[el.dataset.k.slice(3)] = el.textContent.trim(); });
-  if (f.red) { const n = parseInt(f.red.replace(/\D/g, ''), 10); f.red = isNaN(n) ? '' : fmt(n); }
-  if (!f.nm.trim()) return;
-  const id = 'C' + Date.now();
-  ST.cap.added.unshift({ id, nm: f.nm.trim(), sec: f.sec, st: f.st, fin: f.fin, sum: f.desc || null,
-    start: f.start || null, full: f.full || null, red: f.red ? f.red + ' tCO₂e per year' : null, link: f.link || null, custom: true });
-  ST.cap.sel.push(id);
-  ST.cap.adding = null;
-  render();
-}
+/* 16 December 2026: the old add row (startAdd, addRow, applyAdd) is gone. A new action is added in an Action card: cxNew('act'). */
 
+function updAddBtn() {} /* the old add row's button: nothing to update any more */
 function capAbout(pdf) {
   const rows = pdf
     ? [['File', 'Riverton_Climate_Action_Plan_2024-2035.pdf'], ['Pages', '86'], ['Size', '4,2 MB'],
@@ -6154,7 +6363,7 @@ function monToPo(id) {
   if (ST.cap.imported) { PX().open = id; CX().open.pact = true; } go('#/sec/progress');
   setTimeout(() => { const r = document.getElementById('pxrow-' + id); if (r) { r.scrollIntoView({ block: 'center' }); r.focus({ preventScroll: true }); } }, 80);
 }
-function monAddAct() { go('#/sec/cap'); setTimeout(() => { if (location.hash === '#/sec/cap' && ST.cap.imported) startAdd(); }, 80); }
+function monAddAct() { go('#/sec/cap'); setTimeout(() => { if (location.hash === '#/sec/cap' && ST.cap.imported) cxNew('act'); }, 80); }
 function monPanel(F) {
   if (!ST.monAct) return '';
   const M = F.M, A = monActInfo(ST.monAct), p = A.prog, kind = { m: 'Mitigation', a: 'Adaptation', x: 'Cross-cutting' }[A.kind];
@@ -7088,7 +7297,7 @@ function ivShares() { const p = [ivSecTot('sta'), ivSecTot('tra'), ivSecTot('was
 function ivBarLines(id) {
   const ch = ivChanges(), L = ivLatest(), sh = ivShares();
   const state = ch.length ? `${ivPlural(ch.length, 'change')} not yet Ready to Report` : `${ivVL(L)} version · no changes since`;
-  if (id === 'home') { const n = D().invList.length; return [`${n} inventories`, D().invList.map(r => r[0]).join(' · ')]; }
+  if (id === 'home') { const n = ivAllInv().length; return [`${n} inventories`, ivAllInv().map(r => r[0]).join(' · ')]; }
   if (id === 'overview') return [`${fmt(ivTotal())} tCO₂e`, state];
   const k = IV_SECTORS.find(s => s[0] === id)[2];
   if (k === 'ippu' || k === 'afolu') return ['Not estimated (NE)', 'optional for Riverton'];
@@ -7148,17 +7357,17 @@ views['#/inventory'] = () => {
     + (ivChanges().length ? '' : used ? (ivHeldIs(L) ? ' · Report 2027 (Draft) uses this version' : ` · Report 2027 (Draft) uses the ${ivUsedL()} version`) : ' · Not used in a report yet');
   const lineMarked = `No changes since the ${ivVL(L)} version · ` + (used ? `Report 2027 (Draft) keeps using the ${ivUsedL()} version` : 'not used in a report yet');
   const kfTot = ivTotalOf(L);
-  const list = D().invList, ready = list.filter(([y, st]) => y === '2026' ? ivStateKey() === 'ready' : st === 'READY').length, tot = list.length;
+  const list = ivAllInv(), ready = list.filter(([y, st]) => y === '2026' ? ivStateKey() === 'ready' : st === 'READY').length, tot = list.length; /* with the inventories created in this session */
   const head = ready === tot ? (tot === 1 ? 'Your inventory is Ready to Report.' : `All ${IV_NUM[tot].toLowerCase()} are Ready to Report.`)
     : `${IV_NUM[ready]} of ${IV_NUM[tot].toLowerCase()} ${ready === 1 ? 'is' : 'are'} Ready to Report.`;
-  const rows = list.map(([y, st, pct, meta]) => {
+  const rows = list.map(([y, st, pct, meta, isNew]) => {
     const live = y === '2026';
     /* Michael 29.10: the whole bar of the open inventory opens it on Overview; its own links keep their targets */
     const act = (t, r) => live && r ? `<button onclick="event.stopPropagation(); ${r === 'dl' ? 'ivDownload()' : `go('${r}')`}">${t}</button>` : `<span data-help="${IV_NOT}" onclick="event.stopPropagation()">${t}</span>`;
-    const bar = live ? ` class="ir go isopen" role="link" tabindex="0" aria-label="Open Emissions Inventory ${y} on Overview" onclick="go('#/inventory/2026')" onkeydown="if(event.key==='Enter')go('#/inventory/2026')"` : ' class="ir"';
+    const bar = live ? ` class="ir go isopen" role="link" tabindex="0" aria-label="Open Emissions Inventory ${y} on Overview" onclick="go('#/inventory/2026')" onkeydown="if(event.key==='Enter')go('#/inventory/2026')"` : ` class="ir${isNew ? ' isnew' : ''}" id="ivrow-${y}" tabindex="-1"`;
     const help = live ? '' : ` data-help="${IV_NOT}"`;
     const status = live ? ivStatusControl() + '<span class="ivopenlab">OPEN</span>'
-      : `<span class="ivst off"><span class="ivchip ${st === 'WORKING' ? 'grey' : ''}">${st === 'READY' ? 'READY TO REPORT' : 'DRAFT'}</span>${IV_CHEV}</span>`;
+      : `<span class="ivst off"><span class="ivchip ${st === 'WORKING' ? 'grey' : ''}">${st === 'READY' ? 'READY TO REPORT' : 'DRAFT'}</span>${IV_CHEV}</span>${isNew ? dqTag('New', 'solid') : ''}`;
     return `<div${bar}><div class="m"${help}><span class="n"><span class="nm">Emissions Inventory ${y}</span>${status}</span>
       <span>${live ? (ivShareLine('row') || (marked ? lineMarked : line2026)) : meta}</span></div>
       <div class="pg"${help}><i><b style="width:${pct * 100}%"></b></i>${Math.round(pct * 100)}%</div>
@@ -7174,7 +7383,7 @@ views['#/inventory'] = () => {
           <div><span>Total energy consumption</span><b>${IV_FICTION.energy}<i>TJ</i></b></div><div><span>Energy per capita</span><b>${IV_FICTION.energyPp}<i>GJ</i></b></div></div>
         <span class="src">From Emissions Inventory 2026 (Ready to Report)</span></div></div>
     <div class="grp"><div class="hd"><div><b>Your inventories</b><h2>${head}</h2><span>Edit and view insights here. Report imports the inventories that are Ready to Report.</span></div>
-      <span class="btn2s" data-help="${IV_NOT}">+ New inventory</span></div><div class="ivlist">${rows}</div></div>
+      <button class="btn2s" id="ivnew-btn" onclick="ivCreateOpen()">+ New inventory</button></div><div class="ivlist">${rows}</div></div>
   </div>
   <div class="footgap" style="min-height:0;"></div>${ivBar('home', 'up')}${ivRevOn() && iv.dialog ? ivDialog() : ''}`, foot: footer(true) });
 };
@@ -8044,7 +8253,9 @@ function ivReportRows(v) {
    all actions are listed, and progress is reported under Progress & Outcomes.
    A field is [key, label, value, data point, page in an uploaded plan]. A value of null means the plan does not hold it: it becomes a row to answer.
    Riverton's words are written here, another city reads them through cityOut. Figures that differ by city are taken from the city's Monitor record. */
-const CX = () => ST.cap.x || (ST.cap.x = { a: {}, open: { acts: true, ptg: true, pact: true }, act: null, edit: null, np: {} });
+const CX = () => ST.cap.x || (ST.cap.x = { a: {}, open: { acts: true, ptg: true, pact: true }, act: null, edit: null, np: {}, stay: {}, pick: {}, fold: {}, ctl: null, grp: null, view: 'a', qopen: null, draft: null, tg: [], pl: [], gp: [], none: {} });
+/* answer options from the data sheet (C40_Data Sheet_09.12.26 - FINAL.xlsx, tab Data Point Master), as written */
+const SH = {"cob": [["Economic", ["Job creation", "Revenue generation", "Reduced costs", "Increased energy security", "Business/technological innovation", "Increased labor productivity", "Improved labor conditions", "Increased economic production", "Reduced natural resource depletion", "Reduced congestion", "Reduced disruption of energy, transport, water or communications networks"]], ["Social", ["Increased water security", "Increased food security", "Improved mobility and access", "Improved road safety", "Increased access to energy", "Reduced fuel/energy poverty", "Increased security/protection for poor/vulnerable populations", "Increased social inclusion, equality and justice", "Increased transparency and accountability", "Improved education and public awareness on climate and/or nature issues", "Fewer or no households and businesses forced from homes/places of work", "Undertaken in collaboration with Indigenous peoples", "Enhanced climate change adaptation", "Enhanced resilience to shocks and disasters"]], ["Public Health", ["Improved physical health", "Improved mental wellbeing/quality of life", "Improved air quality", "Improved preparedness for health service delivery", "Reduced health impacts from extreme heat or cold weather", "Reduced disaster/disease/contamination-related health impacts", "Reduced premature deaths", "Reduced health costs"]], ["Environmental", ["Reduced GHG emissions", "Improved water/soil quality", "Improved waste management", "Reduced noise/light pollution", "Increased/improved green space", "Protected/improved biodiversity and ecosystem services"]]], "sources": ["All emissions sources which are included in the jurisdiction inventory", "All BASIC (GPC) emissions sources which are included in the jurisdiction inventory", "All BASIC+ (GPC) emissions sources included in the jurisdiction inventory", "All BASIC+ (GPC) emissions sources plus other indirect emissions (Scope 3) included in the jurisdiction inventory, please specify other indirect emissions covered", "Direct emissions (scope 1 or \"territorial\") and indirect emissions from grid-supplied energy (scope 2) included in jurisdiction inventory", "All direct emissions (scope 1 or \"territorial\") included in jurisdiction inventory", "Not all emissions sources included in jurisdiction inventory are covered by target, please specify exclusions", "Only energy emissions sources included in jurisdiction inventory", "Only transport emissions sources included in jurisdiction inventory", "Only waste emissions sources included in jurisdiction inventory", "Only IPPU emissions sources included in jurisdiction inventory", "Only AFOLU emissions sources included in jurisdiction inventory", "Other, please specify"], "framework": ["C40 Cities Climate Transition Framework (CCTF)", "C40 Climate Action Planning (CAP) Framework", "City Action for Urban Sustainability (CURB)", "European Bank for Reconstruction and Development Green City Action Plan (EBRD GCAP)", "ICLEI’s Climate Neutrality Framework", "WRI", "Sustainable Energy and Climate Action Plan (SECAP)", "Global Covenant of Mayors Common Reporting Framework (GCoM CRF)", "International Finance Corporation (IFC)", "National Framework", "Other, please specify"], "funding": ["National government, fund, or program", "Regional government, fund or program", "State-owned financial institutions (SOFI)", "National development finance institution", "Multilateral or bilateral development finance institution", "Multilateral climate fund", "State-owned enterprise (SOE)", "Jurisdiction's own resources", "Households/Individuals", "Commercial financial institution", "Corporation", "Fund/Institutional investor", "No funding sources used to finance plan implementation", "Other, please specify", "Do not know"], "authors": ["Dedicated team within jurisdiction", "Relevant department within jurisdiction", "Consultant", "International organization", "Community group", "Regional / state / provincial government", "National / central government", "Other, please specify"], "hazard": ["Heat stress", "Extreme heat", "Extreme cold", "Snow and ice", "Drought", "Water stress", "Increased water demand", "Fire weather (risk of wildfires)", "Urban flooding", "River flooding", "Coastal flooding (incl. sea level rise)", "Other coastal events", "Oceanic events", "Hurricanes, cyclones, and/or typhoons", "Extreme wind", "Storm", "Heavy precipitation", "Mass movement", "Loss of green space/green cover", "Soil degradation/erosion", "Other forms of climate-induced landscape shift/degradation", "Infectious disease", "Biodiversity loss", "Other, please specify", "Action does not address hazard"], "inplan": ["Action is included in climate action plan and/or development/master plan", "Action is not included in climate action plan and/or development/master plan", "No climate action plan and/or development/master plan has been developed", "Other, please specify"], "obj": ["Adaptation", "Mitigation or low-carbon development", "Both adaptation and mitigation/low-carbon development equally"], "sectors": ["Accommodation and food service activities", "Administrative and support service activities", "Agriculture", "Arts", "Conservation", "Construction", "Culture and heritage", "Education", "Electricity, gas, steam and air conditioning supply", "Financial and insurance activities", "Fishing", "Forestry", "Human health and social work activities", "Information and communication", "Manufacturing", "Mining and quarrying", "Mobility and people transportation services and infrastructure", "Professional, scientific and technical activities", "Public administration and defense; compulsory social security", "Real estate activities", "Sewerage, wastewater management and remediation activities", "Transportation, logistics and storage services and infrastructure", "Waste management", "Water supply", "Wholesale and retail trade; repair of motor vehicles and motorcycles", "Other, please specify"], "tstatus": ["New", "Underway – limited progress made", "Underway – moderate progress made", "Underway – significant progress made", "Achieved", "Revised", "Replaced", "Expired", "Retired"], "pstat": ["New", "Underway – limited progress made", "Underway – moderate progress made", "Underway – significant progress made", "Achieved", "Revised", "Replaced", "Expired", "Retired", "Other, please specify"], "pbnd": ["Same – covers entire jurisdiction and nothing else", "Smaller – covers only part of the jurisdiction, please explain", "Larger – covers the whole jurisdiction and adjoining areas, please explain", "Partial – covers part of the jurisdiction and adjoining areas, please explain"], "tbound": ["Same - covers entire jurisdiction and nothing else", "Smaller - covers only part of the jurisdiction, please explain exclusions", "Larger - covers the whole jurisdiction and adjoining areas, please explain additions", "Partial - covers part of the jurisdiction and adjoining areas, please explain exclusions/additions", "Government operations - covers only functions owned and operated by jurisdiction's government", "Other, please specify"], "ttype": [["Renewable energy generation target", ["Increase generation of renewable energy (all energy types)", "Increase generation of renewable electricity", "Increase generation of renewable heating and/or cooling", "Reduce energy generation from coal", "Reduce energy generation from oil and gas", "Other renewable energy generation target type, please specify"]], ["Renewable energy consumption target", ["Increase proportion of energy consumed from renewable sources (all energy types)", "Increase proportion of electricity consumed from renewable sources", "Increase proportion of heating and/or cooling consumed from renewable sources", "Other renewable energy consumption target type, please specify"]], ["Renewable energy installed capacity target", ["Increase installed capacity of renewable energy (all energy types)", "Increase installed capacity of renewable electricity", "Increase installed capacity of renewable heating and/or cooling", "Other renewable energy installed capacity target type, please specify"]], ["Transport target", ["Modal share targets", "Zero emission vehicles targets", "Freight target", "Other transport target type, please specify"]], ["Waste target", ["Waste generation target", "Waste diversion target", "Waste recycling target", "Other waste target type, please specify"]], ["Water target", ["Water consumption target", "Water recycling/reclamation target", "Wastewater treatment target", "Other water target type, please specify"]], ["Food target", ["Target to address food insecurity/food deserts", "Target to reduce meat/dairy consumption", "Target to increase plant-based food consumption", "Other food target type, please specify"]], ["Air quality target", ["Reduce concentration of air pollutants", "Other air quality target type, please specify"]], ["Energy access and poverty target", ["Increase access to electricity", "Increase access to clean cooking fuels and technologies (households)", "Addressing energy poverty", "Addressing energy access", "Other energy poverty/energy access target type, please specify"]], ["Building specific emissions reduction target", ["New buildings embodied carbon emissions reduction target", "All building types emissions reduction target", "Residential buildings emissions reduction target", "Municipal buildings emissions reduction target", "Commercial buildings emissions reduction target", "Commercial and municipal buildings emissions reduction target", "Other building specific emissions reduction target type, please specify"]], ["Net zero buildings target", ["New buildings net zero target", "All building types net zero target", "Residential buildings net zero target", "Municipal buildings net zero target", "Commercial buildings net zero target", "Commercial and municipal buildings net zero target", "Other net zero buildings target type, please specify"]], ["Energy efficiency target", ["Building energy efficiency target", "Other energy efficiency target type, please specify"]], ["Adaptation/resilience target", []], ["Halting biodiversity loss target", []], ["Restoring/increasing biodiversity target", []], ["Reduce/halt deforestation target", []], ["Reforestation/afforestation target", []], ["Circular economy target", []], ["Reduce vulnerability to climate hazards", []], ["Built environment/infrastructure adaptation target", []], ["Other climate or nature target, please specify", []]], "pfocus": [["Hazard-specific", ["Heat emergency", "Flood management", "Other hazard-specific, please specify"]], ["Sectoral", ["Air quality", "Food", "Buildings", "Sustainable urban mobility", "Water security/quality", "Circular economy", "Waste management (inc. recycling)", "Health and wellbeing", "Other sectoral, please specify"]], ["Nature and land use", ["Green infrastructure", "Biodiversity", "Deforestation, forest degradation and/or forest restoration", "Forest management plan to address mining and infrastructure drivers", "Peatland loss and degradation", "Conversion of other remaining natural ecosystems", "Urban greening", "Landscape and jurisdictional approaches", "Other nature and land use, please specify"]], ["Spatial development and planning", ["Development on natural/undeveloped land (greenfield sites), i.e. urban sprawl", "Development on previously developed land (brownfield sites)", "Single-use development", "Mixed-use development", "High-density development", "Development (including informal settlements) on land at high risk of flooding, landslides, and/or sea level rise", "Other spatial development and planning, please specify"]], ["Other", ["Consumption-based emissions", "Procurement of goods and services", "Climate emergency declaration", "Just transition", "Culture and heritage", "Other, please specify"]]]};
 const CX_OPTS = {
   ambition: ['This target is more ambitious than the Nationally Determined Contribution', 'This target is more ambitious than the Nationally Determined Contribution and uses transferable emissions, please explain',
     'This target is as ambitious as the Nationally Determined Contribution', 'This target is less ambitious than the Nationally Determined Contribution', 'Do not know if this target is as ambitious as the Nationally Determined Contribution'],
@@ -8058,15 +8269,15 @@ const CX_OPTS = {
 const cxReq = k => ORG() === ORGS.gcom && (k === 'ambition' || /:ea$/.test(k));
 /* per action: what the plan holds beyond V3.5's action data, and what it does not hold (miss) */
 CITIES.riverton.planAct = {
-  cob: { A1: 'Cleaner air, lower heating bills', A3: 'Cleaner air, less noise', A5: 'Less landfill, biogas made locally', A6: 'Homes and businesses protected', A9: 'Lower energy bills for small businesses', A10: 'Faster evacuation, fewer losses' },
+  cob: { A1: 'Improved air quality · Reduced fuel/energy poverty', A3: 'Improved air quality · Reduced noise/light pollution', A5: 'Improved waste management · Increased energy security', A6: 'Enhanced resilience to shocks and disasters · Fewer or no households and businesses forced from homes/places of work', A9: 'Reduced costs', A10: 'Enhanced resilience to shocks and disasters · Reduced disaster/disease/contamination-related health impacts' },
   sav: { A1: 'None expected', A5: 'None expected', A8: 'None expected' },
   gen: { A1: '310.000 MWh of renewable heat', A5: '18.000 MWh of biogas', A8: '6.400 MWh of solar power' },
   ea: { A1: 'Yes', A2: 'Yes', A4: 'No', A5: 'No', A6: 'No', A7: 'No', A8: 'No', A10: 'No' },
   miss: { A2: ['sav', 'cob', 'resp'], A3: ['ea', 'sav'], A4: ['red', 'sav', 'cob'], A6: ['fin'], A7: ['cob', 'fin', 'to'], A8: ['cob', 'resp'], A9: ['ea', 'red', 'sav', 'to'] },
 };
 CITIES.sonrisa.planAct = {
-  cob: { A1: 'Lower running costs for the city, safer streets at night', A3: 'Cleaner air, less noise', A4: 'Shorter journeys from the southern districts', A6: 'Homes and port jobs protected', A7: 'Less odour, electricity made locally',
-         A8: 'Less landfill, compost for city parks', A9: 'Cooler streets, fewer heat illnesses', A10: 'Cleaner air around the port', A11: 'Faster evacuation, fewer losses', A12: 'Safer work and steadier income' },
+  cob: { A1: 'Reduced costs · Improved road safety', A3: 'Improved air quality · Reduced noise/light pollution', A4: 'Improved mobility and access', A6: 'Enhanced resilience to shocks and disasters · Fewer or no households and businesses forced from homes/places of work', A7: 'Improved waste management · Increased energy security',
+         A8: 'Improved waste management · Increased/improved green space', A9: 'Reduced health impacts from extreme heat or cold weather · Increased/improved green space', A10: 'Improved air quality', A11: 'Enhanced resilience to shocks and disasters', A12: 'Improved labor conditions' },
   sav: { A1: '96.000 MWh a year', A3: 'None expected', A4: 'None expected', A7: 'None expected' },
   gen: { A1: '74.000 MWh of solar power', A7: '52.000 MWh from landfill gas' },
   ea: {},
@@ -8087,7 +8298,7 @@ function cxPlan(pdf) {
       F('vuln', 'Vulnerable population groups engaged', null, 'CAP-109'), F('funding', 'Funding sources', null, 'CAP-106')].map(fix),
     targets: [{ id: 'mit', name: 'Mitigation target: −55% by 2035', fields: [
       F('ttype', 'Type of target', 'Base year emissions (absolute) target', 'CAP-403', 12), F('tbound', 'Boundary', 'The same as the inventory boundary', 'CAP-404', 12), F('gases', 'Gases covered', 'CO₂, CH₄, N₂O', 'CAP-405', 12),
-      F('sources', 'Sources covered', 'Stationary energy, transportation, waste', 'CAP-406', 12), F('estab', 'Established and adopted', '2024 · adopted by Riverton City Council', 'CAP-409', 12),
+      F('sources', 'Sources covered', 'All BASIC (GPC) emissions sources which are included in the jurisdiction inventory', 'CAP-406', 12), F('estab', 'Established and adopted', '2024 · adopted by Riverton City Council', 'CAP-409', 12),
       F('base', 'Base year and its emissions', '1.690.000 tCO₂e (2019)', 'CAP-411', 12), F('mit', 'Target year, reduction and expected emissions', `−55% by 2035 vs. 2019 (1.690.000 tCO₂e) · ${fmt(M.t2035.total)} tCO₂e expected`, 'CAP-414', 12),
       F('interim', 'Interim target', 'Interim: −30% by 2030', 'CAP-414', 12), F('netzero', 'Net zero target', 'Net zero by 2050', 'CAP-407', 13), F('credits', 'Carbon credits', 'Not used to meet the target', 'CAP-408', 13),
       F('ambition', 'Ambition compared with the national target', null, 'CAP-421'), F('sbt', 'Science-based target and methodology', null, 'CAP-418')].map(fix) }],
@@ -8100,15 +8311,15 @@ function cxPlan(pdf) {
   };
 }
 function cxActFields(a) {
-  const P = CITY().planAct, d = Object.assign({}, (CITY().mon.detail || {})[a.id] || {}, a), adapt = a.sec === 'Adaptation', miss = a.custom ? [] : (P.miss[a.id] || []);
+  const P = CITY().planAct, d = Object.assign({}, (CITY().mon.detail || {})[a.id] || {}, a), V = a.custom ? a.vals || {} : null, adapt = V ? V.obj === 'Adaptation' : a.sec === 'Adaptation', miss = V ? [] : (P.miss[a.id] || []);
   const t = /(\d{4}) to (\d{4})/.exec(d.time || '') || [], from = a.start || t[1] || '', to = a.full || t[2] || '';
-  const F = (k, l, v, dp) => ({ k: `${a.id}:${k}`, l, v: miss.includes(k) ? null : (v || (a.custom ? 'Not given' : v)), dp });
+  const F = (k, l, v, dp) => ({ k: `${a.id}:${k}`, l, v: V ? (k === 'inplan' ? v : V[k] || null) : miss.includes(k) ? null : v, dp });
   return [F('resp', 'Responsible', d.lead, 'CAP-604'), F('obj', 'Primary objective', adapt ? 'Adaptation' : 'Mitigation', 'ACT-303'), F('sectors', 'Sectors', a.sec || 'Not given', 'ACT-308'),
     F('link', 'Linked to', d.link, 'CAP-603')].concat(adapt ? [F('hazard', 'Hazards addressed', d.hazard || 'River flooding', 'ACT-306')] : [],
     [F('cob', 'Co-benefits', P.cob[a.id], 'ACT-310'), F('from', 'Functioning from', from, 'ACT-311'), F('to', 'Expected to conclude', to, 'ACT-312')],
     adapt ? [] : [F('red', 'Estimated reduction', d.red, 'ACT-317'), F('sav', 'Estimated annual energy savings', P.sav[a.id] || 'None expected', 'ACT-318'), F('gen', 'Estimated annual renewable generation', P.gen[a.id] || 'None expected', 'ACT-319')],
     [F('fin', 'Finance', d.fin, 'ACT-404')], ORG() === ORGS.gcom ? [F('ea', 'Contributes to energy access or poverty objectives', P.ea[a.id], 'CAP-606')] : [],
-    [F('inplan', 'In the climate action plan', a.custom ? 'No, added in Report' : 'Yes', 'CAP-605')]).filter(f => f.v !== undefined && !(a.custom && f.v === 'Not given' && /:(cob|sav|gen|ea|resp)$/.test(f.k)));
+    [F('inplan', 'In the climate action plan', a.custom ? 'Action is not included in climate action plan and/or development/master plan' : 'Yes', 'CAP-605')]).filter(f => f.v !== undefined);
 }
 const cxGapsOf = fields => fields.filter(f => f.v == null && !CX().a[f.k]);
 /* every count on the page is worked out from the fields: what came with the plan, what is not in it, how many of those are required */
@@ -8136,76 +8347,435 @@ function cxBar(k, title, line, val, unit, body, outline, g) {
       <span class="v num">${val}${unit ? `<span class="un">${unit}</span>` : ''}</span><span class="chev">⌄</span></button></div>
     ${open ? `<div class="invpanel qx-panel">${body()}</div>` : ''}</div>`;
 }
-/* the grid of what came with the plan, and under it the rows for what the plan does not hold */
-function cxGrid(fields, pdf, editable) {
-  const c = ST.cap, ro = ST.submitted, x = CX();
-  const cell = f => {
-    const ans = x.a[f.k], ed = c.ed[f.k], val = ans || (c.v[f.k] !== undefined ? c.v[f.k] : f.v);
-    const chip = ans || ed ? '<span class="pchip you">EDITED BY YOU</span>' : pdf ? '<span class="pchip you">AI-READ</span>' : '';
-    const meta = ed ? `Edited by you, ${ed}` : pdf && f.pg && !ans ? `p. ${f.pg} of your plan` : '';
-    return `<div class="cx-f"><span class="l">${f.l}</span><span class="v">${ans || !editable || ro ? `<span>${val}</span>` : `<span class="val" contenteditable="true" spellcheck="false" data-k="cp:${f.k}" data-orig="${esc(f.v)}">${val}</span>`}${chip}${meta ? `<em>${meta}</em>` : ''}
-      ${f.warn && pdf ? '<span class="warnstrip" style="margin:6px 0 0;">Check this. The baseline was read as 310/yr (2023). Confirm against page 41 of your plan.</span>' : ''}</span></div>`;
-  };
-  const gap = f => {
-    const opts = CX_OPTS[f.k.split(':').pop()], req = cxReq(f.k), q = /:ea$/.test(f.k) ? 'Does this action contribute to your jurisdiction’s energy access and/or poverty objectives?' : f.l;
-    return `<div class="cx-gap"><span class="l">${q}</span><span class="qx-st"><i></i>${pdf ? 'Not found in your plan' : 'Not in your plan'}</span>${qxChip(req ? 'Required' : 'Optional', !req)}
-      <span class="qx-f${opts ? ' sel' : ''}">${opts
-        ? `<select data-lbx="dd" id="cxg-${f.k}" aria-label="${esc(f.l)}"${ro ? ' disabled' : ''} onchange="cxAnswer('${f.k}', this.value)"><option value="">Select an option</option>${opts.map(o => `<option>${esc(o)}</option>`).join('')}</select>`
-        : `<input id="cxg-${f.k}" placeholder="Add value" aria-label="${esc(f.l)}"${ro ? ' disabled' : ''} onkeydown="if (event.key === 'Enter') this.blur()" onchange="cxAnswer('${f.k}', this.value)">`}</span></div>`;
-  };
-  const has = fields.filter(f => f.v != null || x.a[f.k]), gaps = cxGapsOf(fields);
-  return `<div class="cx-grid">${has.map(cell).join('')}</div>${gaps.length ? `<div class="cx-gaps">${gaps.map(gap).join('')}</div>` : ''}`;
+/* ================================================================== [Report] Climate Action Plan, simpler to approach (build instruction 16.12.2026, Questionnaire track)
+   Part E: the control follows the sheet's question type (CX_T), co-benefits in the sheet's four groups, sources covered, and "please specify" opens a text field.
+   Part A: one card for other targets and plans. Part B: the open card in two parts (yours to answer on top, what came with the plan folded), fewer rows.
+   Part C: adding uses the same card. Part D: answer by question. Every piece is one of the final components as built in the component pass (Field row, Tag, Link, Button, Input, Status icon). */
+const CX_FIN = ['Secured', 'Partially secured', 'Not secured', 'Not known'];
+const cxOwn = () => [`Mitigation: −${CITY().mon.t2035.pct}% by ${CITY().mon.t2035.year} vs. ${CITY().base.year || 2019}`].concat(cxPlan(false).goals.map(g => g.name));
+/* type of every field on the tab, by the last part of its key */
+function cxT(k) {
+  const s = k.split(':').pop(), one = o => ({ t: 'one', o }), many = o => ({ t: 'many', o }), num = u => ({ t: 'num', u });
+  if (GE_T[s]) return GE_T[s];
+  return ({ ambition: one(CX_OPTS.ambition), sbt: one(CX_OPTS.sbt), vuln: many(CX_OPTS.vuln), funding: many(SH.funding), authors: many(SH.authors), framework: one(SH.framework), credits: num('%'), sources: one(SH.sources),
+    obj: one(SH.obj), sectors: many(SH.sectors), link: many(cxOwn()), hazard: many(SH.hazard), cob: { t: 'grp', g: SH.cob }, from: { t: 'year' }, to: { t: 'year' }, red: num('tCO₂e per year'), sav: Object.assign(num('MWh per year'), { none: 1 }),
+    gen: Object.assign(num('MWh per year'), { none: 1 }), fin: one(CX_FIN), ea: one(CX_OPTS.ea), inplan: one(SH.inplan),
+    ttype: { t: 'one', g: SH.ttype }, tbound: one(SH.tbound), tstatus: one(SH.tstatus), tby: { t: 'year' }, ttv: { t: 'text' }, tbv: { t: 'text' }, tbase: { t: 'year' },
+    pfocus: { t: 'one', g: SH.pfocus }, pstat: one(SH.pstat), pbnd: one(SH.pbnd), pfrom: { t: 'year' }, pto: { t: 'year' } })[s] || { t: 'text' };
+}
+const cxSpecRe = /please (specify|explain)/i, CX_NOTALL = 'Not all emissions sources included in jurisdiction inventory are covered by target, please specify exclusions', CX_BASIC = 'All BASIC (GPC) emissions sources which are included in the jurisdiction inventory';
+const CX_SECT = ['Stationary energy', 'Transportation', 'Waste', 'IPPU', 'AFOLU'];
+/* two stores: 'a' = the answers of the page (CX().a), 'd' = the card being added or changed (CX().draft.v) */
+const cxStore = s => s === 'd' ? (CX().draft || { v: {} }).v : s === 'g' ? GE().a : CX().a;   /* 'g' = Governance & Equity */
+const cxGet = (s, k) => cxStore(s)[k] || '';
+function cxPut(s, k, v, keep) {
+  const x = CX(); v = String(v == null ? '' : v).trim();
+  if (s === 'd' && !x.draft) return;
+  const st = cxStore(s); if (v) { st[k] = v; if (s === 'a') x.stay[k] = true; } else delete st[k];
+  if (!keep) { delete x.pick[s + k]; }
+  cxKeepRender(s, k);
+  if (v && s !== 'd') savedAt(() => cxSavedEl(s, k));
+}
+/* where the answer of a Field row is on the page: the words to finish an option, the saved answer, or the control itself */
+const cxSavedEl = (s, k) => { const e = document.getElementById(`cxs-${s}-${k}`) || document.getElementById(`cxg-${s}-${k}`) || document.getElementById(`cxg-${s}-${k}-lbx`); return e && (e.closest('.cx-ans, .cx-nw') || (e.matches('select') ? document.getElementById(e.id + '-lbx') : e)); };
+/* the page is written again, and the cursor goes back to the control it was in */
+function cxKeepRender(s, k, id) { const act = id || (document.activeElement && document.activeElement.id); render(); const el = act && document.getElementById(act); if (el && el.focus) el.focus({ preventScroll: true }); }
+function cxPick(s, k, v) {          /* a dropdown's choice. An option that asks to be specified waits for its words (E4) */
+  const x = CX();
+  if (cxSpecRe.test(v) && v !== CX_NOTALL) { x.pick[s + k] = { o: v, t: '' }; delete cxStore(s)[k]; x.stay[k] = true; render(); const el = document.getElementById(`cxs-${s}-${k}`); if (el) el.focus(); return; }
+  if (v === CX_NOTALL) { x.pick[s + k] = { o: v, ex: [] }; delete cxStore(s)[k]; x.stay[k] = true; render(); return; }
+  cxPut(s, k, v);
+}
+function cxSpec(s, k, t) { const p = CX().pick[s + k]; if (!p) return; p.t = String(t).trim(); cxPut(s, k, p.t ? `${p.o}: ${p.t}` : '', true); }
+function cxExcl(s, k, sec) { const p = CX().pick[s + k]; if (!p) return; p.ex = p.ex.includes(sec) ? p.ex.filter(z => z !== sec) : p.ex.concat(sec); cxPut(s, k, p.ex.length ? `${p.o} Not covered: ${p.ex.join(', ')}` : '', true); }
+const cxList = v => v ? String(v).split(' · ').filter(Boolean) : [];
+function cxTick(s, k, o) {
+  const x = CX(), sp = cxSpecRe.test(o), clear = cxT(k).clear || ['Do not know'], st = cxStore(s); let l = cxList(cxGet(s, k));
+  const was = cxGet(s, k) || '', tid = (window.event && window.event.target && window.event.target.id) || (document.activeElement && document.activeElement.id);
+  if (clear.includes(o)) { l = l.includes(o) ? [] : [o]; delete x.pick[s + k]; }           /* an answer that rules out the others clears them */
+  else if (sp) { const has = !!x.pick[s + k] || l.some(z => z.startsWith(o)); l = l.filter(z => !z.startsWith(o)); if (has) delete x.pick[s + k]; else x.pick[s + k] = { o, t: '', multi: 1 }; }
+  else l = (l.includes(o) ? l.filter(z => z !== o) : l.concat(o)).filter(z => !clear.includes(z));
+  if (l.length) { st[k] = l.join(' · '); if (s === 'a') x.stay[k] = true; } else delete st[k];
+  cxKeepRender(s, k);
+  if (s !== 'd' && tid && (cxGet(s, k) || '') !== was) savedAt(() => { const b = document.getElementById(tid); return b && b.closest('.fck'); });
+}
+function cxSpecM(s, k, t) { const x = CX(), p = x.pick[s + k]; if (!p) return; p.t = String(t).trim(); const l = cxList(cxGet(s, k)).filter(z => !z.startsWith(p.o)); if (p.t) l.push(`${p.o}: ${p.t}`); cxPut(s, k, l.join(' · '), true); }
+function cxCtlOpen(s, k) { const x = CX(); x.ctl = x.ctl === s + k ? null : s + k; x.grp = null; render(); }
+function cxGrp(g) { const x = CX(); x.grp = x.grp === g ? null : g; cxKeepRender(); }
+const cxTags = l => l.map(z => dqTag(esc(z), 'subtle')).join('');
+const cxBox = (id, on, label, fn, ro) => `<label class="fck"><input type="checkbox" id="${id}"${on ? ' checked' : ''}${ro ? ' disabled' : ''} onchange="${fn}"><i aria-hidden="true"></i><span>${esc(label)}</span></label>`;
+const cxSpecField = (s, k, p, fn, ro) => `<span class="cx-spec"><label for="cxs-${s}-${k}">${/explain/i.test(p.o) ? 'Please explain' : 'Please specify'}</label><input class="dq-in" id="cxs-${s}-${k}" value="${esc(p.t || '')}" placeholder="Type your answer"${ro ? ' disabled' : ''} onkeydown="if (event.key === 'Enter') this.blur()" onchange="${fn}('${s}', '${k}', this.value)">${p.t ? '' : '<em>Add a few words to finish this answer</em>'}</span>`;
+/* the control of a row (E1). l = the row's name, used as the accessible name */
+function cxCtl(s, k, l, ro) {
+  const x = CX(), T = cxT(k), v = cxGet(s, k), p = x.pick[s + k], dis = ro ? ' disabled' : '', id = `cxg-${s}-${k}`;
+  if (T.t === 'one') {
+    const cur = p ? p.o : (v && (T.o || [].concat(...(T.g || []).map(g => g[1].length ? g[1] : [g[0]]))).find(o => v === o || v.startsWith(o + ':') || v.startsWith(o + ' Not covered'))) || '';
+    const opt = (o, g) => `<option${g ? ` data-grp="${esc(g)}"` : ''}${o === cur ? ' selected' : ''}>${esc(o)}</option>`;
+    const opts = T.g ? T.g.map(g => g[1].length ? g[1].map(o => opt(o, g[0])).join('') : opt(g[0], 'Other targets')).join('') : T.o.map(o => opt(o)).join('');
+    return `<span class="qx-f sel"><select data-lbx="dd" id="${id}" aria-label="${esc(l)}"${dis} onchange="cxPick('${s}', '${k}', this.value)"><option value="">Select an option</option>${opts}</select></span>
+      ${p && p.ex ? `<span class="cx-sub"><span class="cx-subl">Which sectors of your inventory does the target cover?</span><span class="cx-ticks c1">${CX_SECT.map((z, i) => cxBox(`cxx-${s}-${k}-${i}`, !p.ex.includes(z), z, `cxExcl('${s}', '${k}', '${z}')`, ro)).join('')}</span>${p.ex.length ? '' : '<em>Untick what the target does not cover to finish this answer</em>'}</span>` : p ? cxSpecField(s, k, p, 'cxSpec', ro) : ''}`;
+  }
+  if (T.t === 'many' || T.t === 'grp') {
+    const l0 = cxList(v), open = x.ctl === s + k, name = ({ cob: 'co-benefits', link: 'a target or goal', vuln: 'groups', funding: 'funding sources', authors: 'authors', hazard: 'hazards', sectors: 'sectors' })[k.split(':').pop()] || l.toLowerCase();
+    if (!open) return `<span class="cx-multi">${l0.length ? cxTags(l0) : ''}${ro ? '' : `<button class="flink ul" id="${id}" onclick="cxCtlOpen('${s}', '${k}')">${l0.length ? 'Change' : `Select ${name}`}</button>`}</span>`;
+    const box = (o, i) => cxBox(`${id}-${i}`, cxSpecRe.test(o) ? !!p || l0.some(z => z.startsWith(o)) : l0.includes(o), o === 'Other impacts from climate actions, please specify' ? 'Other impacts, please specify' : o, `cxTick('${s}', '${k}', '${esc(o).replace(/'/g, '\\&#39;')}')`, ro);
+    const done = `<button class="fbtn sec s" id="${id}" onclick="cxCtlOpen('${s}', '${k}')">Done</button>`;
+    if (T.t === 'many') return `<span class="cx-multi open">${l0.length ? `<span class="cx-tagrow">${cxTags(l0)}</span>` : ''}<span class="cx-ticks${T.o.length >= 15 ? ' c3' : ''}">${T.o.map(box).join('')}</span>${p ? cxSpecField(s, k, p, 'cxSpecM', ro) : ''}${done}</span>`;
+    const other = 'Other impacts from climate actions, please specify';
+    return `<span class="cx-multi open">${l0.length ? `<span class="cx-tagrow">${cxTags(l0)}</span>` : ''}
+      <span class="cx-grps">${T.g.map((g, gi) => { const n = g[1].filter(o => l0.includes(o)).length, on = x.grp === g[0];
+        return `<span class="cx-g${on ? ' on' : ''}"><button class="cx-gh" id="${id}-g${gi}" aria-expanded="${on}" onclick="cxGrp('${g[0]}')"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>${g[0]}</b><span class="m">${g[1].length} options${n ? ` · ${n} picked` : ''}</span></button>
+          ${on ? `<span class="cx-ticks">${g[1].map((o, i) => box(o, gi * 100 + i)).join('')}</span>` : ''}</span>`; }).join('')}</span>
+      ${/cob$/.test(k) ? `<span class="cx-ticks">${box(other, 900)}${box('Do not know', 901)}</span>` : ''}${p ? cxSpecField(s, k, p, 'cxSpecM', ro) : ''}${done}</span>`;
+  }
+  const inp = (cls, extra) => `<input class="${cls}" id="${id}" value="${esc(v)}" aria-label="${esc(l)}"${dis} ${extra} onkeydown="if (event.key === 'Enter') this.blur()" onchange="cxPut('${s}', '${k}', this.value)">`;
+  if (T.t === 'year') return `<span class="qx-f"><span class="cx-nw">${inp('cx-n y', 'inputmode="numeric" maxlength="4" placeholder="Year"')}</span></span>`;
+  if (T.t === 'num') return `<span class="qx-f"><span class="cx-nw">${inp('cx-n', 'inputmode="decimal" placeholder="Add value"')}<em>${T.u}</em>${T.none && !ro ? `<button class="flink ul" onclick="cxPut('${s}', '${k}', 'None expected')">None expected</button>` : ''}</span></span>`;
+  return `<span class="qx-f">${inp('', 'placeholder="Add value"')}</span>`;
+}
+/* Field row for something to answer: Missing value until it is answered (it stays where it is while the city works). The Saved sign lights up beside the field, see savedAt */
+function cxRow(f, pdf, o = {}) {
+  const x = CX(), ro = ST.submitted, s = o.s || 'a', ans = cxGet(s, f.k), T = cxT(f.k), req = o.req !== undefined ? o.req : cxReq(f.k), wait = x.pick[s + f.k], openCtl = x.ctl === s + f.k;
+  const q = o.l || (/:ea$/.test(f.k) && !o.plain ? 'Does this action contribute to your jurisdiction’s energy access and/or poverty objectives?' : f.l);
+  const simple = ans && !wait && !openCtl && !(T.t === 'many' || T.t === 'grp');
+  /* E3: an uploaded plan does not say what the target covers. The answer that fits the inventory is proposed */
+  if (f.k === 'sources' && s === 'a' && !ans && !wait && !x.noprop) return `<div class="cx-gap prop"><span class="l">${q}</span><span class="qx-f"><span class="cx-prop"><span class="v">${CX_BASIC}</span>${dqTag('Proposed from your inventory', 'outline')}${ro ? '' : `<button class="flink ul" id="cxg-a-sources" onclick="cxPut('a', 'sources', CX_BASIC)">Confirm</button><button class="flink sub" onclick="CX().noprop = true; render()">Choose another</button>`}</span>
+      <em class="cx-why">Inventory 2026 is reported at BASIC level, so this is the likely answer.</em></span>${qxChip(req ? 'Required' : 'Optional', !req)}</div>`;
+  return `<div class="cx-gap${ans ? ' ok' : ''}${s === 'd' ? ' dr' : ''}"><span class="l">${q}</span>
+    ${simple ? `<span class="qx-f"><span class="cx-ans"><span class="v">${esc(ans)}</span>${ro ? '' : `<button class="flink sub" id="cxg-${s}-${f.k}" onclick="cxPut('${s}', '${f.k}', '')">Change</button>`}</span></span>` : `<span class="cx-ctl">${cxCtl(s, f.k, f.l, ro)}</span>`}
+    ${ans ? '<span></span>' : s === 'a' ? `<span class="qx-st"><i></i>${pdf ? 'Not found in your plan' : o.added ? 'Not given yet' : 'Not in your plan'}</span>` : '<span></span>'}${o.tag || qxChip(req ? 'Required' : 'Optional', !req)}</div>`;
+}
+/* one value of what came with the plan: text that is changed by a click, lists as tags with "Change" */
+function cxVal(f, pdf) {
+  const c = ST.cap, x = CX(), ro = ST.submitted, T = cxT(f.k), ans = x.a[f.k], val = ans || (c.v[f.k] !== undefined ? c.v[f.k] : f.v);
+  if (T.t === 'grp' || (T.t === 'many' && x.ctl === 'a' + f.k)) return x.ctl === 'a' + f.k ? cxCtl('a', f.k, f.l, ro) : `<span class="cx-multi">${cxTags(cxList(val))}${ro ? '' : `<button class="flink ul" id="cxg-a-${f.k}" onclick="CX().a['${f.k}'] = CX().a['${f.k}'] || ${JSON.stringify(String(val)).replace(/"/g, '&quot;')}; cxCtlOpen('a', '${f.k}')">Change</button>`}</span>`;
+  return ro || ans ? `<span>${val}</span>` : `<span class="val" contenteditable="true" spellcheck="false" data-k="cp:${f.k}" data-orig="${esc(f.v)}">${val}</span>`;
+}
+/* B3: what belongs together stands on one row. Each part is still its own value */
+const CX_ROWS = [['Responsible', ['resp']], ['Objective and sector', ['obj', 'sectors']], ['Linked to', ['link']], ['Hazards addressed', ['hazard']], ['Co-benefits', ['cob']], ['Runs', ['from', 'to'], ' to '],
+  ['Expected effect per year', ['red', 'sav', 'gen']], ['Finance', ['fin']], ['Energy access or poverty objectives', ['ea']], ['In the climate action plan', ['inplan']]];
+function cxCarried(fields, pdf, grouped) {
+  const c = ST.cap, has = fields.filter(f => f.v != null);
+  const meta = f => { const ed = c.ed[f.k]; return `${ed || CX().a[f.k] ? '<span class="pchip you">EDITED BY YOU</span>' : pdf ? '<span class="pchip you">AI-READ</span>' : ''}${ed ? `<em>Edited by you, ${ed}</em>` : pdf && f.pg ? `<em>p. ${f.pg} of your plan</em>` : ''}${f.warn && pdf ? '<span class="warnstrip" style="margin:6px 0 0;">Check this. The baseline was read as 310/yr (2023). Confirm against page 41 of your plan.</span>' : ''}`; };
+  if (!grouped) return `<div class="cx-grid">${has.map(f => `<div class="cx-f"><span class="l">${f.l}</span><span class="v">${cxVal(f, pdf)}${meta(f)}</span></div>`).join('')}</div>`;
+  const by = {}; has.forEach(f => { by[f.k.split(':').pop()] = f; });
+  return `<div class="cx-grid">${CX_ROWS.map(([l, ks, join]) => { const fs = ks.map(k => by[k]).filter(Boolean); if (!fs.length) return '';
+    const one = fs.length === 1 ? fs[0].l : l, lab = k => ({ sav: 'energy savings', gen: 'renewable generation', red: 'reduction' })[k.split(':').pop()];
+    return `<div class="cx-f"><span class="l">${fs.length === 1 && l !== 'Runs' ? (ks[0] === 'ea' ? l : one) : l}</span><span class="v parts">${fs.map((f, i) => `${i ? `<i class="sep">${join || '·'}</i>` : ''}<span class="part">${ks.length === 3 ? `<small>${lab(f.k)}</small>` : ''}${cxVal(f, pdf)}</span>`).join('')}${fs.map(meta).join('')}</span></div>`; }).join('')}</div>`;
+}
+/* B1 and B2: the two parts of an open card. id = the fold's key */
+function cxSplit(id, fields, pdf, o = {}) {
+  const x = CX(), ro = ST.submitted, mine = fields.filter(f => f.v == null), left = cxGapsOf(fields).length, n = fields.length - mine.length;
+  const open = x.fold[id] !== undefined ? x.fold[id] : !mine.length;
+  return `${mine.length ? `<div class="cx-part"><span class="cx-lab">Yours to answer · ${left || 'done'}</span><div class="cx-gaps qx-wrap">${mine.map(f => cxRow(f, pdf, { added: o.added })).join('')}</div></div>` : ''}
+    <div class="cx-part came${open ? ' open' : ''}"><div class="cx-fold"><button class="cx-fb" id="cxf-${id}" aria-expanded="${open}" onclick="CX().fold['${id}'] = ${!open}; cxKeepRender()"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b>${o.added ? 'Added in Report' : pdf ? 'Read from your plan' : 'Came with your plan'} · ${n} answer${n === 1 ? '' : 's'}</b><span class="flink ul">${open ? 'Hide' : 'Show and change'}</span></button>${o.right || ''}</div>
+      ${open ? `${o.top || ''}${cxCarried(fields, pdf, o.grouped)}${ro ? '' : '<span class="micro cx-click">Click a value to change it.</span>'}` : ''}</div>`;
 }
 function cxActBox(a, pdf) {
   const d = Object.assign({}, (CITY().mon.detail || {})[a.id] || {}, a), ro = ST.submitted;
-  return `<div class="qx-box cx-box">
-    <div class="qx-boxh"><span class="qx-mono">${esc(a.nm)} · ${a.custom ? 'Added in Report' : pdf ? 'Read from your plan' : 'Carried from your plan, 18 May version'}</span>
-      ${ro ? '' : `<span style="display:inline-flex; gap:20px; align-items:baseline;"><span class="micro">Click a value to change it.</span>${a.custom ? `<button class="u" onclick="rmAct('${a.id}')">Remove this action</button>` : ''}</span>`}</div>
-    ${d.sum || a.desc ? `<p class="cx-sum">${d.sum || esc(a.desc)}</p>` : ''}
-    <div class="cx-white">${cxGrid(cxActFields(a), pdf, true)}</div>
-  </div>`;
+  return cxSplit('act-' + a.id, cxActFields(a), pdf, { grouped: true, added: a.custom,
+    right: a.custom && !ro ? `<button class="flink sub" onclick="rmAct('${a.id}')">Remove this action</button>` : '',
+    top: `${d.sum || a.desc ? `<p class="cx-sum">${d.sum || esc(a.desc)}</p>` : ''}<span class="qx-mono cx-from">${esc(a.nm)} · ${a.custom ? 'Added in Report' : pdf ? 'Read from your plan' : 'Carried from your plan, 18 May version'}</span>` });
+}
+/* ---------------- Part C: a new action, target or plan in the card of its kind */
+const CX_NEW = {
+  act: { title: 'New action', save: 'Save action', nameL: 'Name of the action', rows: () => [['resp', 'Responsible'], ['obj', 'Primary objective', 1], ['sectors', 'Sectors'], ['link', 'Linked to'], ['cob', 'Co-benefits'], ['from', 'Functioning from', 1], ['to', 'Expected to conclude', 1], ['red', 'Estimated reduction'], ['fin', 'Finance']].concat(ORG() === ORGS.gcom ? [['ea', 'Contributes to energy access or poverty objectives', 1]] : []) },
+  tg: { title: 'New target', save: 'Save target', need: 'ttype', nameL: 'Type of target', rows: () => [['tdesc', 'Short description'], ['tbound', 'Boundary'], ['tbase', 'Base year'], ['tbv', 'Base year value'], ['tby', 'Target year'], ['ttv', 'Target year value'], ['tstatus', 'Status']], rm: 'Remove this target' },
+  pl: { title: 'New plan', save: 'Save plan', nameL: 'Name of the plan', rows: () => [['pfocus', 'Primary focus'], ['plink', 'Link to the plan'], ['pstat', 'Status'], ['pbnd', 'Boundary'], ['pfrom', 'Published'], ['pto', 'Concludes']], rm: 'Remove this plan' },
+};
+function cxNew(kind, id) {
+  const x = CX(), it = id && x[kind].find(z => z.id === id); if (ST.submitted) return;
+  x.draft = { kind, id: id || null, v: it ? Object.assign({}, it.v) : {} }; x.ctl = null; x.pick = {}; if (kind === 'act') { x.view = 'a'; x.act = null; } else x.open.other = true;
+  render(); const el = document.getElementById('cxd-name') || document.getElementById('cxg-d-ttype-lbx'); if (el) { el.focus(); el.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+}
+function cxDraftName(v) { const x = CX(); if (!x.draft) return; x.draft.v.name = v; const t = document.getElementById('cxd-title'), b = document.getElementById('cxd-save'); if (t) t.textContent = v.trim() || CX_NEW[x.draft.kind].title; if (b) b.disabled = !v.trim(); }
+function cxDraftCancel() { const x = CX(); x.draft = null; x.ctl = null; x.pick = {}; render(); }
+function cxDraftSave() {
+  const x = CX(), d = x.draft; if (!d) return; const N = CX_NEW[d.kind], v = d.v, name = (d.kind === 'tg' ? v.ttype : v.name || '').trim(); if (!name) return;
+  if (d.kind === 'act') {
+    const id = 'C' + Date.now(), red = v.red && v.red !== 'None expected' ? `${v.red.replace(/\s*tCO₂e.*$/, '')} tCO₂e per year` : null;
+    ST.cap.added.unshift({ id, nm: name, sec: cxList(v.sectors)[0] || '', st: 'Scoping', fin: v.fin || null, sum: null, start: v.from || null, full: v.to || null, red, link: v.link || null, custom: true, vals: Object.assign({}, v, { red }) });
+    ST.cap.sel.push(id); x.act = id;
+  } else if (d.id) Object.assign(x[d.kind].find(z => z.id === d.id), { v: Object.assign({}, v) });
+  else { x[d.kind].push({ id: d.kind + Date.now(), v: Object.assign({}, v) }); x.none[d.kind] = false; }
+  x.draft = null; x.ctl = null; x.pick = {}; render();
+  if (d.kind === 'act') { const b = document.getElementById('cxrow-' + x.act); if (b) b.focus({ preventScroll: true }); }
+}
+function cxRemove(kind, id) { const x = CX(); x[kind] = x[kind].filter(z => z.id !== id); x.draft = null; render(); }
+function cxDraftCard(kind) {
+  const x = CX(), d = x.draft, N = CX_NEW[kind], v = d.v, rows = N.rows(), named = kind === 'tg' ? !!v.ttype : !!(v.name || '').trim();
+  return `<div class="ac on draft qx-wrap" id="cxdraft">
+    <div class="ac-h st">${DQ_ICON.none}<b id="cxd-title">${esc(kind === 'tg' ? v.ttype || N.title : (v.name || '').trim() || N.title)}</b>${dqTag('Added in Report', 'outline')}<span class="sp"></span></div>
+    <div class="ac-b"><div class="cx-part"><span class="cx-lab">Needed to save</span><div class="cx-gaps">
+        ${kind === 'tg' ? cxRow({ k: 'ttype', l: N.nameL }, false, { s: 'd', req: true }) : `<div class="cx-gap dr"><span class="l">${N.nameL}</span><span class="qx-f"><input id="cxd-name" class="wide" value="${esc(v.name || '')}" placeholder="Add a name" aria-label="${N.nameL}" oninput="cxDraftName(this.value)" onkeydown="if (event.key === 'Enter') this.blur()"></span><span></span>${qxChip('Required')}</div>`}</div></div>
+      <div class="cx-part"><span class="cx-lab">Can wait · ${rows.length}</span><div class="cx-gaps">${rows.map(([k, l, req, c]) => cxRow({ k, l }, false, { s: 'd', req: !!req, plain: true, tag: c === 'c' ? geTag('c') : undefined })).join('')}</div></div>
+      <div class="cx-save"><button class="fbtn pri" id="cxd-save"${named ? '' : ' disabled'} onclick="cxDraftSave()">${N.save}</button><button class="fbtn ter" onclick="cxDraftCancel()">Cancel</button>
+        ${d.id && N.rm ? `<button class="flink sub" onclick="cxRemove('${kind}', '${d.id}')">${N.rm}</button>` : ''}<span class="micro">Only the ${kind === 'tg' ? 'type' : 'name'} is needed to save. The rest can be filled in later.</span></div></div></div>`;
+}
+/* ---------------- Part A: other targets and plans on one card */
+function cxOther(ro) {
+  const x = CX(), d = x.draft;
+  const list = (kind, label, none, add, tick) => {
+    const items = x[kind], dr = d && d.kind === kind;
+    const item = z => dr && d.id === z.id ? cxDraftCard(kind) : `<div class="ac"><button class="ac-h" ${ro ? 'disabled' : `onclick="cxNew('${kind}', '${z.id}')"`}>${DQ_ICON.done}<b>${esc(kind === 'tg' ? z.v.ttype : z.v.name)}</b>${kind === 'pl' && z.v.pfocus ? dqTag(esc(z.v.pfocus), 'subtle') : ''}${kind === 'tg' && z.v.tdesc ? `<span class="lk wide">${esc(z.v.tdesc)}</span>` : ''}<span class="sp"></span>
+        <span class="lk">${kind === 'tg' ? esc(z.v.tby || '') : [z.v.pfrom, z.v.pto].filter(Boolean).map(esc).join(' to ')}</span><svg class="cv" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+    return `<div class="cx-olist"><span class="cx-lab">${label}${items.length ? ` · ${items.length}` : ''}</span>
+      ${items.length ? `<div class="ac-list">${items.map(item).join('')}</div>` : dr ? '' : `<div class="cx-none"><span>${none}</span>${ro ? '' : `<button class="flink act" onclick="cxNew('${kind}')"><span aria-hidden="true">+</span> ${add}</button>`}</div>`}
+      ${dr && !d.id ? cxDraftCard(kind) : ''}
+      ${items.length ? (ro || dr ? '' : `<button class="flink act" onclick="cxNew('${kind}')"><span aria-hidden="true">+</span> ${add}</button>`) : dr ? '' : cxBox(`cx-none-${kind}`, !!x.none[kind], tick, `CX().none.${kind} = this.checked; cxKeepRender()`, ro)}</div>`;
+  };
+  return list('tg', 'Other targets', 'None yet. Renewable energy, energy efficiency, transport, waste, water, food and air quality targets go here.', 'Add a target', 'No other targets to report')
+    + list('pl', 'Other plans and strategies', 'None yet. For example a heat plan, a mobility plan or a biodiversity strategy.', 'Add a plan', 'No other plans to report');
+}
+/* ---------------- Part D: answer by question */
+const CX_Q = { resp: 'Who is responsible for the action?', cob: 'Which co-benefits does the action bring?', to: 'When is the action expected to conclude?', red: 'How much will the action reduce emissions a year?', sav: 'How much energy will the action save a year?',
+  gen: 'How much renewable energy will the action generate a year?', fin: 'Has finance been identified for the action?', ea: 'Does the action contribute to energy access or poverty objectives?' };
+function cxQuestions() {
+  const by = {}, order = [];
+  cxActs().forEach(a => cxActFields(a).forEach(f => { const s = f.k.split(':').pop(); (by[s] || (order.push(s), by[s] = { s, l: f.l, rows: [] })).rows.push({ a, f }); }));
+  return order.map(s => by[s]).filter(q => q.rows.some(r => r.f.v == null)).map(q => Object.assign(q, { mine: q.rows.filter(r => r.f.v == null), left: q.rows.filter(r => r.f.v == null && !CX().a[r.f.k]).length, req: q.rows.some(r => cxReq(r.f.k)) }))
+    .sort((p, q) => (q.req - p.req) || (q.left - p.left));
+}
+function cxView(v) { const x = CX(); x.view = v; x.ctl = null; if (v === 'q') { const q = cxQuestions().find(z => z.left); x.qopen = q ? q.s : null; } render(); const b = document.getElementById('cx-viewb'); if (b) b.focus({ preventScroll: true }); }
+function cxQOpen(s) { const x = CX(); x.qopen = x.qopen === s ? null : s; x.ctl = null; render(); const b = document.getElementById('cxqb-' + s); if (b) b.focus({ preventScroll: true }); }
+function cxByQuestion(pdf) {
+  const x = CX(), qs = cxQuestions();
+  return `<div class="ac-list">${qs.map(q => { const on = x.qopen === q.s, came = q.rows.length - q.mine.length, fo = x.fold['q-' + q.s];
+    return `<div class="ac qc${on ? ' on' : ''}" id="cxq-${q.s}"><button class="ac-h" id="cxqb-${q.s}" aria-expanded="${on}" onclick="cxQOpen('${q.s}')">${DQ_ICON[q.left ? (q.left < q.mine.length ? 'part' : 'none') : 'done']}
+        <span class="qt"><b>${CX_Q[q.s] || q.l}</b><span class="m">Asked for ${q.rows.length} action${q.rows.length === 1 ? '' : 's'} · ${came} came with your plan${q.req ? ' · required' : ''}</span></span><span class="sp"></span>
+        ${q.left ? `<span class="fgq"><b class="num">${q.left}</b><span class="un">LEFT</span></span>` : ''}<svg class="cv" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      ${on ? `<div class="ac-b"><div class="cx-part"><div class="cx-gaps qx-wrap">${q.mine.map(r => cxRow(r.f, pdf, { l: esc(r.a.nm), added: r.a.custom })).join('')}</div></div>
+        ${came ? `<div class="cx-part came${fo ? ' open' : ''}"><div class="cx-fold"><button class="cx-fb" id="cxf-q-${q.s}" aria-expanded="${!!fo}" onclick="CX().fold['q-${q.s}'] = ${!fo}; cxKeepRender()"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><b>Came with your plan for ${came} action${came === 1 ? '' : 's'}</b><span class="flink ul">${fo ? 'Hide' : 'Show and change'}</span></button></div>
+          ${fo ? `<div class="cx-grid">${q.rows.filter(r => r.f.v != null).map(r => `<div class="cx-f"><span class="l">${esc(r.a.nm)}</span><span class="v">${cxVal(r.f, pdf)}</span></div>`).join('')}</div>` : ''}</div>` : ''}</div>` : ''}</div>`; }).join('')}</div>
+    <span class="micro cx-all">The same few questions are missing on every action. Here each is answered once for all of them.</span>`;
 }
 const cxNums = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen'];
 function cxPage(pdf) {
   const c = ST.cap, x = CX(), P = cxPlan(pdf), n = cxCount(), acts = cxActs(), M = CITY().mon, ro = ST.submitted;
-  const things = fields => { const g = cxGapsOf(fields).length; return g ? ` · ${g} thing${g === 1 ? '' : 's'} not in your plan` : ''; };
   const src = pdf ? 'AI-read from Riverton_Climate_Action_Plan_2024-2035.pdf · 20 May 2027' : 'Imported from Plan · Riverton Climate Action Plan 2024–2035 (Ready to Report) · 18 May 2027';
-  const hint = '<span class="micro">Click a value to change it.</span>';
-  const np = (k, btn, line) => `<p class="qx-intro" style="font-size:16px;">${line}</p><span>${x.np[k] ? '<span class="micro">Not part of this prototype.</span>' : ro ? '' : `<button class="qx-b2" onclick="CX().np['${k}'] = true; render()">${btn}</button>`}</span>`;
   const nxt = shellSecs().find((z, i, l) => z.route && i > l.findIndex(y => y.id === 'cap') && z.st !== 'overview');
   const reward = !n.req && n.reqAll ? `<div class="ivfrom qx-reward" role="status"><div class="al"><div class="t"><b>That was all. <i class="k">Climate Action Plan is complete.</i></b>
       <span>${n.came} answers came with your plan, and the last ${n.reqAll} from you.</span></div>${nxt && !ro ? `<button class="u" onclick="go('${nxt.route}')">Next: ${nxt.nm} →</button>` : ''}</div></div>` : '';
-  /* 16 December 2026, Daniel's final Climate Action Plan (472:69165): the actions stand in their own page section under a statement, each one an Action card
-     (status icon, name, what is missing as a tag, the sector as a Subtle tag, what it is linked to, chevron). The open card holds what the row's box held. */
   const g0 = f => cxGapsOf(f).length;
   const card = a => {
     const g = g0(cxActFields(a)), on = x.act === a.id, link = cxLinkShort(Object.assign({}, (M.detail || {})[a.id] || {}, a).link);
     return `<div class="ac${on ? ' on' : ''}" id="cxact-${a.id}">
       <button class="ac-h" id="cxrow-${a.id}" aria-expanded="${on}" onclick="cxAct(event, '${a.id}')">${DQ_ICON[g ? 'part' : 'done']}<b>${esc(a.nm)}</b>
-        ${a.custom ? dqTag('Added in Report', 'outline') : g ? dqTag(`${g} not in your plan`, 'attention') : ''}<span class="sp"></span>
-        ${a.sec ? dqTag(a.sec, 'subtle') : ''}<span class="lk">${link || ''}</span>
+        ${a.custom ? dqTag('Added in Report', 'outline') : ''}${g ? dqTag(a.custom ? `${g} to answer` : `${g} not in your plan`, 'attention') : ''}<span class="sp"></span>
+        ${a.sec ? dqTag(esc(a.sec), 'subtle') : ''}<span class="lk">${link || ''}</span>
         <svg class="cv" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       ${on ? `<div class="ac-b">${cxActBox(a, pdf)}</div>` : ''}</div>`;
   };
-  const actsDone = acts.filter(a => !g0(cxActFields(a))).length;
+  const actsDone = acts.filter(a => !g0(cxActFields(a))).length, goalF = [].concat(...P.goals.map(g => g.fields)), tf = P.targets[0].fields;
+  const oth = x.tg.length + x.pl.length, settled = (x.tg.length || x.none.tg) && (x.pl.length || x.none.pl), both = [x.tg.length ? `${x.tg.length} target${x.tg.length === 1 ? '' : 's'}` : '', x.pl.length ? `${x.pl.length} plan${x.pl.length === 1 ? '' : 's'}` : ''].filter(Boolean).join(' and ');
+  const byQ = x.view === 'q', qs = byQ ? cxQuestions() : [], qLeft = qs.reduce((s, q) => s + q.left, 0), qN = qs.filter(q => q.left).length, dAct = x.draft && x.draft.kind === 'act';
   return `${reward}
     <div class="qx-saving fnote">${qxChip(pdf ? 'Read from your plan' : 'Carried from Plan')}<span>${n.came} answers came with your plan. ${n.gaps ? `${n.gaps} thing${n.gaps === 1 ? ' is' : 's are'} not in your plan${n.req ? `, ${n.req} of them required` : ''}.` : 'Nothing is missing.'}</span></div>
     <div style="display:flex; flex-direction:column; gap:16px;">
-    ${cxBar('about', 'About the plan', `Riverton Climate Action Plan 2024–2035 · adopted 14 November 2024`, '2024–2035', 'PLAN PERIOD', () => cxGrid(P.about, pdf, true) + (ro ? '' : hint), false, g0(P.about))}
-    ${cxBar('mit', 'Mitigation targets', `1 target · −55% by 2035 against 2019 (1.690.000 tCO₂e)`, '−' + M.t2035.pct + '%', 'BY ' + M.t2035.year, () => cxGrid(P.targets[0].fields, pdf, true) + (ro ? '' : hint), false, g0(P.targets[0].fields))}
-    ${cxBar('goals', 'Adaptation goals', `2 goals · flood protection by 2032 · heat-related admissions −40% by 2030`, String(P.goals.length), 'GOALS', () => P.goals.map(g => `<b class="cx-h">${g.name}</b>${cxGrid(g.fields, pdf, true)}`).join('') + (ro ? '' : hint), false, g0([].concat(...P.goals.map(g => g.fields))))}
-    ${cxBar('other', 'Other targets', 'None in your plan · renewable energy, energy efficiency and other targets go here', 'None', '', () => np('other', 'Add a target', 'Your plan holds no other targets.'), false, null)}
-    ${cxBar('plans', 'Other plans and strategies', 'None reported', 'None', '', () => np('plans', 'Add a plan', 'No other plans or strategies are reported.'), false, null)}
+    ${cxBar('about', 'About the plan', `Riverton Climate Action Plan 2024–2035 · adopted 14 November 2024`, '2024–2035', 'PLAN PERIOD', () => cxSplit('about', P.about, pdf), false, g0(P.about))}
+    ${cxBar('mit', 'Mitigation targets', `1 target · −55% by 2035 against 2019 (1.690.000 tCO₂e)`, '−' + M.t2035.pct + '%', 'BY ' + M.t2035.year, () => cxSplit('mit', tf, pdf), false, g0(tf))}
+    ${cxBar('goals', 'Adaptation goals', `2 goals · flood protection by 2032 · heat-related admissions −40% by 2030`, String(P.goals.length), 'GOALS', () => P.goals.map(g => `<b class="cx-h">${g.name}</b>${cxCarried(g.fields, pdf)}`).join('') + (ro ? '' : '<span class="micro cx-click">Click a value to change it.</span>'), false, g0(goalF))}
+    ${cxBar('other', 'Other targets and plans', oth ? `${both} added in Report` : 'Not in your plan · targets beside the emissions target, and plans beside the climate action plan', oth ? String(oth) : 'None', oth ? 'ADDED' : '', () => cxOther(ro), false, settled ? 0 : null)}
     </div>
     <div class="cx-actsec" id="cx-acts">
-      ${stHead('Priority actions', `${actsDone} of ${acts.length} action${acts.length === 1 ? '' : 's'} complete`, '', ro ? '' : `<button class="fbtn act" ${c.adding ? 'disabled' : ''} onclick="startAdd()"><span aria-hidden="true">+</span> Add action</button>`)}
+      ${stHead(byQ ? 'Priority actions · by question' : 'Priority actions', byQ ? (qLeft ? `${qLeft} answer${qLeft === 1 ? '' : 's'} left in ${qN} question${qN === 1 ? '' : 's'}` : 'Every question is answered') : `${actsDone} of ${acts.length} action${acts.length === 1 ? '' : 's'} complete`, '',
+        `<span class="cx-headb"><button class="fbtn sec" id="cx-viewb" onclick="cxView('${byQ ? 'a' : 'q'}')">${byQ ? 'Answer by action' : 'Answer by question'}</button>${ro ? '' : `<button class="fbtn act" ${dAct ? 'disabled' : ''} onclick="cxNew('act')"><span aria-hidden="true">+</span> Add action</button>`}</span>`)}
       <p class="cx-src">${src}. Add or change an action here if your plan is not up to date.</p>
-      ${c.adding ? `<div class="actstack">${addRow()}</div>` : ''}
-      <div class="ac-list">${acts.map(card).join('')}</div>
-      <span class="micro cx-all">${acts.length < cxNums.length ? (acts.length === 1 ? 'The one action is' : `All ${cxNums[acts.length].toLowerCase()} actions are`) : `All ${acts.length} actions are`} listed. Nothing is selected here: progress on each of them is reported under Progress &amp; Outcomes.</span>
+      ${byQ ? cxByQuestion(pdf) : `<div class="ac-list">${dAct ? cxDraftCard('act') : ''}${acts.map(card).join('')}</div>
+      <span class="micro cx-all">${acts.length < cxNums.length ? (acts.length === 1 ? 'The one action is' : `All ${cxNums[acts.length].toLowerCase()} actions are`) : `All ${acts.length} actions are`} listed. Nothing is selected here: progress on each of them is reported under Progress &amp; Outcomes.</span>`}
     </div>
     ${whereYouStand()}`;
 }
+/* answer options and question wording of the data sheet's section 5, as written */
+const GEO = {"GOV-002": ["Master plans", "Sectoral plans", "Social development and well-being plans/policies", "Financial allocations", "City procurement and governance systems", "Climate-related issues are not mainstreamed into any aspect of jurisdictional governance", "Do not know"], "MS-101": ["Adaptation", "Air Quality", "Buildings", "Construction", "Energy", "Food", "Transportation", "Waste", "Ports and Shipping", "Other, please specify"], "GOV-401": ["Jurisdiction’s own funds and budgetary means", "Jurisdiction borrows from national government", "Jurisdiction accesses finance from national government funds, grants etc.", "Jurisdiction issues municipal bonds", "Jurisdiction issues green bonds and/or climate bonds", "Jurisdiction accesses finance from public-private partnerships", "Jurisdiction accesses finance from Regional Development Banks", "Jurisdiction has established a fund to invest in climate-related actions", "Jurisdiction has received or secured funding for climate-related actions from an International Financial Institution (e.g. World Bank, Asian Development Bank, etc.)", "Jurisdiction utilizes domestic debt and/or domestic investments", "Jurisdiction utilizes foreign debt and/or foreign investments", "Jurisdiction utilizes foreign debt and/or foreign investments and requires the support of the national government to access international finance", "Jurisdiction utilizes foreign debt and/or foreign investments and requires a sovereign guarantee to access international finance", "Jurisdiction utilizes foreign debt and/or foreign investments and national/federal authorities have provided or are willing to provide a written letter of support to access international finance", "Jurisdiction utilizes land value capture (LVC) to help finance climate-related actions", "Jurisdiction utilizes carbon markets to help finance climate-related actions", "Jurisdiction partners with other jurisdictions to access finance", "Jurisdiction utilizes REDD+ to help finance climate-related actions", "Do not know", "Other, please specify"], "GOV-402": ["Jurisdiction has an international credit rating", "Jurisdiction has a domestic credit rating", "Jurisdiction does not have an international or domestic credit rating, but is taking steps to attain one", "Jurisdiction does not have an international or domestic credit rating, and is not planning to attain one", "Other, please specify", "Do not know"], "CB-002": ["Not started", "Commitment and planning", "Integrating and mainstreaming", "Developing and adopting", "Implementing and reporting", "Repeating and improving"], "ICA-201": ["Datasets or mapping identifying vulnerable or frontline populations are used", "No datasets or mapping identifying vulnerable or frontline populations are used but we plan to within the next two years", "No datasets or mapping identifying vulnerable or frontline populations are used and we do not plan to"], "GOV-NEW-01": ["Yes", "No – not partnering or engaging with other levels of government regarding climate action", "Do not know"], "GOV-NEW-02": ["Yes", "No – intending to collaborate in the next year", "No – intending to collaborate in the next two years", "No – not intending to collaborate, please specify why", "Do not know"], "GOV-702": ["Policy", "Initiative"], "GOV-703": ["Adaptation", "Mitigation", "Environmental equity/Social justice", "Biodiversity conservation", "Circular economy", "Pollution control", "Sustainable resource management", "Other, please specify"], "GOV-704": ["Regional Sub-national (e.g., a state/province-level policy within your country)", "National (e.g., country-level policy)", "Regional International (e.g., European Commission, ASEAN)", "Global (International, e.g., United Nations)", "Other, please specify"], "GOV-705": ["Not at all", "Slightly", "Moderately", "Significantly", "Completely"], "GOV-706": ["Direct financial support", "Climate finance preparedness", "Supply chain engagement", "Skills development/Capacity building", "Technological innovation support", "Technical support/Expert assistance", "Peer-to-peer exchange/Networking opportunities", "Data/Information sharing", "Removal of regulatory barriers", "General market signal", "Other, please specify"], "GOV-707": ["Directly involved in the design/ development of the supra-national policy/ initiative", "Indirectly influence the design/ development of the supra-national policy/ initiative", "No direct or indirect involvement", "Do not know", "Not applicable"], "GOV-708": ["Yes", "No, not yet enacted or launched/under consultation"], "MS-201": ["Establish incentives (e.g. tax credits, to influence, promote and encourage the allocation of investment and finance capital to local climate projects)", "Increase investments into renewable and climate funds via fiscal resources (e.g. municipal investments, cash assets, reserve funds, trusts)", "The city/Mayor making a commitment (e.g. passing a motion/ decree/ordinance, to establish a policy or similar process to demonstrate integrating climate into financial allocations)"], "GOV-001": [["Informing government on climate-related issues", ["Council (or equivalent) is informed by relevant departments, committees and/or subcommittees about climate-related issues", "Relevant departments, committees and/or subcommittees are informed by management about climate-related issues"]], ["Consideration of climate-related issues", ["Climate-related issues are considered by the government when undertaking plans and/or strategies", "Climate-related issues are considered by the government when undertaking budgeting and/or major capital expenditures", "Climate-related issues are considered by the government when undertaking risk management policies", "Climate-related issues are considered by the government when setting performance objectives"]], ["Climate-related responsibilities", ["Climate-related responsibilities are assigned to a committee(s) or a subcommittee(s) in the government", "Climate-related responsibilities are assigned to management-level positions in the government"]], ["Inclusive governance and participation", ["Climate-related issues are addressed through community engagement and participation processes", "Climate-related decisions consider impacts on marginalized and vulnerable groups", "Climate-related decisions seek free, prior and informed consent from indigenous and local communities"]], ["Other/No processes", ["Other processes related to the oversight of climate-related issues, please specify", "Currently no processes in place for the oversight of climate-related issues", "Do not know of processes in place for the oversight of climate-related issues"]]], "GOV-403": [["Retirement funds", ["Jurisdiction has taken steps to decarbonize the investments held by the jurisdiction’s retirement funds by investing in the low-carbon economy", "Jurisdiction has taken steps to decarbonize the investments held by the jurisdiction’s retirement funds by divesting from fossil fuels", "Jurisdiction has taken steps to decarbonize the investments held by the jurisdiction’s retirement funds by engaging with portfolio companies to reduce emissions in their operations, value chains or investments"]], ["Municipal investments", ["Jurisdiction has taken steps to decarbonize municipal investments by investing in the low-carbon economy", "Jurisdiction has taken steps to decarbonize municipal investments by divesting from fossil fuels", "Jurisdiction has taken steps to decarbonize municipal investments by engaging with portfolio companies to reduce emissions in their operations, value chains or investments"]], ["Other", ["Other, please specify"]]]};
+const GEQ = {"GOV-002": "Select the areas of your jurisdiction’s governance where climate-related issues are mainstreamed. Select all that apply.", "MS-101": "Select the sector plans that have actions or targets from your city's climate action plan integrated into them. Select all that apply.", "MS-201": "Select the actions your city is taking to mainstream climate into financial allocations. Select all that apply.", "GOV-004": "Describe how climate-related issues have influenced your jurisdiction's master, development, or sector planning.", "GOV-406": "Add any further information or documents on your jurisdiction's access to climate finance, including an explanation for any “Do not know” answers.", "MS-402": "Describe the key actions, achievements and outcomes in implementing the governance system set out in your climate action plan.", "MS-403": "Describe the key actions, achievements and outcomes in building monitoring, evaluation and reporting structures led by cross-departmental teams.", "ICA-201": "Does your city use datasets or mapping to identify vulnerable or frontline populations?", "ICA-202": "Describe how this data was applied in practice during the reporting year.", "ICA-203": "Describe how the data was used to prioritise actions, investments or programme targeting.", "ICA-101": "Indicate how your city embeds equity in climate decision-making through governance structures, coordination mechanisms or budgeting processes. Describe how the selected approach(es) are used to embed equity in climate decision-making.", "ICA-102": "Describe the progress made in embedding equity in climate decision-making in the reporting year, including how this shaped policy design, funding decisions or programme delivery.", "ICA-001": "Describe how climate action in your city is planned, coordinated and implemented to improve social inclusion, tackle inequality and support a just transition.", "ICA-002": "Indicate any specific actions taken to embed equity in the design and delivery of policies, programmes or engagement processes and provide a description of the activity(ies) undertaken.", "ICA-003": "Describe any tangible impacts or outcomes for residents.", "ICA-004": "Describe the monitoring processes used to track the impacts or outcomes of policies or programmes already being implemented.", "GOV-001": "Which processes does your jurisdiction have in place to oversee climate-related issues? Select all that apply.", "GOV-401": "Select the mechanisms your jurisdiction uses to fund, or access finance for, climate-related actions. Select all that apply.", "GOV-402": "Tell us whether your jurisdiction has an international or domestic credit rating.", "GOV-403": "Select the steps your jurisdiction has taken to decarbonise its retirement funds and its municipal investments. Select all that apply.", "CB-002": "Select the stage your city has reached in integrating climate into its budget.", "MS-002": "Select the stage your city has reached in integrating climate considerations into its master plan, and describe if and how climate targets are integrated into the plan.", "MS-302": "Select the stage your city has reached in integrating climate into its sustainable procurement policies, and describe how climate targets and considerations are being integrated.", "GOV-NEW-01": "Does your jurisdiction partner or engage with other types or levels of government on the development, implementation and/or monitoring of any of its climate action components?", "GOV-NEW-02": "Does your jurisdiction collaborate with other stakeholders (for example businesses, civil society, academia, or financial institutions) on climate-related issues?"};
+/* ================================================================== [Report] Governance & Equity, C40 cities (build instruction 16.12.2026, Questionnaire track)
+   A tab of questions to the city. Nothing comes from the apps. What is asked follows from three deciding answers ("Start here"), and the page says so.
+   Content: data sheet, tab "Data Point Master", section 5, the data points where the column C40 says "Yes" or "C40 lead to confirm". Wording and options as written (GEO, GEQ).
+   Controls, tick boxes, "please specify" and the add-card are those of the Climate Action Plan build (store 'g' = GE().a). */
+const GE_SHOW_TO_CONFIRM = true;   /* internal use: data points that say "C40 lead to confirm" are labelled TO CONFIRM with a mouseover. Set to false before the prototype goes external: they then read OPTIONAL and have no mouseover */
+const GE = () => ST.ge || (ST.ge = { a: {}, open: 'start', blk: null, opt: false, link: null, none: false, dk: false, seen: false });
+const GE_NONE = ['Climate-related issues are not mainstreamed into any aspect of jurisdictional governance', 'Do not know'], GE_USED = GEO['ICA-201'][0], GE_STAGE = ['Not started', 'In progress', 'Fully integrated'];
+const GE_T = { g1: { t: 'many', o: GEO['GOV-002'], clear: GE_NONE }, g2: { t: 'many', o: GEO['MS-101'] }, g3: { t: 'many', o: GEO['MS-201'] }, gov001: { t: 'grp', g: GEO['GOV-001'] }, gov401: { t: 'many', o: GEO['GOV-401'] }, gov402: { t: 'one', o: GEO['GOV-402'] },
+  gov403: { t: 'grp', g: GEO['GOV-403'] }, cb002: { t: 'one', o: GEO['CB-002'] }, ms001: { t: 'one', o: GE_STAGE }, ms301: { t: 'one', o: GE_STAGE }, ms401: { t: 'one', o: GE_STAGE }, prog: { t: 'one', o: GE_STAGE }, fst: { t: 'one', o: GE_STAGE },
+  ica201: { t: 'one', o: GEO['ICA-201'] }, new01: { t: 'one', o: GEO['GOV-NEW-01'] }, new02: { t: 'one', o: GEO['GOV-NEW-02'] }, ptype: { t: 'one', o: GEO['GOV-702'] }, ptopics: { t: 'many', o: GEO['GOV-703'] }, plevel: { t: 'one', o: GEO['GOV-704'] },
+  phelp: { t: 'one', o: GEO['GOV-705'] }, pways: { t: 'many', o: GEO['GOV-706'] }, ppart: { t: 'one', o: GEO['GOV-707'] }, penact: { t: 'one', o: GEO['GOV-708'] }, pyear: { t: 'year' } };
+/* what the three deciding answers open */
+function geOn() {
+  const a = GE().a, g1 = cxList(a.g1), has = o => g1.includes(o);
+  const plans = has('Sectoral plans') ? GEO['MS-101'].map((o, i) => ({ i, nm: (cxList(a.g2).find(z => z === o || z.startsWith(o + ': ')) || '').replace(/^Other, please specify: /, '') })).filter(p => p.nm && p.nm !== 'Other, please specify') : [];
+  const acts = has('Financial allocations') ? GEO['MS-201'].map((o, i) => ({ i, nm: o })).filter(p => cxList(a.g3).includes(p.nm)) : [];
+  return { master: has('Master plans'), sector: has('Sectoral plans'), social: has('Social development and well-being plans/policies'), fin: has('Financial allocations'), proc: has('City procurement and governance systems'), plans, acts, used: a.ica201 === GE_USED, any: !!g1.length };
+}
+/* every answer the city gives on its path. r = 'r' required, 'o' optional, 'c' C40 lead to confirm (optional). kind: row, q (Question block), ev (link or file), bud, list */
+function geModel() {
+  const on = geOn(), I = (k, l, r, kind, x) => Object.assign({ k, l, r, kind: kind || 'row' }, x || {});
+  const main = [];
+  if (on.master) main.push({ id: 'master', nm: 'Master plan', items: [I('ms001', 'Stage reached', 'c'), I('ms002', 'How climate targets are integrated', 'c', 'txt'), I('msev', 'Link or file showing progress', 'r', 'ev')] });
+  if (on.sector) main.push({ id: 'sector', nm: 'Sector plans', n: on.plans.length, table: on.plans, items: [].concat(...on.plans.map(p => [I(`sp:${p.i}:prog`, 'Progress', 'r'), I(`sp:${p.i}:txt`, 'Which actions or targets are in the plan', 'r', 'txt'), I(`sp:${p.i}:ev`, 'Link or file', 'r', 'ev')])) });
+  if (on.fin) main.push({ id: 'fin', nm: 'Financial allocations', n: on.acts.length, groups: on.acts, items: [].concat(...on.acts.map(p => [I(`fa:${p.i}:fst`, 'Current status', 'r', 'row', { grp: p.i }), I(`fa:${p.i}:txt`, 'Achievements and how climate is integrated', 'r', 'txt', { grp: p.i }), I(`fa:${p.i}:ev`, 'Link or file', 'r', 'ev', { grp: p.i })])) });
+  if (on.proc) main.push({ id: 'proc', nm: 'Procurement', items: [I('ms301', 'Stage reached', 'r'), I('ms302', 'How climate targets are integrated', 'r', 'txt'), I('ms3ev', 'Link or file', 'r', 'ev', { pages: 1 })] },
+    { id: 'govsys', nm: 'Governance systems', items: [I('ms401', 'Stage reached', 'r'), I('ms402', '', 'r', 'q', { q: GEQ['MS-402'] }), I('ms403', '', 'r', 'q', { q: GEQ['MS-403'] }), I('ms4ev', 'Link or file', 'r', 'ev', { pages: 1 })] });
+  const eqR = [I('ica201', '', 'r', 'q', { q: GEQ['ICA-201'] })].concat(on.used ? [I('ica202', '', 'r', 'q', { q: GEQ['ICA-202'], why: 'Asked because your city uses datasets or mapping.' }), I('ica203', '', 'r', 'q', { q: GEQ['ICA-203'], why: 'Asked because your city uses datasets or mapping.' })] : [],
+    on.social ? [I('ica101', '', 'r', 'q', { q: GEQ['ICA-101'], why: 'Asked because you ticked Social development and well-being plans/policies.' })] : []);
+  const eqW = [].concat(on.used ? [I('ica2ev', 'Link or file of the datasets or mapping', 'o', 'qev')] : [], on.social ? [I('ica102', '', 'o', 'q', { q: GEQ['ICA-102'] }), I('ica1ev', 'Link or file showing how equity is embedded', 'o', 'qev')] : []);
+  const eqO = [I('ica001', '', 'o', 'q', { q: GEQ['ICA-001'] }), I('ica002', '', 'o', 'q', { q: GEQ['ICA-002'] }), I('ica003', '', 'o', 'q', { q: GEQ['ICA-003'] }), I('ica004', '', 'o', 'q', { q: GEQ['ICA-004'] }), I('ica0ev', 'Link or file on equity in climate action', 'o', 'qev')];
+  return { on, main, eqR, eqW, eqO, topics: [
+    { id: 'start', nm: 'Start here: what applies to your city', items: [I('g1', '', 'c', 'start')].concat(on.sector ? [I('g2', '', 'r', 'start')] : [], on.fin ? [I('g3', '', 'r', 'start')] : []) },
+    { id: 'over', nm: 'Oversight and finance', items: [I('gov001', 'Processes to oversee climate-related issues', 'c'), I('gov004', '', 'c', 'q', { q: GEQ['GOV-004'] }), I('gov401', 'How climate action is funded', 'c'), I('gov402', 'Credit rating', 'c'), I('gov403', 'Decarbonising retirement funds and investments', 'c'),
+      I('bud', 'Budget', 'c', 'bud'), I('gov406', '', 'c', 'q', { q: GEQ['GOV-406'] }), I('cb002', 'Stage reached in climate budgeting', 'c'), I('cbev', 'Link or file showing progress in climate budgeting', 'c', 'ev')] },
+    { id: 'main', nm: 'Mainstreaming', items: [].concat(...main.map(b => b.items)) },
+    { id: 'eq', nm: 'Equity and inclusion', items: eqR.concat(eqW, eqO) },
+    { id: 'lev', nm: 'Other levels of government', items: [I('new01', 'Partners with other levels of government', 'o'), I('new02', 'Collaborates with other stakeholders', 'o'), I('list', '', 'o', 'list')] }] };
+}
+const geDone = it => it.kind === 'bud' ? !!(GE().a.bud1 && GE().a.bud2) : it.kind === 'list' ? !!(CX().gp.length || GE().none || GE().dk) : !!GE().a[it.k];
+function geCount(M) {
+  M = M || geModel(); const t = {}; let all = 0, req = 0, left = 0, reqLeft = 0, ans = 0;
+  M.topics.forEach(T => { const c = { all: T.items.length, req: T.items.filter(i => i.r === 'r').length, left: T.items.filter(i => !geDone(i)).length, reqLeft: T.items.filter(i => i.r === 'r' && !geDone(i)).length };
+    c.st = c.left === c.all ? 'none' : c.reqLeft ? 'part' : 'done'; t[T.id] = c; all += c.all; req += c.req; left += c.left; reqLeft += c.reqLeft; ans += c.all - c.left; });
+  return { t, all, req, left, reqLeft, ans, st: !ans ? 'todo' : reqLeft ? 'prog' : 'done' };
+}
+const geMeta = () => { const n = geCount(); return n.st === 'todo' ? 'Questions to you · start with three answers' : n.st === 'done' ? 'Answered' : `${n.left} question${n.left === 1 ? '' : 's'} left, ${n.reqLeft} required`; };
+const geTag = r => r === 'r' ? qxChip('Required') : r === 'c' && GE_SHOW_TO_CONFIRM ? `<span class="qx-chip dash gtc" tabindex="0" role="note" data-help="C40 lead to confirm inclusion of this data point">To confirm</span>` : qxChip('Optional', true);
+function geOpen(id, blk) { const g = GE(); g.open = g.open === id && !blk ? null : id; if (blk) g.blk = blk; CX().ctl = null; g.link = null; render(); const b = document.getElementById('geb-' + id); if (b) { b.focus({ preventScroll: true }); if (g.open) b.scrollIntoView({ block: 'nearest' }); } }
+function geBlk(id) { const g = GE(); g.blk = g.blk === id ? '-' : id; cxKeepRender(); }
+/* ---- the evidence row: a link or a file, and what is added shows as tags (section 5) */
+const geEvList = k => cxList(GE().a[k]);
+function geEvAdd(k, v) { v = String(v).trim(); if (!v) return; GE().a[k] = geEvList(k).concat(v).join(' · '); GE().link = null; render(); savedAt(() => { const b = document.getElementById('gea-' + k), ev = b && b.closest('.ge-ev'), t = ev && ev.querySelectorAll('.dq-tag'); return ev && (ev.closest('td') ? t[t.length - 1] : ev); }); }
+function geEvRm(k, i) { const l = geEvList(k); l.splice(i, 1); if (l.length) GE().a[k] = l.join(' · '); else { delete GE().a[k]; delete GE().a[k + ':pg']; } render(); }
+function geLink(k, v) { v = String(v).trim(); if (!v) { GE().link = null; return render(); } if (!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+([\/?#]\S*)?$/i.test(v)) { GE().link = { k, bad: v }; render(); const el = document.getElementById('gel-' + k); if (el) el.focus(); return; } geEvAdd(k, v); }
+function geFile(k) { openOv('qxfile'); OV.ge = k; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
+function geEv(it, ro, cell) {
+  const g = GE(), l = geEvList(it.k), lk = g.link && g.link.k === it.k ? g.link : null;
+  return `<span class="ge-ev">${l.map((z, i) => `<span class="dq-tag subtle">${esc(z)}${ro ? '' : `<button aria-label="Remove ${esc(z)}" onclick="geEvRm('${it.k}', ${i})">×</button>`}</span>`).join('')}
+    ${lk ? `<span class="ge-lk"><input id="gel-${it.k}" value="${esc(lk.bad || '')}" placeholder="https://" aria-label="Web address, ${esc(it.l)}" onkeydown="if (event.key === 'Enter') this.blur()" onchange="geLink('${it.k}', this.value)">${lk.bad ? '<em>That does not look like a web address</em>' : ''}</span>`
+      : ro ? '' : `<button class="flink ul" id="gea-${it.k}" onclick="GE().link = { k: '${it.k}' }; render(); document.getElementById('gel-${it.k}').focus()">${l.length ? 'Add another link' : 'Add a link'}</button><button class="flink ul" onclick="geFile('${it.k}')">${cell && !l.length ? 'or a file' : 'Add a file'}</button>`}
+    ${it.pages && l.length ? `<label class="ge-pg">Sections or pages<input value="${esc(g.a[it.k + ':pg'] || '')}"${ro ? ' disabled' : ''} id="gep-${it.k}" placeholder="For example p. 14 to 22" onkeydown="if (event.key === 'Enter') this.blur()" onchange="GE().a['${it.k}:pg'] = this.value.trim(); if (this.value.trim()) savedAt('gep-${it.k}')">${geTag('c')}</label>` : ''}</span>`;
+}
+const geTxt = (it, ro, cls) => `<textarea class="dq-in${cls ? ' ' + cls : ''}" id="cxg-g-${it.k}" rows="1" aria-label="${esc(it.l || it.q)}"${ro ? ' disabled' : ''} oninput="qxGrow(this)" onkeydown="if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); this.blur(); }" onchange="cxPut('g', '${it.k}', this.value)">${esc(GE().a[it.k] || '')}</textarea>`;
+/* a Field row */
+function geRow(it, ro) {
+  const a = GE().a;
+  if (it.kind === 'ev') return `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl">${geEv(it, ro)}</span><span></span>${geTag(it.r)}</div>`;
+  if (it.kind === 'txt') return `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl wide">${geTxt(it, ro, 'line')}</span><span></span>${geTag(it.r)}</div>`;
+  if (it.kind === 'bud') return `<div class="cx-gap ge${geDone(it) ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl"><span class="ge-bud">${[['bud1', 'Approved annual budget'], ['bud2', 'Of this, directly for the climate action plan']].map(([k, l]) => `<label><span>${l}</span><span class="qx-f"><span class="cx-nw"><input class="cx-n" id="cxg-g-${k}" inputmode="decimal" value="${esc(a[k] || '')}"${ro ? ' disabled' : ''} placeholder="Add value" onkeydown="if (event.key === 'Enter') this.blur()" onchange="cxPut('g', '${k}', this.value)"><em>${CITY().currency || 'local currency'}</em></span></span></label>`).join('')}</span></span><span></span>${geTag(it.r)}</div>`;
+  return cxRow({ k: it.k, l: it.l }, false, { s: 'g', tag: geTag(it.r), plain: true });
+}
+/* a Question block (Question 472:55508): the sheet's full question, its tag, the answer under it */
+function geQ(it, ro) {
+  const done = geDone(it), T = cxT(it.k);
+  return `<div class="dq-q${done ? ' done' : ''}" id="geq-${it.k}">${DQ_ICON[done ? 'done' : 'none']}<span class="sr">${done ? 'Answered' : 'Not answered'}</span><div class="dq-b">${geTag(it.r)}
+    <p class="dq-t">${it.kind === 'qev' ? it.l : it.q}</p>${it.why ? `<span class="dq-h">${it.why}</span>` : ''}
+    <span class="dq-a ${it.kind === 'qev' ? '' : T.t === 'one' ? 'w500' : 'w720'}">${it.kind === 'qev' ? geEv(it, ro) : T.t === 'one' ? cxCtl('g', it.k, it.q, ro) : geTxt(it, ro)}</span></div></div>`;
+}
+const geItem = (it, ro) => it.kind === 'q' || it.kind === 'qev' ? geQ(it, ro) : geRow(it, ro);
+/* rows and Question blocks in the order given: neighbours of the same kind share a list */
+const geItems = (items, ro) => { let out = '', cur = null; items.forEach(it => { const q = it.kind === 'q' || it.kind === 'qev' ? 'q' : 'r'; if (q !== cur) { out += (cur ? '</div>' : '') + `<div class="${q === 'q' ? 'dq-list' : 'cx-gaps qx-wrap'}">`; cur = q; } out += geItem(it, ro); }); return out + (cur ? '</div>' : ''); };
+/* ---- Start here */
+function geStart(M, ro) {
+  const g = GE(), a = g.a, on = M.on, x = CX(), n = geCount(M);
+  const kept = ks => Object.keys(a).filter(k => ks.some(z => k === z || k.startsWith(z)) && !/:pg$/.test(k)).length, keptLine = c => c ? ` Your ${c} answer${c === 1 ? '' : 's'} there ${c === 1 ? 'is' : 'are'} kept.` : '';
+  const blk = (k, num, dp, why, cons) => { const T = GE_T[k], l = cxList(a[k]), p = x.pick['g' + k];
+    return `<div class="ge-sq" id="ges-${k}"><div class="ge-sqh"><span class="ge-n">${num}</span><p class="dq-t">${GEQ[dp]}</p>${geTag(k === 'g1' ? 'c' : 'r')}</div>${why ? `<span class="dq-h">${why}</span>` : ''}
+      <span class="cx-ticks${k === 'g3' ? ' c1' : ''}">${T.o.map((o, i) => cxBox(`cxg-g-${k}-${i}`, cxSpecRe.test(o) ? !!p || l.some(z => z.startsWith(o)) : l.includes(o), o, `cxTick('g', '${k}', '${esc(o).replace(/'/g, '\\&#39;')}')`, ro)).join('')}</span>
+      ${p ? cxSpecField('g', k, p, 'cxSpecM', ro) : ''}<span class="ge-cons">${cons}</span></div>`; };
+  const opens = [on.master && 'master plan', on.sector && 'sector plans', on.fin && 'financial allocations', on.proc && 'procurement and governance systems'].filter(Boolean);
+  const not = [!on.master && 'master plan', !on.sector && 'sector plans', !on.fin && 'financial allocations', !on.proc && 'procurement and governance systems', !on.social && 'equity in governance'].filter(Boolean);
+  const k1 = (on.master ? 0 : kept(['ms001', 'ms002', 'msev'])) + (on.sector ? 0 : kept(['sp:', 'g2'])) + (on.fin ? 0 : kept(['fa:', 'g3'])) + (on.proc ? 0 : kept(['ms3', 'ms4'])) + (on.social ? 0 : kept(['ica101', 'ica102', 'ica1ev']));
+  const c1 = !on.any ? 'Tick what applies. Each tick opens its questions under Mainstreaming or under Equity and inclusion.' + keptLine(k1)
+    : cxList(a.g1).some(o => GE_NONE.includes(o)) ? 'Nothing more is asked under Mainstreaming.' + keptLine(k1)
+    : `${opens.length ? `Opens under Mainstreaming: ${opens.join(', ')}.` : ''}${on.social ? ' Opens under Equity and inclusion: equity in governance.' : ''}${not.length ? ` Not asked: ${not.join(', ')}.` : ''}${keptLine(k1)}`.trim();
+  const np = on.plans.length, na = on.acts.length;
+  return `<p class="dq-intro">Three answers decide what you are asked in this section. Tick what applies to your city. You can change them later.</p>
+    ${blk('g1', 1, 'GOV-002', '', c1)}
+    ${on.sector ? blk('g2', 2, 'MS-101', 'Asked because you ticked Sectoral plans.', np ? `Opens ${np} sector plan${np === 1 ? '' : 's'} under Mainstreaming, with 3 answers each.` : 'Each plan you tick opens 3 answers under Mainstreaming.') : ''}
+    ${on.fin ? blk('g3', on.sector ? 3 : 2, 'MS-201', 'Asked because you ticked Financial allocations.', na ? `Opens ${na} action${na === 1 ? '' : 's'} under Mainstreaming, with 3 answers${na === 1 ? '' : ' each'}.` : 'Each action you tick opens 3 answers under Mainstreaming.') : ''}
+    ${on.any && !ro ? `<div class="cx-save"><button class="fbtn sec" onclick="geOpen('${['over', 'main', 'eq', 'lev'].find(id => n.t[id].left) || 'over'}')">Go on to the questions <span aria-hidden="true">→</span></button></div>` : ''}`;
+}
+/* ---- Mainstreaming: blocks that fold, the sector plans as a table */
+function geMain(M, ro) {
+  const g = GE(), a = g.a;
+  if (!M.main.length) return `<p class="dq-intro">Nothing is asked here yet. It follows from your answers under Start here.</p>${ro ? '' : `<button class="flink ul" onclick="geOpen('start')">Change what applies</button>`}`;
+  const first = (M.main.find(b => b.items.some(i => !geDone(i))) || M.main[0]).id, cur = g.blk && g.blk !== '-' && M.main.some(b => b.id === g.blk) ? g.blk : g.blk === '-' ? null : first;
+  const block = b => { const on = cur === b.id, req = b.items.filter(i => i.r === 'r').length, left = b.items.filter(i => !geDone(i)).length;
+    const body = () => b.table ? `<div class="ge-tw"><table class="ge-t"><thead><tr><th>Plan</th><th>Progress</th><th>Which actions or targets are in the plan</th><th>Link or file</th></tr></thead><tbody>
+        ${b.table.map(p => `<tr><th scope="row">${esc(p.nm)}</th><td data-l="Progress"><span class="ge-c">${cxCtl('g', `sp:${p.i}:prog`, 'Progress, ' + p.nm, ro)}</span></td><td data-l="Which actions or targets are in the plan">${geTxt({ k: `sp:${p.i}:txt`, l: 'Which actions or targets are in the plan, ' + p.nm }, ro, 'line')}</td><td data-l="Link or file">${geEv({ k: `sp:${p.i}:ev`, l: p.nm }, ro, true)}</td></tr>`).join('')}</tbody></table></div>${b.table.length ? '' : `<p class="dq-intro">Tick the sector plans under Start here, question 2.</p>`}`
+      : b.groups ? (b.groups.length ? b.groups.map(p => `<p class="ge-act">${esc(p.nm)}</p>${geItems(b.items.filter(i => i.grp === p.i), ro)}`).join('') : `<p class="dq-intro">Tick the actions under Start here, question 3.</p>`) : geItems(b.items, ro);
+    return `<div class="cx-part came ge-b${on ? ' open' : ''}" id="geblk-${b.id}"><div class="cx-fold"><button class="cx-fb" id="gebb-${b.id}" aria-expanded="${on}" onclick="geBlk('${b.id}')"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>${b.nm}${b.n !== undefined ? ` · ${b.n}` : ''}</b><span class="ge-bm">${b.table ? `${b.items.length} answer${b.items.length === 1 ? '' : 's'} · all required` : `${b.items.length} question${b.items.length === 1 ? '' : 's'} · ${req === b.items.length ? 'all' : req || 'none'} required`}${left ? '' : ' · done'}</span></button></div>${on ? body() : ''}</div>`; };
+  const na = [['master', 'Master plan', 'Master plans'], ['sector', 'Sector plans', 'Sectoral plans'], ['fin', 'Financial allocations', 'Financial allocations'], ['proc', 'Procurement and governance systems', 'City procurement and governance systems']].filter(z => !M.on[z[0]]);
+  return M.main.map(block).join('') + geNot(na.map(z => `${z[1]}. You did not tick “${z[2]}”.`), ro);
+}
+const geNot = (lines, ro) => lines.length ? `<div class="ge-na">${lines.map(l => `<div><span class="qx-chip dash">Not asked</span><span>${l}</span>${ro ? '' : `<button class="flink ul" onclick="geOpen('start')">Change what applies</button>`}</div>`).join('')}</div>` : '';
+/* ---- Equity and inclusion */
+function geEq(M, ro) {
+  const g = GE(), rl = M.eqR.filter(i => !geDone(i)).length;
+  return `<span class="cx-lab">Required · ${rl || 'done'}</span><div class="dq-list">${M.eqR.map(i => geQ(i, ro)).join('')}</div>
+    ${M.eqW.length ? `<span class="cx-lab ge-l2">With them, optional</span><div class="dq-list">${M.eqW.map(i => geQ(i, ro)).join('')}</div>` : ''}
+    <div class="cx-part came ge-b${g.opt ? ' open' : ''}"><div class="cx-fold"><button class="cx-fb" id="ge-optb" aria-expanded="${!!g.opt}" onclick="GE().opt = !GE().opt; cxKeepRender()"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <b>Optional · ${M.eqO.length} questions</b><span class="ge-bm">How equity is built into planning, actions, outcomes and monitoring</span></button></div>${g.opt ? `<div class="dq-list">${M.eqO.map(i => geQ(i, ro)).join('')}</div>` : ''}</div>
+    ${M.on.social ? '' : geNot(['Equity in governance, 2 questions and a link or file. You did not tick “Social development and well-being plans/policies”.'], ro)}`;
+}
+/* ---- Other levels of government: two rows and the list of policies (the add-card of the Climate Action Plan build) */
+CX_NEW.gp = { title: 'New policy or initiative', save: 'Save policy', nameL: 'Name of the policy or initiative', rm: 'Remove this policy',
+  rows: () => [['ptype', 'Policy or initiative'], ['ptopics', 'Climate topics covered'], ['plevel', 'Level of government responsible'], ['phelp', 'How much it helps your city'], ['pways', 'The ways it helps'], ['ppart', 'Your city’s part in shaping it', 0, 'c'], ['penact', 'Enacted or launched', 0, 'c']]
+    .concat(((CX().draft || {}).v || {}).penact === 'Yes' ? [['pyear', 'Year enacted or launched', 0, 'c']] : [], [['plinks', 'Links to documents', 0, 'c']]) };
+function geLev(M, ro) {
+  const g = GE(), x = CX(), d = x.draft && x.draft.kind === 'gp' ? x.draft : null, items = x.gp;
+  const card = z => d && d.id === z.id ? cxDraftCard('gp') : `<div class="ac"><button class="ac-h" ${ro ? 'disabled' : `onclick="cxNew('gp', '${z.id}')"`}>${DQ_ICON.done}<b>${esc(z.v.name)}</b>${z.v.ptype ? dqTag(esc(z.v.ptype), 'subtle') : ''}<span class="sp"></span>
+    <span class="lk wide">${[z.v.plevel && z.v.plevel.split(' (')[0], z.v.pyear].filter(Boolean).map(esc).join(' · ')}</span><svg class="cv" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 5.5l5 5 5-5" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>`;
+  const add = ro || d ? '' : `<button class="flink act" id="ge-addp" onclick="cxNew('gp')"><span aria-hidden="true">+</span> Add a policy or initiative</button>`;
+  return `${geItems(M.topics[4].items.slice(0, 2), ro)}
+    <div class="cx-olist ge-pl"><span class="cx-lab">Policies and initiatives from other levels of government${items.length ? ` · ${items.length}` : ''}</span>
+      ${items.length ? `<div class="ac-list">${items.map(card).join('')}</div>` : d ? '' : `<div class="cx-none"><span>None yet. A policy or initiative from the region, the nation or beyond that helps your city reach its climate targets.</span>${add}</div>`}
+      ${d && !d.id ? cxDraftCard('gp') : ''}
+      ${items.length ? add : d ? '' : `<span class="cx-ticks c1">${cxBox('ge-none', g.none, 'No policies or initiatives from other levels of government to report', 'GE().none = this.checked; if (this.checked) GE().dk = false; cxKeepRender()', ro)}${cxBox('ge-dk', g.dk, 'Do not know', 'GE().dk = this.checked; if (this.checked) GE().none = false; cxKeepRender()', ro)}</span>`}</div>`;
+}
+function geBar(T, c, line, body) {
+  const on = GE().open === T.id, right = T.id === 'start' ? [c.allTab, 'QUESTIONS'] : c.left ? [c.left, 'LEFT'] : null;
+  return `<div class="invwrap cx-wrap ge-w" id="ge-${T.id}"><div class="invbar ${on ? 'open' : ''}"><button class="l1" id="geb-${T.id}" aria-expanded="${on}" onclick="geOpen('${T.id}')">
+      ${DQ_ICON[c.st]}<span class="nm"><span class="tr">${T.nm}</span><span class="dev" style="display:block;">${line}</span></span>
+      ${right ? `<span class="v num">${right[0]}<span class="un">${right[1]}</span></span>` : '<span class="v"></span>'}<span class="chev">⌄</span></button></div>
+    ${on ? `<div class="invpanel qx-panel ge-p">${body()}</div>` : ''}</div>`;
+}
+views['#/sec/ge'] = () => {
+  if (!orgHas('section', 'ge')) return views['#/report']();
+  const g = GE(), ro = ST.submitted, M = geModel(), n = geCount(M), c = id => Object.assign({ allTab: n.all }, n.t[id]), T = id => M.topics.find(t => t.id === id);
+  const cnt = (id, list) => { const k = n.t[id]; return `${k.all} question${k.all === 1 ? '' : 's'}${list ? ' and a list' : ''}, ${k.req === k.all ? 'all' : k.req || 'none'} required`; };
+  const mainLine = M.main.length ? `${M.main.map(b => b.n !== undefined ? `${b.n} ${b.id === 'sector' ? 'sector plan' : 'financial action'}${b.n === 1 ? '' : 's'}` : b.nm.toLowerCase()).join(', ').replace(/^./, z => z.toUpperCase())} · ${cnt('main')}` : 'Nothing is asked here yet. It follows from your answers under Start here.';
+  const nxt = shellSecs().find((z, i, l) => z.route && i > l.findIndex(y => y.id === 'ge') && z.st !== 'overview');
+  const reward = n.st === 'done' ? `<div class="ivfrom qx-reward" role="status"><div class="al"><div class="t"><b>That was all. <i class="k">Governance &amp; Equity is complete.</i></b><span>${n.ans} answers from you. ${n.left ? `${n.left} optional question${n.left === 1 ? ' is' : 's are'} still open.` : ''}</span></div>${nxt && !ro ? `<button class="u" onclick="go('${nxt.route}')">Next: ${nxt.nm} →</button>` : ''}</div></div>` : '';
+  return frame({ top: topBar('Report'), tabs: stepBar('ge', 'down'), body: `
+  <div class="content sec gepage">
+    ${secHead('Governance &amp; Equity', 'How climate is governed in your city, and how equity is built into it. Nothing here comes from your apps: these are questions to you. Your first three answers decide which of them you are asked.')}
+    <div class="seccol">
+      ${reward}
+      <div class="qx-saving fnote">${qxChip('What you are asked')}<span>${g.a.g1 ? `Nothing here comes from your apps. With your answers it is ${n.all} question${n.all === 1 ? '' : 's'} in four topics, ${n.req} of them required.` : 'Nothing here comes from your apps. Three answers decide what you are asked. Start with the first.'}</span></div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        ${geBar(T('start'), c('start'), 'Three answers decide what you are asked in this section', () => geStart(M, ro))}
+        ${geBar(T('over'), c('over'), `How climate is overseen, funded and budgeted · ${cnt('over')}`, () => geItems(T('over').items, ro))}
+        ${geBar(T('main'), c('main'), mainLine, () => geMain(M, ro))}
+        ${geBar(T('eq'), c('eq'), `How equity is built into climate action, and the data behind it · ${cnt('eq')}`, () => geEq(M, ro))}
+        ${geBar(T('lev'), c('lev'), `Partners, and policies from the region, the nation or beyond · 2 questions and a list`, () => geLev(M, ro))}
+      </div>
+    </div>
+  </div>
+  ${botNav('ge')}`, foot: footer(true) });
+};
+/* the example of the build instruction's section 7 ("the later state"). The scenario starts untouched. Call geExample() to stand in the later state */
+function geExample() {
+  const g = GE(), a = g.a = {}, O = GEO;
+  a.g1 = [O['GOV-002'][0], O['GOV-002'][1], O['GOV-002'][3], O['GOV-002'][4]].join(' · '); a.g2 = 'Energy · Transportation · Waste'; a.g3 = O['MS-201'][2];
+  a['sp:4:prog'] = 'In progress'; a['sp:4:txt'] = 'Clean power for public buildings and the solar target for 2030'; a['sp:4:ev'] = 'energia-2030.pdf'; a['sp:4:ev:pg'] = 'p. 14 to 22';
+  a.ica201 = GE_USED; a.new01 = 'Yes'; CX().gp = [{ id: 'gp1', v: { name: 'National Energy Transition Law', ptype: 'Policy', plevel: O['GOV-704'][1], penact: 'Yes', pyear: '2024' } }];
+  g.open = 'main'; g.blk = 'sector'; render();
+}
+/* the mouseover of a TO CONFIRM label also by keyboard and by tap */
+document.addEventListener('focusin', e => { const el = e.target.closest && e.target.closest('.gtc[data-help]'); if (el) { hideHelp(); HP.el = el; showHelp(el); } });
+document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.gtc[data-help]')) hideHelp(); });
+document.addEventListener('click', e => { const el = e.target.closest && e.target.closest('.gtc[data-help]'); if (el) { hideHelp(); HP.el = el; showHelp(el); } });
+
 /* ================================================================== [Report] Progress & Outcomes (build instruction 11.12.2026, Part B)
    A real page: every target, goal and action from the plan is a line that takes short answers. Sketch: frames P1 and P2 of Figma section 431:25061.
    Options are the data sheet's, in full: ACT-102 (the mitigation target), ACT-002 (a goal), ACT-401 (an action's status), ACT-402 (on track).
@@ -8245,27 +8815,36 @@ function pxCount() {
 const pxPl = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const pxSay = () => { const L = pxLines(); return [pxPl(L.targets.length, 'target'), pxPl(L.goals.length, 'goal')].join(', ') + ' and ' + pxPl(L.acts.length, 'action'); };
 const pxMark = on => `<span class="px-mark dq">${DQ_ICON[on ? 'done' : 'none']}</span>`; /* Status icon, in the app's colour (16 December 2026) */
-const pxSel = (id, opts, val, ph, on, lab) => `<span class="qx-f sel"><select data-lbx="dd" id="${id}" aria-label="${esc(lab)}"${ST.submitted ? ' disabled' : ''} onchange="${on}">${ph ? `<option value="">${ph}</option>` : ''}${opts.map(o => `<option${o === val ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`;
+const pxSel = (id, opts, val, ph, on, lab) => `<span class="qx-f sel"><select data-lbx="dd" id="${id}" aria-label="${esc(lab)}"${ST.submitted ? ' disabled' : ''} onchange="${on}">${ph ? `<option value="">${ph}</option>` : ''}${opts.map(o => `<option${specIs(o, val, id) ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>${specHtml(id)}`;
 function pxAfter(id) { render(); const el = document.getElementById(id); if (el) el.focus({ preventScroll: true }); }
-function pxT(id, v) { const p = PX(); if (v) p.t[id] = v; else delete p.t[id]; delete p.edit['t:' + id]; pxAfter('pxrow-' + id); }
-function pxA(id, k, v) { const p = PX(), a = p.a[id] || (p.a[id] = {}); if (v) a[k] = v; else delete a[k]; delete a.none; if (pxActDone({ id })) delete p.edit['a:' + id]; pxAfter('pxrow-' + id); }
-function pxNone(id) { const p = PX(); p.a[id] = { none: true }; delete p.edit['a:' + id]; pxAfter('pxrow-' + id); }
+function pxT(id, v) { const p = PX(); if (v) p.t[id] = v; else delete p.t[id]; delete p.edit['t:' + id]; pxAfter('pxrow-' + id); if (v) savedAt(() => pxCell(id, 1)); }
+/* the answer in a row's cell: the saved words, or the dropdown while the row is still open */
+const pxCell = (id, n) => { const r = document.getElementById('pxrow-' + id), td = r && r.closest('tr').cells[n]; return td && (td.querySelector('.px-nonev') ? td : td.querySelector('.px-val, .lbx-t')); };
+/* E4, the whole of Report (build instruction 16.12.2026): an option that says "please specify" or "please explain" opens a text field under the control. The answer is the option followed by the words */
+const SPEC = () => ST.spec || (ST.spec = {});
+function specAsk(key, o, done) { SPEC()[key] = { o, done }; render(); const el = document.getElementById('spec-' + key); if (el) el.focus(); }
+function specSet(key, t) { const p = SPEC()[key]; t = String(t).trim(); if (!p || !t) return; delete SPEC()[key]; p.done(`${p.o}: ${t}`); }
+const specHtml = key => { const p = SPEC()[key]; return p ? `<span class="cx-spec"><label for="spec-${key}">${/explain/i.test(p.o) ? 'Please explain' : 'Please specify'}</label><input class="dq-in" id="spec-${key}" placeholder="Type your answer" onkeydown="if (event.key === 'Enter') this.blur()" onchange="specSet('${key}', this.value)"><em>Add a few words to finish this answer</em></span>` : ''; };
+const specIs = (o, val, key) => (SPEC()[key] ? SPEC()[key].o === o : o === val || (cxSpecRe.test(o) && String(val || '').startsWith(o + ': ')));
+function pxA(id, k, v) { if (cxSpecRe.test(v) && !v.includes(': ')) return specAsk(`px${k}-${id}`, v, w => pxA(id, k, w)); delete SPEC()[`px${k}-${id}`]; const p = PX(), a = p.a[id] || (p.a[id] = {}); if (v) a[k] = v; else delete a[k]; delete a.none; if (pxActDone({ id })) delete p.edit['a:' + id]; pxAfter('pxrow-' + id); if (v) savedAt(() => pxCell(id, k === 'st' ? 1 : 2)); }
+function pxNone(id) { const p = PX(); p.a[id] = { none: true }; delete p.edit['a:' + id]; pxAfter('pxrow-' + id); savedAt(() => pxCell(id, 1)); }
 function pxEdit(k, id) { const p = PX(); p.edit[k + ':' + id] = true; if (k === 'a' && p.a[id] && p.a[id].none) p.a[id] = {}; render(); const el = document.getElementById(k === 't' ? 'pxs-' + id + '-lbx' : 'pxon-' + id + '-lbx'); if (el) el.focus(); }
 function pxOpen(ev, id) { if (ev && ev.target.closest('.qx-f, .u, .qx-open, .lbx')) return; const p = PX(); p.open = p.open === id ? null : id; pxAfter('pxrow-' + id); }
-function pxO(id, k, v, ev) { const p = PX(), o = p.o[id] || (p.o[id] = {}); o[k] = typeof v === 'string' ? v.trim() : v; delete p.edit[`o:${id}:${k}`]; render(); const to = ev && ev.relatedTarget && ev.relatedTarget.id; const el = to && document.getElementById(to); if (el) el.focus({ preventScroll: true }); }
+function pxO(id, k, v, ev) { const p = PX(), o = p.o[id] || (p.o[id] = {}), was = o[k]; o[k] = typeof v === 'string' ? v.trim() : v; delete p.edit[`o:${id}:${k}`]; render();
+  if (o[k] && o[k] !== was) savedAt(() => { const e = document.getElementById(`pxa-${id}-${k}`) || document.getElementById(`pxyn-${id}-${k}`) || (k === 'file' ? document.getElementById('pxf-' + id) : null); return e && (e.closest('.px-ans, .qx-file') || e); }); const to = ev && ev.relatedTarget && ev.relatedTarget.id; const el = to && document.getElementById(to); if (el) el.focus({ preventScroll: true }); }
 /* an optional answer: a text field one line high that grows, folded to one line with "Change" when it is saved */
 function pxText(id, k, label, ph) {
   const p = PX(), v = (p.o[id] || {})[k], ro = ST.submitted;
-  if (v && !p.edit[`o:${id}:${k}`]) return `<div class="px-ans"><span>${label ? `<b>${label}</b> ` : ''}${esc(v)}</span>${ro ? '' : `<button class="u" onclick="PX().edit['o:${id}:${k}'] = true; render(); const t = document.getElementById('pxo-${id}-${k}'); if (t) { t.focus(); qxGrow(t); }">Change</button>`}</div>`;
+  if (v && !p.edit[`o:${id}:${k}`]) return `<div class="px-ans"><span id="pxa-${id}-${k}">${label ? `<b>${label}</b> ` : ''}${esc(v)}</span>${ro ? '' : `<button class="u" onclick="PX().edit['o:${id}:${k}'] = true; render(); const t = document.getElementById('pxo-${id}-${k}'); if (t) { t.focus(); qxGrow(t); }">Change</button>`}</div>`;
   return `<label class="px-lab">${label ? `<span>${label}</span>` : ''}<span class="qx-f"><textarea id="pxo-${id}-${k}" rows="1" placeholder="${ph}"${ro ? ' disabled' : ''} oninput="qxGrow(this)" onkeydown="qxKey(event)" onblur="pxO('${id}', '${k}', this.value, event)">${esc(v || '')}</textarea></span></label>`;
 }
-const pxYN = (id, k) => { const v = (PX().o[id] || {})[k]; return `<span class="px-yn" role="group">${['Yes', 'No'].map(o => `<button class="${v === o ? 'on' : ''}" aria-pressed="${v === o}"${ST.submitted ? ' disabled' : ''} onclick="pxO('${id}', '${k}', '${o}')">${o}</button>`).join('')}</span>`; };
+const pxYN = (id, k) => { const v = (PX().o[id] || {})[k]; return `<span class="px-yn" role="group" id="pxyn-${id}-${k}">${['Yes', 'No'].map(o => `<button class="${v === o ? 'on' : ''}" aria-pressed="${v === o}"${ST.submitted ? ' disabled' : ''} onclick="pxO('${id}', '${k}', '${o}')">${o}</button>`).join('')}</span>`; };
 function pxActBox(a) {
   const o = PX().o[a.id] || {}, opt = qxChip('Optional', true);
   return `<div class="qx-box px-box"><span class="qx-eye" style="border:0; padding:0;">■ More about this action · optional · answer what you have</span>
     <div class="qx-q">${opt}<p class="qq">Provide a description of the action, evidence of its implementation and a web link to further information, or upload a supporting file.</p>
       ${pxText(a.id, 'd', '', 'A sentence or two, or a link')}
-      <span class="qx-file">${o.file ? `<span>${esc(o.file)}</span>` : ''}${ST.submitted ? '' : `<button class="qx-b2" onclick="pxFile('${a.id}')">${o.file ? 'Replace the file' : 'Add a file'}</button>`}</span></div>
+      <span class="qx-file">${o.file ? `<span id="pxf-${a.id}">${esc(o.file)}</span>` : ''}${ST.submitted ? '' : `<button class="qx-b2" onclick="pxFile('${a.id}')">${o.file ? 'Replace the file' : 'Add a file'}</button>`}</span></div>
     <div class="qx-q">${opt}<p class="qq">Tell us whether you have project-level equity and inclusion data to report.</p>${pxYN(a.id, 'eq')}
       ${o.eq === 'Yes' ? pxText(a.id, 'eq1', 'How equity and inclusion are built into planning, coordination and implementation', 'A sentence or two is enough') + pxText(a.id, 'eq2', 'How they are built into policy and programme design', 'A sentence or two is enough') + pxText(a.id, 'eq3', 'The tangible outcomes for residents', 'A sentence or two is enough') : ''}</div>
     <div class="qx-q">${opt}<p class="qq">Tell us whether you have evidence of collecting or using disaggregated or spatial data.</p>${pxYN(a.id, 'sp')}
@@ -8574,7 +9153,7 @@ const DQ_ICON = { done: '<svg class="dq-si" viewBox="0 0 20 20" width="20" heigh
 const dqTag = (t, style) => `<span class="dq-tag ${style}">${style === 'attention' ? '<i></i>' : ''}${t}</span>`;
 function qxField(q, ro) {
   const a = QX().a[q.id], dis = ro ? ' disabled' : '';
-  if (q.kind === 'select') return `<span class="dq-a w500"><select id="qx-${q.id}" data-lbx="dd" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${a === o ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>`;
+  if (q.kind === 'select') return `<span class="dq-a w500"><select id="qx-${q.id}" data-lbx="dd" aria-label="${esc(q.short)}"${dis} onchange="qxSet('${q.id}', this.value)"><option value="">Choose one</option>${q.opts.map(o => `<option${specIs(o, a, 'qx-' + q.id) ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select></span>${specHtml('qx-' + q.id)}`;
   if (q.kind === 'text') return `<span class="dq-a w500"><textarea class="dq-in" id="qx-${q.id}" rows="1" placeholder="${q.ph}" aria-label="${esc(q.short)}"${dis} oninput="qxGrow(this)" onkeydown="qxKey(event)" onblur="qxSet('${q.id}', this.value, event)">${esc(a || '')}</textarea></span>`;
   if (q.kind === 'two') return `<span class="dq-a dq-nums">${q.labels.map((l, n) => `<label class="dq-num"><span class="lb">${l}</span><span class="rw"><input class="dq-in" id="qx-${q.id}-${n}" inputmode="numeric" value="${esc(a && a[n] != null ? a[n] : '')}"${dis} onkeydown="qxKey(event)" onblur="qxSetN('${q.id}', ${n}, this.value, event)"><em>${q.unit}</em></span></label>`).join('')}</span>`;
   return a ? `<span class="dq-a dq-file"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="#1B1B1B" stroke-width="1.5" stroke-linejoin="round"><path d="M9.5 1.75H4.25v12.5h7.5V4z"/><path d="M9.5 1.75V4h2.25"/></svg><span class="fn">${esc(a)}</span>${ro ? '' : `<button class="dq-link" id="qx-${q.id}" onclick="qxFileRemove('${q.id}')">Remove</button>`}</span>`
@@ -8658,7 +9237,7 @@ let QX_DOWN = false, QX_PENDING = null;
 addEventListener('pointerdown', () => { QX_DOWN = true; }, true);
 addEventListener('pointerup', () => { QX_DOWN = false; if (QX_PENDING) { const f = QX_PENDING; QX_PENDING = null; setTimeout(f, 0); } }, true);
 addEventListener('pointercancel', () => { QX_DOWN = false; }, true);
-function qxSet(id, v, ev) { const x = QX(), was = x.a[id] || ''; x.a[id] = String(v).trim(); if (x.a[id] === was && !x.edit[id]) return; qxCommit(id, ev); }
+function qxSet(id, v, ev) { if (cxSpecRe.test(v) && !String(v).includes(': ') && QX_Q.concat(QX_OPT).find(z => z.id === id).kind === 'select') { QX().a[id] = ''; QX().edit[id] = true; return specAsk('qx-' + id, v, w => { qxSet(id, w); QX().edit[id] = false; render(); }); } delete SPEC()['qx-' + id]; const x = QX(), was = x.a[id] || ''; x.a[id] = String(v).trim(); if (x.a[id] === was && !x.edit[id]) return; qxCommit(id, ev); }
 function qxSetN(id, n, v, ev) {
   const x = QX(), a = x.a[id] || (x.a[id] = ['', '']), c = String(v).trim().replace(/[^0-9.,]/g, ''); if (a[n] === c) { if (!(ev && ev.relatedTarget && /^qx-/.test(ev.relatedTarget.id || '') && ev.relatedTarget.id.startsWith('qx-' + id)) && a[0] !== '' && a[1] !== '' && x.edit[id]) qxCommit(id, ev); return; }
   a[n] = c;
@@ -8670,6 +9249,7 @@ const QX_FILE = 'Riverton inventories 2019-2025.xlsx';
 function qxFile(id) { openOv('qxfile'); OV.qx = id; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
 function qxFileTake(name) { if (OV && OV.ivdecl) { closeOv(); IV().decl.file = name || IV_DECL_FILE; render(); const b = document.querySelector('.ivdlg .ivbtn.pri'); if (b) b.focus(); return; }
   if (OV && OV.px) { const a = OV.px; closeOv(); pxO(a, 'file', name || 'Progress note 2026.pdf'); return; }
+  if (OV && OV.ge) { const k = OV.ge; closeOv(); geEvAdd(k, name || 'Supporting document.pdf'); return; }
   const id = (OV && OV.qx) || 'o2'; closeOv(); QX().a[id] = name || QX_FILE; QX().edit[id] = false; render(); const el = document.getElementById('qxchg-' + id); if (el) el.focus({ preventScroll: true }); }
 /* No "Saved" signal in this block at all, neither beside the answer nor the page's status at the title: the check mark, the fold and the
    count in the bar say it (Michael, 10 and 11 December 2026). */
@@ -8825,7 +9405,7 @@ function saveMount(route) {
   saveChipMount(); saveChipsMount(); /* V3.1 fix 5: the chips of an update */
 }
 function saveChipMount() {
-  document.querySelectorAll('.savechip').forEach(c => c.remove());
+  document.querySelectorAll('.savechip:not(.at)').forEach(c => c.remove());
   const c = SV().chip; if (!c || Date.now() > c.until) return;
   const f = saveFind(c.loc); if (!f) return;
   const r = f.getBoundingClientRect(); if (!r.width && !r.height) return;
@@ -8869,7 +9449,7 @@ const SAVE_UI = new Set(['open', 'picker', 'menu', 'addOpen', 'save', 'iv']); /*
 const saveData = () => JSON.stringify(ST, (k, v) => SAVE_UI.has(k) ? undefined : v);
 let saveFocus = null;
 document.addEventListener('focusin', e => {
-  const el = e.target; if (!saveIn() || !el.matches || !el.matches(SAVE_FIELDS.replace(/#view /g, '')) || !el.closest('#view') || el.matches('select') || el.closest('.qx-wrap')) return; /* not the questions and Energy use blocks: they have their own signs (11 December 2026) */
+  const el = e.target; if (!saveIn() || !el.matches || !el.matches(SAVE_FIELDS.replace(/#view /g, '')) || !el.closest('#view') || el.matches('select') || el.closest('.qx-wrap, .px-row, .px-box')) return; /* not the questions and Energy use blocks: they have their own signs (11 December 2026) */
   saveFocus = { el, v: saveVal(el), d: saveData(), loc: saveLoc(el) };
 }, true);
 document.addEventListener('focusout', e => {
@@ -8878,9 +9458,43 @@ document.addEventListener('focusout', e => {
   setTimeout(() => { if (saveData() !== f.d) saveSignal(f.loc); }, 0); /* after the existing handler has stored (or rejected) the value */
 }, true);
 document.addEventListener('change', e => {
-  const el = e.target; if (!saveIn() || !el.matches || !el.matches('select') || !el.closest('#view') || el.closest('.qx-wrap')) return;
+  const el = e.target; if (!saveIn() || !el.matches || !el.matches('select') || !el.closest('#view') || el.closest('.qx-wrap, .px-row, .px-box')) return; /* Progress & Outcomes says where its own sign goes */
   saveSignal(saveLoc(el));
 }, true);
+/* ---- The Saved sign beside the field (Michael, 16 December 2026)
+   The Confirmation badge lights up for two seconds right beside the value that was just filled in, and nowhere else. It lies on top of the page, so nothing moves.
+   It goes to the right of the value (after "Change" where the value has one), or after its last line when it runs over several. Where something else stands there, it goes to the left, and where there is no room on either side, just under or over the value.
+   Question blocks keep the decision of 10 and 11 December: no sign, the check mark and the fold say it. */
+var SAVED_AT = null;
+function savedAt(find) { SAVED_AT = { find, until: Date.now() + SAVE_CHIP_MS }; savedPlace(); }
+const savedRange = a => { const g = document.createRange(); g.selectNodeContents(a); return g; };
+const savedBox = a => { if (a.matches('input, textarea, select, .lbx-t')) return a.getBoundingClientRect(); const r = savedRange(a).getBoundingClientRect(); return r.width || r.height ? r : a.getBoundingClientRect(); };
+/* where the value ends: its last line, or the last thing in it (the "Change" after a saved answer) */
+const savedEnd = (a, r) => a.matches('input, textarea, select, .lbx-t') ? r : [...savedRange(a).getClientRects()].filter(q => q.width && q.height).reduce((m, q) => !m || q.bottom > m.bottom + 2 || (Math.abs(q.bottom - m.bottom) <= 2 && q.right > m.right) ? q : m, null) || r;
+const savedWords = (e, b) => [...e.childNodes].some(n => { if (n.nodeType !== 3 || !n.textContent.trim()) return false; const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()].some(q => q.width && q.height && q.left < b.right && q.right > b.left && q.top < b.bottom && q.bottom > b.top); });
+function savedFree(a, b) {
+  const seen = new Set();
+  [b.left + 2, (b.left + b.right) / 2, b.right - 2].forEach(x => [b.top + 2, (b.top + b.bottom) / 2, b.bottom - 2].forEach(y => { const e = document.elementFromPoint(x, y); if (e) seen.add(e); }));
+  return ![...seen].some(e => (e !== a && a.contains(e)) || (!e.contains(a) && (e.matches('input, textarea, select, img') || e.closest('button, a, svg, label'))) || savedWords(e, b));
+}
+function savedPlace() {
+  document.querySelectorAll('.savechip.at').forEach(c => c.remove());
+  const s = SAVED_AT; if (!s) return;
+  const left = s.until - Date.now(); if (left <= 0) { SAVED_AT = null; return; }
+  const a = typeof s.find === 'function' ? s.find() : document.getElementById(s.find);
+  if (!a || a.closest('.dq-q, .ge-sq')) return;
+  const r = savedBox(a); if (!r.width && !r.height) return;
+  const chip = document.createElement('span'); chip.className = 'savechip at'; chip.setAttribute('role', 'status'); chip.innerHTML = SAVE_CHECK + 'Saved';
+  document.body.appendChild(chip);
+  const w = chip.offsetWidth, h = chip.offsetHeight, mid = r.top + (r.height - h) / 2, vw = document.documentElement.clientWidth, e = savedEnd(a, r), under = [Math.max(8, Math.min(r.right, vw - 8) - w), r.bottom + 4];
+  const spots = [[r.right + 8, mid], [e.right + 8, e.top + (e.height - h) / 2], [r.left - w - 8, mid], under, [r.left, r.bottom + 4], [under[0], r.top - h - 4]];
+  const box = (a.closest('tr, .cx-gap, .qx-q, .px-box, .ac-b') || a.parentElement).getBoundingClientRect(); /* never outside the row or the box the value is in */
+  const fits = ([x, y]) => x >= Math.max(8, box.left) && x + w <= Math.min(vw - 8, box.right) && savedFree(a, { left: x, right: x + w, top: y, bottom: y + h });
+  const [x, y] = spots.find(fits) || under;
+  chip.style.left = Math.round(x + scrollX) + 'px'; chip.style.top = Math.round(y + scrollY) + 'px';
+  setTimeout(() => chip.classList.add('out'), Math.max(0, left - 300)); setTimeout(() => chip.remove(), left);
+}
+addEventListener('hashchange', () => { SAVED_AT = null; document.querySelectorAll('.savechip.at').forEach(c => c.remove()); });
 /* leaving the section: "Saved just now" becomes "All changes saved" when you come back */
 addEventListener('hashchange', () => { const s = ST && ST.save; if (s && (s.phase === 'just' || s.phase === 'updated')) s.phase = 'idle'; if (s) { s.chip = null; s.chips = null; } });
 
@@ -9600,6 +10214,7 @@ function render(){
   hideHelp(); dismissNudge();
   mountHelpers(route); queueNudges(route);
   saveMount(route); /* V3.1 fix 1: the Saved signal in editable Report sections */
+  savedPlace(); /* the Saved sign beside a field that was just filled stays with it when the page is written again */
   rvMount(); /* V3.4.5: no field is open after a redraw */
 }
 /* ================================================================== [Listbox] Daniel's Listbox in place of the browser's own picker (11 December 2026)
@@ -9614,10 +10229,10 @@ function lbxMount() {
     const box = document.createElement('span'); box.className = 'lbx ' + sel.dataset.lbx; sel.parentNode.insertBefore(box, sel);
     const opts = [...sel.options].filter(o => o.value !== ''), cur = () => sel.options[sel.selectedIndex], lab = sel.getAttribute('aria-label') || (sel.closest('label') ? sel.closest('label').textContent.trim().split('\n')[0] : '');
     box.innerHTML = `<button type="button" class="lbx-t" id="${sel.id}-lbx" aria-haspopup="listbox" aria-expanded="false"${sel.disabled ? ' disabled' : ''}${lab ? ` aria-label="${esc(lab)}"` : ''}><span class="lbx-v"></span>${LBX_CHEV}</button>
-      <span class="lbx-l" role="listbox" hidden>${sel.dataset.head ? `<span class="lbx-h">${esc(sel.dataset.head)}</span>` : ''}${opts.map(o => `<span class="lbx-o" role="option" tabindex="-1" data-v="${esc(o.value)}"><span>${esc(o.textContent)}</span>${o.dataset.meta ? `<em>${esc(o.dataset.meta)}</em>` : ''}</span>`).join('')}</span>`;
+      <span class="lbx-l" role="listbox" hidden>${sel.dataset.head ? `<span class="lbx-h">${esc(sel.dataset.head)}</span>` : ''}${opts.map((o, i) => `${o.dataset.grp && (!i || opts[i - 1].dataset.grp !== o.dataset.grp) ? `<span class="lbx-h">${esc(o.dataset.grp)}</span>` : ''}<span class="lbx-o" role="option" tabindex="-1" data-v="${esc(o.value)}"><span>${esc(o.textContent)}</span>${o.dataset.meta ? `<em>${esc(o.dataset.meta)}</em>` : ''}</span>`).join('')}</span>`;
     box.appendChild(sel);
     const t = box.querySelector('.lbx-t'), l = box.querySelector('.lbx-l'), rows = [...box.querySelectorAll('.lbx-o')];
-    const show = () => { const c = cur(); box.querySelector('.lbx-v').textContent = c ? c.textContent : ''; box.classList.toggle('empty', !c || c.value === ''); rows.forEach(r => r.setAttribute('aria-selected', String(!!c && r.dataset.v === c.value && c.value !== ''))); };
+    const show = () => { const c = cur(); box.querySelector('.lbx-v').textContent = c ? c.textContent : ''; box.querySelector('.lbx-t').title = c && c.value !== '' ? c.textContent : ''; /* a cut answer can be read in full on hover */ box.classList.toggle('empty', !c || c.value === ''); rows.forEach(r => r.setAttribute('aria-selected', String(!!c && r.dataset.v === c.value && c.value !== ''))); };
     /* the list is placed against the window (position fixed), under the field or above it when there is more room there, so a panel, a table or the page's edge never cuts it.
        It is as wide as the field, and wider when the options are long. It follows the field when the page scrolls. (Michael, 11 December 2026) */
     const place = () => {
