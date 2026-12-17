@@ -3420,6 +3420,59 @@ body.v4 .modal .ivc-gwp{display:flex; flex-direction:column; gap:4px; margin-top
 body.v4 .modal h2:focus{outline:0;}
 body.v4 .ivhome #ivnew-btn{cursor:pointer;}
 @media (max-width:760px){ body.v4 .modal .ivc-file .ivc-ot{flex-basis:100%;} body.v4 .modal .ivc-rows > div{flex-direction:column; gap:2px;} body.v4 .modal .ivc-rows span{width:auto;} body.v4 .modal .ivc-opts .secrow3{padding:16px;} body.v4 .modal .ivc-opts .secrow3.on{padding:15px;} }
+
+/* ---- [Inventory] Add section data (17 December 2026): the tables of the Google steps. The rest is the import overlay's and Create new inventory's. */
+body.v4 .modal .ivs-blk{margin-top:28px;} body.v4 .modal .ivs-blk h3{font:500 18px/1.3 var(--sans); color:#F7F5F2; margin:0 0 4px;} body.v4 .modal .ivs-blk > .micro{display:block; font:400 14px/1.45 var(--sans); color:#A5A3A1; margin:0 0 12px;}
+body.v4 .modal .ivs-t > div{display:grid; grid-template-columns:minmax(0,1fr) 132px 104px 104px; gap:16px; align-items:center; padding:10px 0; border-bottom:1px solid rgba(247,245,242,.16); font:400 16px/1.5 var(--sans); color:#F7F5F2;}
+body.v4 .modal .ivs-t.rev > div{grid-template-columns:minmax(0,1fr) 96px 132px 132px;}
+body.v4 .modal .ivs-t > .h{font:400 10px/1.3 var(--mono); letter-spacing:.03em; text-transform:uppercase; color:#A5A3A1; padding:8px 0;}
+body.v4 .modal .ivs-t .rt{text-align:right; font-variant-numeric:tabular-nums;} body.v4 .modal .ivs-t .m{display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-weight:500;}
+body.v4 .modal .ivs-t .st{font-weight:500;} body.v4 .modal .ivs-t .bad{color:#FFE50E;} body.v4 .modal .ivs-t .na{color:#A5A3A1;}
+body.v4 .modal .ivs-t .off{color:#A5A3A1;} body.v4 .modal .ivs-t .off .m{font-weight:400;}
+body.v4 .modal .ivs-t input{width:100%; height:40px; padding:0 12px; font:400 16px var(--sans); text-align:right;} body.v4 .modal .ivs-t .pc{display:flex; align-items:center; justify-content:flex-end; gap:6px;} body.v4 .modal .ivs-t .pc input{width:64px;}
+body.v4 .modal .ivs-t input:focus-visible{outline:0; border-color:#006DFF;}
+body.v4 .modal .ivs-total{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; margin-top:28px; padding-top:20px; border-top:1px solid rgba(247,245,242,.16); font:400 16px/1.5 var(--sans); color:#A5A3A1;} body.v4 .modal .ivs-total b{font:500 24px/1.2 var(--sans); color:#F7F5F2;}
+body.v4 .modal .ivs-skip{align-items:flex-start; margin-top:24px;} body.v4 .modal .ivs-skip em{display:block; font:400 14px/1.45 var(--sans); color:#A5A3A1; margin-top:2px;}
+body.v4 .modal .ivs-lk{display:inline-block; margin-top:16px;} body.v4 .modal .ivc-opts div.secrow3.dim3{cursor:default; opacity:.6;} body.v4 .modal .ivc-opts div.secrow3.dim3:hover{background:transparent;}
+@media (max-width:760px){ body.v4 .modal .ivs-t > .h{display:none !important;} body.v4 .modal .ivs-t > div, body.v4 .modal .ivs-t.rev > div{display:flex; flex-direction:column; align-items:stretch; gap:6px; padding:14px 0;}
+  body.v4 .modal .ivs-t [role=cell]:empty, body.v4 .modal .ivs-t .nac{display:none !important;} body.v4 .modal .ivs-t [role=cell][data-l]{display:flex; justify-content:space-between; align-items:center; gap:12px; text-align:right;}
+  body.v4 .modal .ivs-t [role=cell][data-l]::before{content:attr(data-l); font:400 14px/1.45 var(--sans); color:#A5A3A1; text-align:left;} body.v4 .modal .ivs-t [data-l] > input{width:120px;} body.v4 .modal .ivs-t .pc::before{margin-right:auto;} }
+
+/* Tag on the dark overlays (Tag, On=Inverse): light line and light words, the solid one light with dark words */
+body.v4 .modal .dq-tag{color:#F7F5F2;} body.v4 .modal .dq-tag.outline{border-color:#F7F5F2;} body.v4 .modal .dq-tag.solid{background:#F7F5F2; color:#1B1B1B;}
+body.v4 .modal .ivs-t .off .dq-tag{color:#A5A3A1; border-color:#A5A3A1;}
+
+/* Add section data: the comparison table of a file or a copy (activity · in the inventory · incoming) */
+body.v4 .modal .ivs-t.cmp > div{grid-template-columns:minmax(0,1fr) 150px 150px;}
+
+/* ---- Inventory, an open activity (Michael, 17 December 2026), after the final design's sub-sector card (472:69690):
+   the hint above the table, the edit strip with Size S buttons under the row in both the quick edit and the full data point, and "Add activity" as a Primary S button with a plus. */
+body.v4 .ivfo .ivhint{font:400 14px/1.45 var(--sans); color:#525251; padding:16px 16px 4px;}
+body.v4 .ivedit .ivbtn{height:36px; padding:0 16px; font:500 14px/1.45 var(--sans);}
+body.v4 .ivedit .wl .acts{gap:8px;} body.v4 .ivedit .wl .acts .lk, body.v4 .ivedit .wl .acts .del{margin-right:8px; font-weight:500; color:#525251;}
+body.v4 .ivedit.full .fd{margin-top:16px;} body.v4 .ivedit.full .fnote{margin-top:12px; font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .ivedit.full .fnote .fl{font:inherit; color:inherit; text-decoration:underline; text-underline-offset:2px; cursor:pointer;}
+body.v4 .ivedit.full .wl{margin-top:16px;} body.v4 .ivedit.full .emc #ivem{color:#1B1B1B; font-weight:500;}
+body.v4 .ivfo .ivadd{padding:24px 16px 0;}
+body.v4 .ivfo .ivadd button, body.v4 .ivfo .ivadd .off{display:inline-flex; align-items:center; gap:8px; height:36px; padding:0 16px; border-radius:999px; border:1px solid #1B1B1B; background:#1B1B1B; color:#fff; font:500 14px/1.45 var(--sans); text-decoration:none;}
+body.v4 .ivfo .ivadd button:hover{background:#373636; border-color:#373636;} body.v4 .ivfo .ivadd button:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+body.v4 .ivfo .ivadd .off{background:#DCDAD7; border-color:#DCDAD7; color:#525251; cursor:default;}
+@media (max-width:760px){ body.v4 .ivedit .wl{flex-wrap:wrap; gap:12px;} body.v4 .ivedit .wl .acts{flex-wrap:wrap; flex:1 1 auto; justify-content:flex-end;} }
+
+/* ---- Inventory, the utilities at the top of a page (Michael, 17 December 2026: "Top menu may be overlooked").
+   The final Page header has this row (Context row > Utilities, frames 472:69259 and 472:69681): a Secondary button for adding data and three links in 16 px content colour.
+   The prototype had them in 12 px grey. They now have the design's size and colour. The button has a plus, since it opens the overlay and no longer a dropdown. */
+body.v4 .ivcrumb{height:auto; min-height:44px;}
+body.v4 .ivtools{gap:28px;}
+body.v4 .ivtools > button{font:400 16px/1.5 var(--sans); color:#1B1B1B;}
+body.v4 .ivtools > button:hover{text-decoration:underline; text-underline-offset:4px;}
+body.v4 .ivtools > button.cur{font-weight:500; text-decoration:underline; text-underline-offset:4px;}
+body.v4 .ivtools > button.add{display:inline-flex; align-items:center; gap:8px; height:44px; margin:0; padding:0 20px; border:1px solid #1B1B1B; border-radius:999px; background:transparent; font:500 16px/1.5 var(--sans); color:#1B1B1B; text-decoration:none;}
+body.v4 .ivtools > button.add:hover{background:#1B1B1B; color:#fff; text-decoration:none;}
+body.v4 .ivtools > button:focus-visible{outline:2px solid #006DFF; outline-offset:2px;}
+@media (max-width:760px){ body.v4 .ivtools{gap:12px 20px;} }
+/* Michael, 17 December 2026: the button for adding data stands at the right end of the row, after the links */
+body.v4 .ivtools > button.add{order:9;}
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -4001,10 +4054,15 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.1.1';
+const PROTO_VERSION = 'V4.1.2';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.1.2', d: '17 December 2026', items: [
+    'Inventory, Your inventories: the list of inventories now comes first, and the map and key figures second.',
+    'Inventory: the links at the top right of a page (Emission factors, About this inventory, Download) are larger and darker, as in the design.',
+    'Inventory, an open activity: the earlier values stand in one line under the row, and the note about the factor is one line. "Add activity" is a filled button.',
+    'Labels on the dark overlays can be read again. They were dark on dark.' ] },
   { v: 'V4.1.1', d: '16 December 2026', items: [
     'Report, Climate Action Plan is simpler to approach: each field has the control that fits its question, co-benefits are in four groups, a new action is added in the same card as the others, and you can answer one question for all actions at a time.',
     'Report has a new tab for C40 cities, Governance & Equity. Three answers at the start decide which questions follow.',
@@ -5228,6 +5286,7 @@ function ovBody() {
   if (OV.kind === 'inv') return invOv();
   if (OV.kind === 'invnew') return invNewOv();
   if (OV.kind === 'ivcreate') return ivCreateOv();
+  if (OV.kind === 'ivsec') return ivSecOv();
   if (OV.kind === 'cap') return capOv();
   if (OV.kind === 'qxfile') return `
     <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
@@ -5460,6 +5519,267 @@ function ivCreateOv() {
       foot('← Back', 'ivcBack()', 'The inventory is added as a draft. Your report is not touched.', 'Create inventory', 'ivcCreate()', !!c.fac),
       about([['Inventory year', c.year], ['Way in', wayName]].concat(c.way === 'copy' ? [['Copied from', ivcFromName()], ['What is copied', ivList(what)]] : c.way === 'up' ? [['File', esc(c.file)]] : [],
         [['Methodology', 'GPC, BASIC level'], ['GWP values', IVC_GWP], after])));
+}
+/* ================================================================== [Inventory] Add section data (Michael, 17 December 2026)
+   On a section page of the inventory, "Add data" is now "Add section data" and opens this overlay: the ways to bring data into that one section.
+   Built: Transportation, distance travelled from Google's Environmental Insights Explorer, in the steps Michael showed (about the data · city boundary · activity data · review and save).
+   Not built, shown as options that cannot be chosen: a file for the section, and the section copied from another inventory.
+   Saving adds one activity per vehicle type to the sub-sector, as "Add activity" does: amount in million km, a CURB factor per million km, marked "Added today by you".
+   So that nothing is counted twice, vehicle types that already have data are left out unless the city unticks that (my judgement, for Michael to settle).
+   Google's distances, the occupancy factors' use and CURB's factors are fiction for the prototype. */
+const IVS_SUBS = [['onr', 'On-road'], ['rail', 'Railways'], ['wat', 'Waterborne navigation']];
+const IVS_G = {
+  dist: [['all', 'All inbound and outbound distance', 'Everything travelled inside the boundary on trips that start or end in the city. Google’s default.', 1],
+    ['out', '100% of the outbound distance', 'Only the trips that start in the city.', 0.68],
+    ['half', '50% of the inbound and 50% of the outbound distance', 'Half of every trip that crosses the boundary.', 0.7]],
+  km: { riverton: { road: 2640, Bus: 14.2, Motorcycle: 61, rail: 3.1, wat: 0.4 }, sonrisa: { road: 21800, Bus: 148, Motorcycle: 910, rail: 38.5, wat: 2.6 } },
+  split: { onr: [['Passenger car', 80], ['Light truck', 10], ['Single unit truck', 7], ['Combination truck', 3]], rail: [['Urban rail', 100], ['Intercity rail', 0], ['Freight rail', 0]], wat: [['Ferry vessel', 100], ['Cargo vessel', 0], ['Other vessel', 0]] },
+  occ: { Bus: 28.09, Motorcycle: 1.2, 'Urban rail': 405.6, 'Ferry vessel': 117.96 },
+  fac: { 'Passenger car': 192, 'Light truck': 265, 'Single unit truck': 620, 'Combination truck': 950, Bus: 1150, Motorcycle: 95, 'Urban rail': 3400, 'Intercity rail': 4100, 'Freight rail': 9800, 'Ferry vessel': 21000, 'Cargo vessel': 38000, 'Other vessel': 16000 } };
+const IVS_SRC = 'Google Environmental Insights Explorer 2026';
+const ivsCity = () => SCENARIO_CITY[S.scenario] === 'sonrisa' ? 'sonrisa' : 'riverton';
+const ivsNum = v => ivAmt(Math.round(v * 10) / 10, 1);
+/* ---- a file for the section, and the section copied from another inventory (Michael, 17 December 2026, "Let's add the flow for these options")
+   Both end in the same review: what comes in is set beside what the inventory has, activity by activity. New activities are added.
+   Where the inventory already has a value it is kept, unless the city chooses the incoming one (the same care as with Google: nothing twice, nothing overwritten unasked).
+   Built for the sections that hold activities, Stationary energy and Transportation. What comes in is worked out from the inventory itself (fiction):
+   a file has two amounts that differ and one new activity, an earlier inventory differs a few per cent on every amount and has one activity this one lacks. */
+const ivsActs = k => { const subs = ivSubsOf(k).map(x => x[0]); return IV().acts.filter(a => subs.includes(a.sub)); };
+const ivsFileName = () => `${CITY().name} ${OV.s.sec[1].toLowerCase()} 2026.xlsx`;
+const ivsFromName = () => OV.s.c.pub ? `${OV.s.c.pub}, Emissions Inventory 2026` : `Emissions Inventory ${OV.s.c.year}`;
+const ivsSrcName = () => OV.s.src === 'file' ? OV.s.f.file : ivsFromName();
+/* an activity the inventory does not have yet: the n-th free vehicle type on road, or the n-th fuel a sub-sector does not use */
+function ivsNewAct(k, n) {
+  const iv = IV(), acts = ivsActs(k);
+  if (k === 'tra') {
+    const veh = IV_FICTION.vehicles.onr.filter(v => !acts.some(a => a.sub === 'onr' && a.veh === v))[n]; if (!veh) return null;
+    const f = iv.factors.find(x => x.app === 'mobile' && x.fuel === (/truck/i.test(veh) ? 'Diesel oil' : 'Motor gasoline')), big = Math.max(...acts.filter(a => a.sub === 'onr' && a.unit === 'TJ').map(a => a.amt), 0);
+    return f && big ? { sub: 'onr', veh, act: f.fuel, type: 'Direct', amt: Math.round(big * (n ? 0.012 : 0.02) * 10) / 10, dec: 1, unit: f.unit, fid: f.id } : null;
+  }
+  const cand = [];
+  ivSubsOf(k).forEach(([sub]) => iv.factors.filter(f => f.app === 'stationary' && f.unit === 'TJ' && !acts.some(a => a.sub === sub && a.fid === f.id)).forEach(f => { const tj = acts.filter(a => a.sub === sub && a.unit === 'TJ').map(a => a.amt); if (tj.length) cand.push({ sub, veh: '', act: f.fuel, type: 'Direct', amt: Math.round(Math.min(...tj) * 0.1 * 10) / 10 || 0.1, dec: 1, unit: f.unit, fid: f.id }); }));
+  return cand[n * 3] || cand[n] || null;
+}
+function ivsIncoming() {
+  const s = OV.s, k = s.sec[2], file = s.src === 'file', seed = file ? 0 : s.c.pub ? 5 : Number(s.c.year) % 7, rd = (v, dec) => { const p = Math.pow(10, dec); return Math.round(v * p) / p; };
+  const rows = ivsActs(k).map((a, i) => { const m = file ? (i === 1 ? 1.024 : i === 4 ? 0.982 : 1) : 0.97 + ((i * 37 + seed) % 7) / 100; return { a, sub: a.sub, inc: rd(a.amt * m, a.dec) }; });
+  const nw = ivsNewAct(k, file ? 0 : 1); if (nw) rows.push({ nw, sub: nw.sub, inc: nw.amt });
+  return rows;
+}
+const ivsRowKind = r => r.nw ? 'new' : r.inc !== r.a.amt ? 'diff' : 'same';
+/* what saving does: every new activity, and the differing ones when the city takes the incoming values */
+function ivsPlan() {
+  const s = OV.s, rows = s.inc || [], use = s.use === 'inc', nw = rows.filter(r => r.nw), diff = rows.filter(r => ivsRowKind(r) === 'diff'), same = rows.filter(r => ivsRowKind(r) === 'same');
+  const d = nw.reduce((t, r) => t + ivRound(r.nw.amt * ivFac(r.nw.fid).value), 0) + (use ? diff.reduce((t, r) => t + ivRound(r.inc * r.a.f) - ivEm(r.a), 0) : 0);
+  return { nw, diff, same, use, d, n: nw.length + (use ? diff.length : 0) };
+}
+function ivsTake(name) { const f = OV.s.f; f.reading = true; f.file = null; ivsRender(); ovTimers.push(setTimeout(() => { if (!OV || OV.kind !== 'ivsec') return; f.reading = false; f.file = name || ivsFileName(); ivsRender('ivs-next'); }, 900)); }
+function ivsFrom(y) { OV.s.c.year = y; OV.s.c.pub = null; ivsRender('ivs-from-' + y); }
+function ivsPub(name) { OV.s.c.pub = name; ivsRender('ivs-pubrow'); }
+function ivsSearch(v) { OV.s.c.q = v; const el = document.getElementById('ivs-pub'); if (el) el.innerHTML = ivsPubHtml(); }
+function ivsPubHtml() {
+  const c = OV.s.c, q = c.q.trim().toLowerCase(), o = ivcOther();
+  if (q.length < 2) return '';
+  if (!o.toLowerCase().includes(q)) return `<span class="micro" role="status">No public inventory found for “${esc(c.q.trim())}”.</span>`;
+  return `<button class="secrow3 ${c.pub ? 'on' : ''}" id="ivs-pubrow" role="radio" aria-checked="${!!c.pub}" onclick="ivsPub('${o}')"><span class="radio"></span><div class="ivc-ot"><span class="t">${o}, Emissions Inventory 2026</span><span class="micro">Public · GPC, BASIC level</span></div></button>`;
+}
+function ivsReview() { OV.s.inc = ivsIncoming(); OV.s.use = 'keep'; ivsGo(3); }
+function ivsApply() {
+  const iv = IV(), s = OV.s, k = s.sec[2], p = ivsPlan(), src = ivsSrcName(); if (!p.n) return;
+  const wasReady = !ivChanges().length && !IV().review, secWas = ivSecTot(k), touched = [];
+  p.nw.forEach(r => { const id = 'new-' + (iv.acts.filter(a => a.id.startsWith('new-')).length + 1), a = ivMkAct(Object.assign({ id, desc: `${r.nw.veh ? r.nw.veh + ', ' : ''}${r.nw.act.toLowerCase()} 2026`, src }, r.nw));
+    a.edited = { when: IV_FICTION.today, kind: 'Added' }; iv.acts.push(a); iv.open[a.sub] = true; touched.push(a); });
+  if (p.use) p.diff.forEach(r => { const a = r.a, wasAmt = a.amt, wasEm = ivEm(a); a.prev = { amt: a.amt, desc: a.desc, src: a.src, entry: a.entry || null }; a.amt = r.inc; a.src = src; a.entry = null; a.edited = { when: IV_FICTION.today, wasAmt, wasEm, kind: 'Edited' }; iv.open[a.sub] = true; touched.push(a); });
+  const first = touched[0], secNow = ivSecTot(k);
+  iv.saved = first.edited.kind === 'Added' ? { id: first.id, kind: 'Added', route: location.hash } : { id: first.id, wasAmt: first.edited.wasAmt, wasEm: first.edited.wasEm, kind: 'Edited', route: location.hash };
+  OV.inv = false; closeOv(); render();
+  const row = document.querySelector('.ivrow.sel'); if (row) row.scrollIntoView({ block: 'center' });
+  if (altInvSaved(true)) return;
+  if (wasReady && ivChanges().length) ivChoiceShow({ id: first.id, wasEm: secWas, now: secNow, added: false, by: `Saved just now · ${esc(src)}`, delta: `${fmt(secWas)} → ${fmt(secNow)} tCO₂e`, totWas: ivTotalOf(ivLatest()), totNow: ivTotal(),
+    where: `${s.sec[1]} · ${ivPlural(touched.length, 'activity').replace('activitys', 'activities')} from ${s.src === 'file' ? 'the file' : ivsFromName()}` });
+}
+function ivDataOpen() { IV().menu = false; OV = { kind: 'ivsec', step: 0, inv: true, back: '#ivdata-add' }; OV.s = { sec: null, pick: null }; ivsRender('ivs-sec-' + IV_SECTORS[0][0]); }
+function ivsPick(id) { OV.s.pick = id; ivsRender('ivs-sec-' + id); }
+/* from Overview: on to the section's own page, where the overlay opens again for that section, so what is saved shows where it lands */
+function ivsPicked() { const id = OV.s.pick; if (!id) return; OV.inv = false; closeOv(); go('#/inventory/2026/' + id); setTimeout(() => ivSecOpen(id), 80); }
+function ivSecOpen(id, src) {
+  const sec = IV_SECTORS.find(x => x[0] === id); if (!sec) return;
+  IV().menu = false;
+  OV = { kind: 'ivsec', step: src ? 2 : 1, inv: true, back: '#ivsec-add' };
+  OV.s = { sec, src: src || null, f: { file: null, reading: false }, c: { year: null, pub: null, q: '' }, inc: null, use: 'keep', g: { dist: 'all', subs: { onr: true, rail: true, wat: true }, pct: { onr: IVS_G.split.onr.map(x => x[1]), rail: IVS_G.split.rail.map(x => x[1]), wat: IVS_G.split.wat.map(x => x[1]) }, occ: Object.assign({}, IVS_G.occ), skip: true } };
+  ivsRender(src ? 'ivs-h' : sec[2] === 'tra' ? 'ivs-src-google' : 'ivs-src-file');
+}
+function ivsRender(focusId) { renderOv(); const el = focusId && document.getElementById(focusId); if (el) el.focus({ preventScroll: true }); }
+function ivsSrc(k) { OV.s.src = k; ivsRender('ivs-src-' + k); }
+function ivsGo(n) { ovTimers.forEach(clearTimeout); ovTimers = []; if (OV.s.f) OV.s.f.reading = false; OV.step = n; ivsRender('ivs-h'); }
+function ivsSet(k, v, focusId) { OV.s.g[k] = v; ivsRender(focusId); }
+function ivsSub(k) { const g = OV.s.g; g.subs[k] = !g.subs[k]; ivsRender('ivs-sub-' + k); }
+/* every vehicle type Google has a distance for, with what saving would add */
+function ivsRows() {
+  const g = OV.s.g, base = IVS_G.km[ivsCity()], scale = IVS_G.dist.find(d => d[0] === g.dist)[3], out = [];
+  const push = (sub, veh, km, i) => { const amt = Math.round(km * scale * 10) / 10, fac = IVS_G.fac[veh]; out.push({ sub, veh, i, amt, fac, em: ivRound(amt * fac), has: IV().acts.some(a => a.sub === sub && a.veh === veh), occ: g.occ[veh] }); };
+  IVS_SUBS.forEach(([sub]) => {
+    if (!g.subs[sub]) return;
+    IVS_G.split[sub].forEach(([veh], i) => push(sub, veh, base[sub === 'onr' ? 'road' : sub] * (ivParse(g.pct[sub][i]) || 0) / 100, i));
+    if (sub === 'onr') ['Bus', 'Motorcycle'].forEach(veh => push(sub, veh, base[veh]));
+  });
+  return out;
+}
+const ivsSum = sub => OV.s.g.pct[sub].reduce((t, v) => t + (ivParse(v) || 0), 0);
+const ivsOk = () => IVS_SUBS.every(([sub]) => !OV.s.g.subs[sub] || Math.abs(ivsSum(sub) - 100) < 0.001);
+const ivsAdds = () => ivsRows().filter(r => r.amt > 0 && !(OV.s.g.skip && r.has));
+/* typing in the activity data: the figures follow without the page being written again, so the caret stays */
+function ivsPct(sub, i, v) {
+  OV.s.g.pct[sub][i] = v;
+  const rows = ivsRows(), set = (id, t) => { const e = document.getElementById(id); if (e) e.textContent = t; };
+  rows.filter(r => r.sub === sub && r.i !== undefined).forEach(r => set(`ivs-km-${sub}-${r.i}`, ivsNum(r.amt)));
+  const sum = ivsSum(sub), el = document.getElementById('ivs-sum-' + sub);
+  if (el) { el.textContent = ivAmt(sum, sum % 1 ? 1 : 0) + ' %'; el.classList.toggle('bad', Math.abs(sum - 100) >= 0.001); }
+  set('ivs-tot', ivsNum(rows.reduce((t, r) => t + r.amt, 0)) + ' million km');
+  const ok = ivsOk(), nx = document.getElementById('ivs-next'), nt = document.getElementById('ivs-note');
+  if (nx) { nx.disabled = !ok; nx.classList.toggle('dis', !ok); } if (nt) nt.textContent = ok ? 'Nothing is added until you save.' : 'Each distribution must add up to 100 %.';
+}
+function ivsOcc(veh, v) { const n = ivParse(v); if (n !== null) OV.s.g.occ[veh] = n; }
+function ivsSave() {
+  const iv = IV(), g = OV.s.g, rows = ivsAdds(); if (!rows.length) return;
+  const wasReady = !ivChanges().length && !IV().review, dist = IVS_G.dist.find(d => d[0] === g.dist)[1], added = [];
+  rows.forEach(r => {
+    const fid = 'curb-' + r.veh.toLowerCase().replace(/\s+/g, '-');
+    if (!iv.factors.find(f => f.id === fid)) iv.factors.push(ivMkFac([fid, 'Distance travelled', 'vkt', r.fac, 'million km', 'curb']));
+    const id = 'new-' + (iv.acts.filter(a => a.id.startsWith('new-')).length + 1);
+    const a = ivMkAct({ id, sub: r.sub, act: 'Distance travelled', type: 'Direct', amt: r.amt, dec: 1, unit: 'million km', fid, veh: r.veh, src: IVS_SRC,
+      desc: `${r.veh}, distance travelled 2026 · ${dist.toLowerCase()}${r.occ ? ` · occupancy factor ${String(r.occ).replace('.', ',')}` : ''}` });
+    a.edited = { when: IV_FICTION.today, kind: 'Added' }; iv.acts.push(a); iv.open[r.sub] = true; added.push(a);
+  });
+  const first = added[0], em = added.reduce((t, a) => t + ivEm(a), 0);
+  iv.saved = { id: first.id, kind: 'Added', route: location.hash };
+  OV.inv = false; closeOv(); render();
+  const row = document.querySelector('.ivrow.sel'); if (row) row.scrollIntoView({ block: 'center' });
+  if (altInvSaved(true)) return;
+  if (wasReady && ivChanges().length) ivChoiceShow({ id: first.id, wasEm: 0, now: em, added: true, by: `Saved just now · ${IVS_SRC}`, delta: `new · ${fmt(em)} tCO₂e`, totWas: ivTotalOf(ivLatest()), totNow: ivTotal(),
+    where: added.length === 1 ? `${ivSubInfo(first.sub).sec} · ${ivSubInfo(first.sub).s[1]}, ${ivActLabel(first)}` : `Transportation · ${added.length} activities with distance travelled` });
+}
+function ivSecOv() {
+  if (!OV.s.sec) { /* opened from Overview: which section */
+    const pick = OV.s.pick, P = IV_SECTORS.find(x => x[0] === pick), tot = ivTotal();
+    return twoPane(`<span class="bandtag">${chip('inventory')}Inventory</span> Emissions Inventory 2026 · nothing is added until you save`, 'Add data', `
+      <div><span class="ivc-ctx">Emissions Inventory 2026</span><h2 id="ivs-h" tabindex="-1">Add data</h2><span class="sub" style="display:block; margin-top:8px;">Data is added one section at a time. Choose the section, and you go on from its page.</span></div>
+      <span class="ivc-lab" id="ivs-cl">Which section</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivs-cl">${IV_SECTORS.map(([id, name, k]) => { const t = ivSecTot(k); return `<button class="secrow3 ${pick === id ? 'on' : ''}" id="ivs-sec-${id}" role="radio" aria-checked="${pick === id}" onclick="ivsPick('${id}')"><span class="radio"></span>
+        <div class="ivc-ot"><span class="t">${name}</span><span class="micro">${t === null ? 'Not estimated (NE)' : `${fmt(t)} tCO₂e in the inventory now`}</span></div></button>`; }).join('')}</div>`,
+      `<button onclick="closeOv()">Cancel</button><span class="micro" id="ivs-note">Nothing is added until you save.</span><button class="btn${P ? '' : ' dis'}" id="ivs-next" ${P ? '' : 'disabled'} onclick="ivsPicked()">${P ? 'Next: ' + P[1] : 'Next'}</button>`,
+      `<aside class="ovabout"><strong style="font-size:16px;">You are adding to:<br>Emissions Inventory 2026</strong><div><span class="k3">State</span><span class="v3">${ivStateKey() === 'ready' ? 'Ready to Report' : 'Draft'}</span></div><div><span class="k3">In the inventory now</span><span class="v3">${fmt(tot)} tCO₂e</span></div></aside>`);
+  }
+  const s = OV.s, g = s.g, [, name, k] = s.sec, tra = k === 'tra', canAdd = k === 'sta' || k === 'tra', N = s.src === 'google' ? 5 : s.src ? 3 : 0, tot = ivSecTot(k), city = CITY().name;
+  const band = `<span class="bandtag">${chip('inventory')}Inventory</span> Emissions Inventory 2026 · ${name} · nothing is added until you save`;
+  const about = rows => `<aside class="ovabout"><strong style="font-size:16px;">You are adding to:<br>${name}</strong>${rows.map(([a, b]) => `<div><span class="k3">${a}</span><span class="v3">${b}</span></div>`).join('')}</aside>`;
+  const head = (ctx, h, sub) => `<div><span class="ivc-ctx">${ctx}</span><h2 id="ivs-h" tabindex="-1">${h}</h2><span class="sub" style="display:block; margin-top:8px;">${sub}</span></div>`;
+  const foot = (bl, bf, note, nl, nf, ok) => `<button onclick="${bf}">${bl}</button><span class="micro" id="ivs-note">${note}</span><button class="btn${ok ? '' : ' dis'}" id="ivs-next" ${ok ? '' : 'disabled'} onclick="${nf}">${nl}</button>`;
+  const opt = (id, on, title, sub, fn, off) => off ? `<div class="secrow3 dim3" id="${id}" role="radio" aria-checked="false" aria-disabled="true" tabindex="0" data-help="${IV_NOT}"><span class="radio"></span><div class="ivc-ot"><span class="t">${title}</span><span class="micro">${sub}</span></div></div>`
+    : `<button class="secrow3 ${on ? 'on' : ''}" id="${id}" role="radio" aria-checked="${on}" onclick="${fn}"><span class="radio"></span><div class="ivc-ot"><span class="t">${title}</span><span class="micro">${sub}</span></div></button>`;
+  const NOTE = 'Nothing is added until you save.';
+  const now = [['Inventory', `Emissions Inventory 2026 · ${ivStateKey() === 'ready' ? 'Ready to Report' : 'Draft'}`], ['In the section now', tot === null ? 'Not estimated (NE)' : `${fmt(tot)} tCO₂e`]];
+  const distName = IVS_G.dist.find(d => d[0] === g.dist)[1], subsOn = IVS_SUBS.filter(([sub]) => g.subs[sub]).map(x => x[1]);
+  const gAbout = extra => about(now.concat([['Source', IVS_SRC]], extra || [], [['Emission factors', 'CURB defaults, by vehicle type']]));
+  if (OV.step === 1) return twoPane(band, N ? `Step 1 of ${N}` : 'Step 1', `
+      ${head(`Emissions Inventory 2026 · ${name}`, `Add data to ${name}`, 'Choose where the data comes from. It is added to this section only.')}
+      <span class="ivc-lab" id="ivs-sl">Where the data comes from</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivs-sl">
+        ${tra ? opt('ivs-src-google', s.src === 'google', 'Google Environmental Insights Explorer', `The distance travelled on road, rail and water in ${city}, estimated by Google. Emission factors from CURB.`, "ivsSrc('google')") : ''}
+        ${opt('ivs-src-file', s.src === 'file', 'Upload a file for this section', `An eCRF file. Only the ${name} part is read, and it is checked before anything is saved.`, "ivsSrc('file')", !canAdd)}
+        ${opt('ivs-src-copy', s.src === 'copy', 'Copy this section from another inventory', `Take ${name} from one of your earlier inventories, or from a public one, and see it beside what you have.`, "ivsSrc('copy')", !canAdd)}
+      </div>`,
+      foot('Cancel', 'closeOv()', canAdd ? NOTE : `Prototype: ${name} holds no activities here, so nothing can be added to it. Stationary energy and Transportation do.`, s.src === 'google' ? 'Next: About the data' : s.src === 'file' ? 'Next: Choose the file' : s.src === 'copy' ? 'Next: Choose the inventory' : 'Next', 'ivsGo(2)', !!s.src), about(now));
+  if (s.src === 'file' || s.src === 'copy') {
+    const file = s.src === 'file', f = s.f, c = s.c;
+    if (OV.step === 2 && file) {
+      const subs = [...new Set(ivsActs(k).map(a => ivSubInfo(a.sub).s[1]))];
+      const box = f.reading ? `<div class="dropzone ivc-read" role="status"><strong style="font-size:16px;">Checking every cell…</strong><span class="micro">${ivsFileName()}</span></div>`
+        : f.file ? `<div class="ivc-file"><div class="ivc-ot"><span class="t">${esc(f.file)}</span><span class="micro">Read and checked. No errors.</span></div>${dqTag('Checked', 'outline')}<button class="flink inv ul" onclick="OV.s.f.file = null; ivsRender('ivs-drop')">Choose another file</button></div>
+          <span class="ivc-lab">What the file holds for ${name}</span>
+          <div class="ivc-rows">${[['Inventory year', '2026'], ['Sub-sectors with data', ivList(subs)], ['Activities', String(ivsIncoming().length)], ['The rest of the file', 'Other sections are not read']].map(([a, b]) => `<div><span>${a}</span><b>${b}</b></div>`).join('')}</div>`
+        : `<button class="dropzone live" id="ivs-drop" onclick="ivsTake()" ondragover="event.preventDefault(); this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="event.preventDefault(); ivsTake(event.dataTransfer && event.dataTransfer.files[0] && event.dataTransfer.files[0].name)">
+            <span style="font-size:20px;" aria-hidden="true">↥</span><strong style="font-size:16px;">Drop your eCRF file here, or click to choose one</strong><span class="micro">Prototype: a click uses ${ivsFileName()}</span></button>`;
+      return twoPane(band, 'Step 2 of 3', `
+        ${head('Add section data · File', `Upload a file for ${name}`, `An eCRF file. Only the ${name} part is read. Every cell is checked first, and nothing is saved until the file is clean.`)}
+        <span class="ivc-lab">The file</span>${box}
+        <span class="micro ivc-note">If a cell fails the check, nothing is saved. The cells are listed here with what is wrong, and you upload the corrected file.</span>`,
+        foot('← Back', 'ivsGo(1)', NOTE, 'Next: Review and save', 'ivsReview()', !!f.file), about(now.concat([['Source', 'A file for this section']], f.file ? [['File', esc(f.file)]] : [])));
+    }
+    if (OV.step === 2) {
+      const list = D().invList.filter(r => r[0] !== '2026');
+      return twoPane(band, 'Step 2 of 3', `
+        ${head('Add section data · Copy', 'Choose the inventory to copy from', `Only ${name} is taken. On the next step you see it beside what this inventory has, before anything is saved.`)}
+        <span class="ivc-lab" id="ivs-il">Your inventories</span>
+        <div class="ivc-opts" role="radiogroup" aria-labelledby="ivs-il">${list.map(([y, st, , meta]) => opt('ivs-from-' + y, !c.pub && c.year === y, `Emissions Inventory ${y}`, `${st === 'READY' ? 'Ready to Report' : 'Draft'} · GPC, BASIC level${meta ? ' · ' + meta.split(' · ')[0] : ''}`, `ivsFrom('${y}')`)).join('')}</div>
+        <label class="ivc-f"><span class="ivc-fl">Or a public inventory from another city</span><input type="text" id="ivs-q" placeholder="Search for a city" value="${esc(c.q)}" autocomplete="off" oninput="ivsSearch(this.value)"></label>
+        <div id="ivs-pub" class="ivc-opts" role="radiogroup" aria-label="Public inventories found">${ivsPubHtml()}</div>`,
+        foot('← Back', 'ivsGo(1)', NOTE, 'Next: Review and save', 'ivsReview()', !!(c.pub || c.year)), about(now.concat([['Source', 'A copy from another inventory']], c.pub || c.year ? [['Copied from', ivsFromName()]] : [])));
+    }
+    const p = ivsPlan(), src = esc(ivsSrcName()), col = file ? 'In the file' : 'In the copy', amt = (v, a) => `${ivAmt(v, a.dec)} ${a.unit}`, lab = a => `${a.veh ? esc(a.veh) + ', ' : ''}${esc(a.act)}${a.type === 'Grid-supplied' && a.act !== 'Electricity' ? ', grid-supplied' : ''}`;
+    const line = r => { const kind = ivsRowKind(r), a = r.nw || r.a, off = kind === 'diff' && !p.use;
+      return `<div role="row" class="${off ? 'off' : ''}"><span role="cell" class="m">${lab(a)}${kind === 'new' ? dqTag('New', 'solid') : dqTag(off ? 'Differs · kept as it is' : 'Differs', 'outline')}</span>
+        <span role="cell" class="rt" data-l="In the inventory">${r.nw ? '–' : amt(r.a.amt, a)}</span><span role="cell" class="rt" data-l="${col}">${amt(r.inc, a)}</span></div>`; };
+    const shown = p.nw.concat(p.diff);
+    return twoPane(band, 'Step 3 of 3', `
+      ${head(`Add section data · ${file ? 'File' : 'Copy'}`, 'Review and save', `${file ? 'The file' : src} beside what Emissions Inventory 2026 has for ${name}. New activities are added. You decide what happens where the two differ.`)}
+      ${ivSubsOf(k).map(([sub, title]) => { const R = shown.filter(r => r.sub === sub); return !R.length ? '' : `<div class="ivs-blk"><h3>${title}</h3>
+        <div class="ivs-t cmp" role="table" aria-label="${title}"><div class="h" role="row"><span role="columnheader">Activity</span><span role="columnheader" class="rt">In the inventory</span><span role="columnheader" class="rt">${col}</span></div>${R.map(line).join('')}</div></div>`; }).join('')}
+      ${p.same.length ? `<span class="micro ivc-note">${ivPlural(p.same.length, 'activity').replace('activitys', 'activities')} ${p.same.length === 1 ? 'is' : 'are'} the same in both and ${p.same.length === 1 ? 'is' : 'are'} left as ${p.same.length === 1 ? 'it is' : 'they are'}.</span>` : ''}
+      ${p.diff.length ? `<span class="ivc-lab" id="ivs-ul">Where the two differ (${ivPlural(p.diff.length, 'activity').replace('activitys', 'activities')})</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivs-ul">
+        ${opt('ivs-use-keep', !p.use, 'Keep what the inventory has', 'The amounts you have now stay. Only the new activities are added.', "OV.s.use = 'keep'; ivsRender('ivs-use-keep')")}
+        ${opt('ivs-use-inc', p.use, file ? 'Use the amounts from the file' : 'Use the amounts from the copy', 'The amounts you have now are replaced. Each one can be restored afterwards on its own row.', "OV.s.use = 'inc'; ivsRender('ivs-use-inc')")}</div>` : ''}
+      <div class="ivs-total"><span>Change to ${name}</span><b>${p.n ? `${p.d > 0 ? '+' : p.d < 0 ? '−' : ''}${fmt(Math.abs(p.d))} tCO₂e in ${ivPlural(p.n, 'activity').replace('activitys', 'activities')}` : 'Nothing'}</b></div>`,
+      foot('← Back', 'ivsGo(2)', p.n ? 'The inventory gets the changes. Your report is not touched.' : 'Nothing new comes in. Choose the incoming amounts to change the inventory.', 'Save to inventory', 'ivsApply()', !!p.n),
+      about(now.concat([['Source', file ? 'A file for this section' : 'A copy from another inventory'], [file ? 'File' : 'Copied from', src], ['New activities', String(p.nw.length)], ['Differing amounts', String(p.diff.length)], ['The same', String(p.same.length)]])));
+  }
+  if (OV.step === 2) return twoPane(band, 'Step 2 of 5', `
+      ${head('Add section data · Google', 'Distance travelled, from Google', `Google’s Environmental Insights Explorer estimates how far each kind of vehicle travels on trips that start or end in ${city}. Inventory turns the distance into emissions with default factors from CURB, which account for fleet mix, fuel efficiency and the carbon in the fuel.`)}
+      <span class="ivc-lab" id="ivs-dl">Which distance to include</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivs-dl">${IVS_G.dist.map(([id, t, sub]) => opt('ivs-dist-' + id, g.dist === id, t, sub, `ivsSet('dist', '${id}', 'ivs-dist-${id}')`)).join('')}</div>
+      <span class="ivc-lab">Bring in data for</span>
+      <div class="ivc-cks">${IVS_SUBS.map(([sub, l]) => `<label class="ivc-ck"><span class="cb ${g.subs[sub] ? 'on' : ''}" id="ivs-sub-${sub}" role="checkbox" aria-checked="${g.subs[sub]}" tabindex="0" onclick="ivsSub('${sub}')" onkeydown="if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); ivsSub('${sub}'); }">${g.subs[sub] ? '✓' : ''}</span><span onclick="ivsSub('${sub}')">${l}</span></label>`).join('')}</div>
+      <span class="micro ivc-note">The factors can be seen on the last step, before you save.</span>`,
+      foot('← Back', 'ivsGo(1)', subsOn.length ? NOTE : 'Tick at least one sub-sector.', 'Next: City boundary', 'ivsGo(3)', !!subsOn.length), gAbout());
+  if (OV.step === 3) return twoPane(band, 'Step 3 of 5', `
+      ${head('Add section data · Google', 'Check the city boundary', `Google matches ${city} to the boundary below. Where Google has several, you choose the one that fits your inventory.`)}
+      <span class="ivc-lab" id="ivs-bl">City results from Google Maps</span>
+      <div class="ivc-opts" role="radiogroup" aria-labelledby="ivs-bl">${opt('ivs-bound', true, `${city}, ${CITY().prof.country}`, `${CITY().prof.area} · ${CITY().prof.pop} inhabitants`, "ivsRender('ivs-bound')")}</div>
+      <span class="flink inv ul ivs-lk" tabindex="0" data-help="${IV_NOT}">View the boundary on a map</span>`,
+      foot('← Back', 'ivsGo(2)', NOTE, 'Next: Activity data', 'ivsGo(4)', true), gAbout([['Distance', distName], ['For', ivList(subsOn)]]));
+  const rows = ivsRows(), total = rows.reduce((t, r) => t + r.amt, 0), has = r => r.has ? dqTag('Has data', 'outline') : '';
+  if (OV.step === 4) {
+    const table = ([sub, l]) => { if (!g.subs[sub]) return ''; const R = rows.filter(r => r.sub === sub), split = R.filter(r => r.i !== undefined), rest = R.filter(r => r.i === undefined), sum = ivsSum(sub);
+      const occ = r => IVS_G.occ[r.veh] !== undefined ? `<input type="text" inputmode="decimal" aria-label="Occupancy factor, ${r.veh}" value="${String(g.occ[r.veh]).replace('.', ',')}" oninput="ivsOcc('${r.veh}', this.value)">` : '<span class="na">–</span>';
+      return `<div class="ivs-blk"><h3>${l}</h3>
+        <p class="micro">${sub === 'onr' ? 'Google gives one total for cars and trucks. Share it out between the four vehicle types. Buses and motorcycles have totals of their own.' : `Google gives one total for ${l.toLowerCase()}. Share it out between the vehicle types.`}</p>
+        <div class="ivs-t" role="table" aria-label="${l}">
+          <div class="h" role="row"><span role="columnheader">Vehicle type</span><span role="columnheader">Occupancy factor</span><span role="columnheader" class="rt">Million km</span><span role="columnheader" class="rt">Distribution</span></div>
+          ${split.map(r => `<div role="row"><span role="cell" class="m">${r.veh}${has(r)}</span><span role="cell" data-l="Occupancy factor"${IVS_G.occ[r.veh] === undefined ? ' class="nac"' : ''}>${occ(r)}</span><span role="cell" class="rt" data-l="Million km" id="ivs-km-${sub}-${r.i}">${ivsNum(r.amt)}</span>
+            <span role="cell" class="rt pc" data-l="Distribution"><input type="text" inputmode="decimal" id="ivs-pct-${sub}-${r.i}" aria-label="Share of the distance, ${r.veh}, per cent" value="${esc(String(g.pct[sub][r.i]))}" oninput="ivsPct('${sub}', ${r.i}, this.value)"> %</span></div>`).join('')}
+          <div class="st" role="row"><span role="cell" class="m">Subtotal</span><span role="cell"></span><span role="cell" class="rt" data-l="Million km">${ivsNum(split.reduce((t, r) => t + r.amt, 0))}</span><span role="cell" class="rt" data-l="Distribution"><b id="ivs-sum-${sub}" class="${Math.abs(sum - 100) >= 0.001 ? 'bad' : ''}">${ivAmt(sum, sum % 1 ? 1 : 0)} %</b></span></div>
+          ${rest.map(r => `<div role="row"><span role="cell" class="m">${r.veh}${has(r)}</span><span role="cell" data-l="Occupancy factor">${occ(r)}</span><span role="cell" class="rt" data-l="Million km">${ivsNum(r.amt)}</span><span role="cell"></span></div>`).join('')}
+        </div></div>`; };
+    return twoPane(band, 'Step 4 of 5', `
+      ${head('Add section data · Google', 'Activity data', `What Google has for ${city} in 2026. ${distName}.`)}
+      ${IVS_SUBS.map(table).join('')}
+      <div class="ivs-total"><span>Total distance travelled</span><b id="ivs-tot">${ivsNum(total)} million km</b></div>`,
+      foot('← Back', 'ivsGo(3)', ivsOk() ? NOTE : 'Each distribution must add up to 100 %.', 'Next: Review and save', 'ivsGo(5)', ivsOk()), gAbout([['Distance', distName], ['Boundary', `${city}, ${CITY().prof.country}`]]));
+  }
+  const adds = ivsAdds(), em = adds.reduce((t, r) => t + r.em, 0), shown = rows.filter(r => r.amt > 0), dup = shown.filter(r => r.has);
+  return twoPane(band, 'Step 5 of 5', `
+      ${head('Add section data · Google', 'Review and save', `Each vehicle type becomes one activity in ${name}, with the distance as its amount and a CURB factor. You can change or remove it afterwards like any other activity.`)}
+      ${IVS_SUBS.map(([sub, l]) => { const R = shown.filter(r => r.sub === sub); return !R.length ? '' : `<div class="ivs-blk"><h3>${l}</h3>
+        <div class="ivs-t rev" role="table" aria-label="${l}">
+          <div class="h" role="row"><span role="columnheader">Vehicle type</span><span role="columnheader" class="rt">Million km</span><span role="columnheader" class="rt">tCO₂e per million km</span><span role="columnheader" class="rt">Emissions (tCO₂e)</span></div>
+          ${R.map(r => { const off = g.skip && r.has; return `<div role="row" class="${off ? 'off' : ''}"><span role="cell" class="m">${r.veh}${r.has ? dqTag(off ? 'Has data · left out' : 'Has data', 'outline') : dqTag('New', 'solid')}</span><span role="cell" class="rt" data-l="Million km">${ivsNum(r.amt)}</span><span role="cell" class="rt" data-l="tCO₂e per million km">${fmt(r.fac)}</span><span role="cell" class="rt" data-l="Emissions (tCO₂e)">${off ? '–' : fmt(r.em)}</span></div>`; }).join('')}
+        </div></div>`; }).join('')}
+      ${dup.length ? `<label class="ivc-ck ivs-skip"><span class="cb ${g.skip ? 'on' : ''}" id="ivs-skip" role="checkbox" aria-checked="${g.skip}" tabindex="0" onclick="ivsSet('skip', ${!g.skip}, 'ivs-skip')" onkeydown="if (event.key === ' ' || event.key === 'Enter') { event.preventDefault(); ivsSet('skip', ${!g.skip}, 'ivs-skip'); }">${g.skip ? '✓' : ''}</span>
+        <span onclick="ivsSet('skip', ${!g.skip}, 'ivs-skip')">Leave out the vehicle types that already have data<em>${ivPlural(dup.length, 'vehicle type')} in ${name} ${dup.length === 1 ? 'has' : 'have'} activities from fuel or power use. Adding the distance as well would count the same travel twice.</em></span></label>` : ''}
+      <div class="ivs-total"><span>Added to ${name}</span><b>${adds.length ? `${fmt(em)} tCO₂e in ${ivPlural(adds.length, 'activity').replace('activitys', 'activities')}` : 'Nothing'}</b></div>`,
+      foot('← Back', 'ivsGo(4)', adds.length ? 'The inventory gets the new activities. Your report is not touched.' : 'Every vehicle type already has data. Untick the box to add the distance as well.', 'Save to inventory', 'ivsSave()', !!adds.length),
+      gAbout([['Distance', distName], ['Boundary', `${city}, ${CITY().prof.country}`], ['Total distance', `${ivsNum(total)} million km`]]));
 }
 function invOv() {
   const has = D().hasData;
@@ -7326,16 +7646,13 @@ function ivPage(cur, body) {
 }
 function ivCrumbTools(page) { /* page: true or 'about' (About this inventory) · 'factors' (V3.4 fix 5) · nothing (a page of the inventory) */
   const iv = IV(), about = page === true || page === 'about', fac = page === 'factors', here = about ? 'About this inventory' : fac ? 'Emission factors' : '';
+  const sec = !page && IV_SECTORS.find(x => location.hash === '#/inventory/2026/' + x[0]); /* 17 December 2026: on a section page the button is "Add section data" and opens the overlay. Emission factors and About this inventory have no button: they are not places to add data. On Overview "Add data" opens the same overlay with one step before it: which section */
   return `<div class="ivcrumb"><span class="bc">${revOn() ? '' : `<button onclick="go('#/inventory')">Your inventories</button>   /   `}${here ? `<button onclick="go('#/inventory/2026')">Emissions Inventory 2026</button>   /   ${here}` : 'Emissions Inventory 2026'}</span>
-    <span class="ivtools"><button class="add" onclick="event.stopPropagation(); ivMenu()" aria-expanded="${iv.menu}">Add data <svg width="12" height="12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="#111" stroke-width="1.4"/></svg></button>
+    <span class="ivtools">${sec ? `<button class="add" id="ivsec-add" onclick="ivSecOpen('${sec[0]}')">${IV_PLUS}Add section data</button>` : page ? '' : `<button class="add" id="ivdata-add" onclick="ivDataOpen()">${IV_PLUS}Add data</button>`}
       <button class="${fac ? 'cur' : ''}" onclick="go('#/inventory/2026/factors')" ${fac ? 'aria-current="page"' : ''}>Emission factors</button>
       <button class="${about ? 'cur' : ''}" onclick="go('#/inventory/2026/about')" ${about ? 'aria-current="page"' : ''}>About this inventory</button>
       <button onclick="ivDownload()">Download</button></span>
-    ${iv.menu ? `<div class="ivmenu" role="menu" style="right:${403 - 67 - 16}px;" onclick="event.stopPropagation()">
-      <div class="it" role="menuitem" data-help="${IV_NOT}"><b>Upload eCRF file</b><span>Fill this inventory from an eCRF file. Every value is checked before anything is saved.</span></div>
-      <div class="it" role="menuitem" data-help="${IV_NOT}"><b>Inventory Generator</b><span>Estimates from national and published datasets for the parts where you have no data of your own.</span></div>
-      <div class="it" role="menuitem" data-help="${IV_NOT}"><b>Google EIE transport data</b><span>On-road, rail and waterborne activity data for Riverton from Google’s Environmental Insights Explorer, for the years Google covers.</span></div>
-    </div>` : ''}</div>`;
+    </div>`; /* 17 December 2026 (Michael): the old dropdown is gone. On Overview "Add data" opens the overlay, which first asks which section */
 }
 function ivMenu(v) { const iv = IV(); iv.menu = v === undefined ? !iv.menu : v; render(); }
 document.addEventListener('click', () => { if (typeof ST !== 'undefined' && ST && ST.iv && ST.iv.menu) ivMenu(false); });
@@ -7376,14 +7693,15 @@ views['#/inventory'] = () => {
   return frame({ top: topBar('Inventory', '#/inventory'), tabs: ivBar('home', 'down'), body: `
   ${ivDlBar()}<div class="ivhome">
     <div class="ivhome-h"><h1>Riverton, Meridia</h1><p class="sub">Your city’s emission inventories live here.</p></div>
+    <!-- 17 December 2026 (Michael): the list of inventories comes first, the page's main function. The city's figures follow. -->
+    <div class="grp"><div class="hd"><div><b>Your inventories</b><h2>${head}</h2><span>Edit and view your inventories here. Report imports the inventories that are Ready to Report.</span></div>
+      <button class="btn2s" id="ivnew-btn" onclick="ivCreateOpen()">+ New inventory</button></div><div class="ivlist">${rows}</div></div>
     <div class="ivhome-st">${stHead('Riverton in 2026', `Riverton emitted ${fmt(kfTot)} tonnes CO₂e in 2026.`)}</div>
     <div class="row1${cityHas('map') ? '' : ' nomap'}">${cityHas('map') ? `<div class="map hasmap">${SCENARIO_CITY[S.scenario] === 'sonrisa' ? IV_MAP_S : IV_MAP}<span class="cap">Map of Riverton — municipal boundary</span></div>` : ''}
       <div class="kfc"><h3>Key figures (2026)</h3>
         <div class="kfg"><div><span>Total GHG emissions</span><b>${fmt(kfTot)}<i>tCO₂e</i></b></div><div><span>GHG emissions per capita</span><b>${fmt1(MR(kfTot / IV_FICTION.pop))}<i>tCO₂e</i></b></div>
           <div><span>Total energy consumption</span><b>${IV_FICTION.energy}<i>TJ</i></b></div><div><span>Energy per capita</span><b>${IV_FICTION.energyPp}<i>GJ</i></b></div></div>
         <span class="src">From Emissions Inventory 2026 (Ready to Report)</span></div></div>
-    <div class="grp"><div class="hd"><div><b>Your inventories</b><h2>${head}</h2><span>Edit and view insights here. Report imports the inventories that are Ready to Report.</span></div>
-      <button class="btn2s" id="ivnew-btn" onclick="ivCreateOpen()">+ New inventory</button></div><div class="ivlist">${rows}</div></div>
   </div>
   <div class="footgap" style="min-height:0;"></div>${ivBar('home', 'up')}${ivRevOn() && iv.dialog ? ivDialog() : ''}`, foot: footer(true) });
 };
@@ -7416,6 +7734,7 @@ function ivRowHtml(a, o = {}) {
 }
 /* the note under the factor in the full data point: where the factor comes from, and where it is changed */
 function ivFactorNote(a) {
+  if (ivFac(a.fid).app === 'vkt') return `${a.fn}. It came with the distance from Google.`; /* 17 December 2026: the CURB factors are not on the Emission factors page */
   return ivFac(a.fid).app === 'gwp' ? `${a.fn}. Change it under <button class="fl" onclick="go('#/inventory/2026/about')">About this inventory</button>`
     : `${a.fn}. Change it under <button class="fl" onclick="ivGoFactor('${a.fid}')">Emission factors</button>`;
 }
@@ -7444,15 +7763,13 @@ function ivEditHtml(a) {
   return `<div class="ivedit full" onclick="event.stopPropagation()">
     <div class="ivegrid">${tra ? `<span class="c">${opt(a.veh ? esc(a.veh) : '—', 'Vehicle')}</span><span class="c">${opt(esc(a.act), 'Fuel')}</span>` : `<span class="c">${opt(esc(a.act), 'Activity')}</span><span class="c">${opt(a.type, 'Type')}</span>`}<span class="c amt">${amount}</span>
       <span class="c g rt fx">${a.ft}</span><span class="c rt em fx emc"><button class="pen ${iv.pop ? 'on' : ''}" aria-label="Change the emission" aria-expanded="${!!iv.pop}" onclick="ivPop()">${IV_PEN}</button><span id="ivem">${em === null ? '—' : fmt(em)}</span>${iv.pop ? ivPopHtml(a) : ''}</span>${source}${chev}</div>
-    <div class="ivegrid und"><span></span><span></span><span class="rt" id="ivw1">${w.amt ? 'Was ' + w.amt : ''}</span><span class="rt">${ivFactorNote(a)}</span>
-      <span class="rt" id="ivw2">${w.em ? 'was ' + w.em : ''}</span><span id="ivw3">${w.src ? 'Was: ' + esc(w.src) : ''}</span></div>
-    <div class="ivegrid und ent"><span class="rt" id="ivent">${ivEntered(f.entry)}</span></div>
     <div class="warn" id="ivwarn" role="status" ${warn ? '' : 'hidden'}>${warn}</div>
     <div class="fd"><label for="ivdesc">Description</label><input id="ivdesc" class="in" value="${esc(f.desc)}" oninput="ivForm('desc', this.value)"></div>
+    <div class="fnote">Factor: ${ivFactorNote(a)}</div>
     ${iv.restore ? `<div class="prov">${ivRestoreText(a)}</div>` : a.edited && a.prev && ivChangedIds().includes(a.id) ? `<div class="prov">${ivProv(a, a.edited.wasAmt, a.edited.wasEm, a.edited.kind, true)}</div>` : ''}
-    <div class="res"><div class="l"><label>Result</label><b id="ivres">${em === null ? '—' : fmt(em) + ' tCO₂e'}</b><span id="ivwas">${w.em ? 'was ' + w.em : ''}</span></div>
-      <div class="acts"><span class="del" data-help="${IV_NOT}">Delete activity</span>${btns}</div></div>
-  </div>`;
+    <div class="wl"><span class="was" id="ivwasl">${iv.restore ? '' : ivWasLine(a)}</span><span class="acts"><span class="del" data-help="${IV_NOT}">Delete activity</span>${btns}</span></div>
+  </div>`; /* 17 December 2026 (Michael): the full data point ends in the edit strip of the final design (472:69681), as the quick edit does. One "Was" line at the left,
+     where there were three under the cells and a fourth beside "Result". The emission stands in its cell only. The factor's note is one line under Description. */
 }
 function ivSavedHtml(a) {
   const s = IV().saved, sub = ivSubInfo(a.sub).s;
@@ -7499,17 +7816,19 @@ function ivSubNote(k, sub, acts) {
   const list = IV_FICTION.vehicles[sub] || [], used = new Set(acts.map(a => a.veh)), miss = list.filter(v => !used.has(v));
   return (miss.length ? `No data for ${ivList(miss)}. Add an activity to include ${miss.length === 1 ? 'it' : 'them'}. ` : '') + (IV_FICTION.traGrid[sub] ? `Grid-supplied: ${IV_FICTION.traGrid[sub]}. ` : '') + 'Outside boundary: not estimated (NE, optional).';
 }
+const IV_PLUS = '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 2v10M2 7h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
 function ivSectorPage(id, name, k) {
   const iv = IV(), tra = k === 'tra';
   return ivPage(id, `<main class="ivmain">${ivCrumbTools()}${ivSectorTitle(name, k)}
   <div class="ivsubs">${ivSubsOf(k).map(([sub, title, , kinds]) => {
     const acts = ivSubActs(sub);
     return ivFold(sub, title, ivSubLine(k, sub, kinds, acts), `${fmt(ivSubTot(sub))} tCO₂e`, () => `
+      <div class="ivhint">Click an amount to change it, or open the row for the full data point</div>
       <div class="ivhead ivtab">${tra ? '<span>VEHICLE</span><span>FUEL</span>' : '<span>ACTIVITY</span><span>TYPE</span>'}<span class="rt">AMOUNT</span><span class="rt">FACTOR (tCO₂e)</span><span class="rt">EMISSIONS (tCO₂e)</span><span>SOURCE</span></div>
       ${acts.map((a, i) => { const first = !tra || i === 0 || acts[i - 1].veh !== a.veh;
         return iv.edit === a.id ? ivEditHtml(a) : ivRowHtml(a, { first, group: tra && first && i > 0 }) + (iv.saved && iv.saved.id === a.id ? ivSavedHtml(a) : ''); }).join('')}
       ${iv.add && iv.add.sub === sub ? ivAddHtml(sub) : ''}${ivSubtotalHtml(sub, title)}
-      <div class="ivadd">${iv.add && iv.add.sub === sub ? '<span class="off">+ Add activity</span>' : `<button onclick="ivAddOpen('${sub}')">+ Add activity</button>`}</div><div class="ivnote">${ivSubNote(k, sub, acts)}</div>`);
+      <div class="ivadd">${iv.add && iv.add.sub === sub ? `<span class="off">${IV_PLUS}Add activity</span>` : `<button onclick="ivAddOpen('${sub}')">${IV_PLUS}Add activity</button>`}</div><div class="ivnote">${ivSubNote(k, sub, acts)}</div>`);
   }).join('')}</div></main>`);
 }
 views['#/inventory/2026/stationary'] = () => ivSectorPage('stationary', 'Stationary energy', 'sta');
@@ -8920,6 +9239,7 @@ IV_FICTION.factors.forEach(f => { const g = IV_FICTION.gas[f[0]]; if (!g || Math
    so ST.iv, which is built from IV_FICTION, is the city's own. The national set keeps the key "meridia" (the key means "the national set"); its words are the city's.
    Puerto Sonrisa: every sub-sector total equals CITIES.sonrisa.rows (the content pack's section 3), so Report, Monitor and Inventory agree: 17.320.000 tCO₂e.
    Fiction written by the build track, not approved by Michael. No real city's figures. */
+IV_FICTION.sets.curb = { name: 'CURB default factors', row: 'CURB default', note: 'CURB default factor for the vehicle type', opt: 'CURB default', meta: 'CURB', setLine: 'CURB default factors', long: 'CURB default factors', src: 'CURB, default factors by vehicle type', by: 'CURB' };
 const IV_CITY_KEYS = ['acts', 'subs', 'staNote', 'other', 'firstReady', 'pop', 'energy', 'energyPp', 'gridGen', 'about', 'factors', 'sets', 'gas'];
 const IV_CITY = { riverton: {} }; IV_CITY_KEYS.forEach(k => { IV_CITY.riverton[k] = IV_FICTION[k]; });
 IV_FICTION.sets.meridia.by = 'Meridia Energy Agency, 2026';
@@ -8983,7 +9303,7 @@ IV_CITY.sonrisa = (() => {
       ['gso-m', 'Motor gasoline', 'mobile', 69.3, 'TJ', 'ipcc'], ['dsl-m', 'Diesel oil', 'mobile', 74.1, 'TJ', 'ipcc'], ['jet-m', 'Jet kerosene', 'mobile', 71.5, 'TJ', 'ipcc'],
       ['el', 'Electricity', 'grid', GRID, 'MWh', 'meridia'], ['ch4', 'Gas distribution leakage', 'gwp', 28, 't CH₄', 'ar5']],
     sets: {
-      ipcc: IV_FICTION.sets.ipcc, ar5: IV_FICTION.sets.ar5,
+      ipcc: IV_FICTION.sets.ipcc, ar5: IV_FICTION.sets.ar5, curb: IV_FICTION.sets.curb,
       meridia: { name: 'Valdorada national factors', row: 'Valdorada national', note: 'Valdorada national factor 2026', opt: ANE + ', national factors 2026', meta: 'Valdorada · 2026', setLine: 'Valdorada national factors · 2026', region: 'Valdorada',
         long: ANE + ', national factors 2026', src: ANE + ', national factors 2026', by: ANE + ', 2026',
         values: { 'gas-s': 55.8, 'lpg-s': 62.7, 'dsl-s': 73.6, 'gso-m': 68.6, 'dsl-m': 73.6, el: GRID } },
