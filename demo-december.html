@@ -3473,6 +3473,19 @@ body.v4 .ivtools > button:focus-visible{outline:2px solid #006DFF; outline-offse
 @media (max-width:760px){ body.v4 .ivtools{gap:12px 20px;} }
 /* Michael, 17 December 2026: the button for adding data stands at the right end of the row, after the links */
 body.v4 .ivtools > button.add{order:9;}
+
+/* a text answer: long words break, and the field shows all of its text (its height is set by qxGrow) */
+body.v4 textarea.dq-in, body.v4 .qx-f textarea{overflow-wrap:anywhere; overflow-y:hidden;}
+
+/* Michael, 17 December 2026: "Done" under a list of tick boxes stands at the lower right */
+body.v4 .cx-multi.open > .fbtn{align-self:flex-end; margin-left:auto; margin-top:16px;}
+
+/* 17.12: a row keeps its height when it is answered; the save buttons of a new entry stand at the right */
+body.v4 .cx-gap{min-height:57px; box-sizing:border-box;}
+body.v4 .cx-gap .qx-f .flink.sub{margin:0;}
+body.v4 .cx-save:has(#cxd-save){justify-content:flex-end;}
+body.v4 .cx-save:has(#cxd-save) > .micro, body.v4 .cx-save:has(#cxd-save) > :not(.fbtn){order:-1; margin-right:auto;}
+body.v4 .cx-save:has(#cxd-save) > #cxd-save{order:2;}
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -3869,7 +3882,7 @@ function initState() {
            pop: r ? c.prof.pop : c.prof.popWas, area: c.prof.area,
            boundary: c.prof.boundary, geo: c.prof.geo,
            contact: c.prof.contact, lang: c.prof.lang, flood: c.prof.flood },
-      state: r ? { pop: { k: 'EDITED BY YOU', note: 'Updated by you, 17 May 2027 — was ' + c.prof.popWas } } : {},
+      state: r ? { pop: { k: 'EDITED BY YOU', note: '17 May 2027 — was ' + c.prof.popWas } } : {},
       flood: false
     },
     inv: { imported: r, src: 'app', secSrc: r ? { sta: 'app', tra: 'app', was: 'app' } : {},
@@ -4054,10 +4067,15 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.1.2';
+const PROTO_VERSION = 'V4.1.3';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.1.3', d: '21 December 2026', items: [
+    'A number you type takes the number format when you leave the field: 10000 becomes 10.000.',
+    'A long text in a field is shown in full. The field grows with the text.',
+    'General alignment of the answer rows: "Done" and "Save" stand at the right, a row keeps its height when it is answered, the Saved sign of a tick box stands beside the box, and "Edited by you" is said once, followed by the date.',
+    'In Governance & Equity a section opens where it stands. The page no longer jumps.' ] },
   { v: 'V4.1.2', d: '17 December 2026', items: [
     'General alignment with the final design: sizes of links and buttons, the order of sections on a page, and how earlier values are shown when you change a number.',
     'Labels on the dark overlays can be read again. They were dark on dark.' ] },
@@ -4902,7 +4920,7 @@ function actFold(a, sel) {
     return `<span class="val ${num ? 'num' : ''}" style="font-size:14px;" contenteditable="true" spellcheck="false"
       data-k="ca:${a.id}:${f}" data-orig="${orig}">${o ? o.v : orig}</span>${o ? '<span class="pchip you">EDITED BY YOU</span>' : ''}`;
   };
-  const edMeta = (f, orig) => { const o = ov(f); return o ? `Edited by you, ${o.t} — was ${orig}` : ''; };
+  const edMeta = (f, orig) => { const o = ov(f); return o ? `${o.t} — was ${orig}` : ''; };
   /* V2.1: bounded choices carry ⌄ — years are pickers (2020–2050), free values are typed */
   const yr = (f, orig) => { const o = ov(f), cur = o ? o.v : orig;
     return `${yearSel(cur, `setActYear('${a.id}', '${f}', this.value)`, 'font-size:14px;')}${o ? '<span class="pchip you">EDITED BY YOU</span>' : ''}`; };
@@ -4914,7 +4932,7 @@ function actFold(a, sel) {
   if (a.start) fields.push(pf('Project start', yr('start', a.start), edMeta('start', a.start)));
   if (a.full) fields.push(pf('Expected full implementation',
     yr('full', a.full) + (!ov('full') && a.fullEdit ? '<span class="pchip you">EDITED BY YOU</span>' : ''),
-    edMeta('full', a.full) || (a.fullEdit ? 'Edited by you, 20 May 2027 — your plan says 2027' : '')));
+    edMeta('full', a.full) || (a.fullEdit ? '20 May 2027 — your plan says 2027' : '')));
   if (fin) fields.push(pf('Finance', `<span class="selwrap"><select class="sel" aria-label="Finance" onchange="setFin('${a.id}', this.value)">
       ${CAP_FIN.map(s => `<option ${s === fin ? 'selected' : ''}>${s}</option>`).join('')}
     </select><span class="caret">⌄</span></span>`));
@@ -5198,8 +5216,9 @@ function ovPick(i) { OV.pick = i; renderOv(); }
 function ovPub(k) { OV.pub[k] = !OV.pub[k]; renderOv(); }
 function ovSec(id) { OV.secs[id] = !OV.secs[id]; renderOv(); }
 function renderOv() {
-  document.getElementById('ovhost').innerHTML = OV
-    ? `<div class="backdrop" onmousedown="if(event.target===this)closeOv()">${ovBody()}</div>` : '';
+  NUM_QUIET = true; /* as in render(): a field that is taken off the page is not tidied */
+  try { document.getElementById('ovhost').innerHTML = OV
+    ? `<div class="backdrop" onmousedown="if(event.target===this)closeOv()">${ovBody()}</div>` : ''; } finally { NUM_QUIET = false; }
 }
 function runStages() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { OV.step = 3; renderOv(); return; }
@@ -6156,7 +6175,7 @@ document.addEventListener('focusout', e => {
       const prev = ST.prof.v[key];
       ST.prof.v[key] = txt;
       ST.prof.state[key] = { k: 'EDITED BY YOU',
-        note: 'Updated by you, ' + NOW() + (key === 'pop' ? ' — was ' + prev : '') };
+        note: NOW() + (key === 'pop' ? ' — was ' + prev : '') };
       ST.prof.touched = true;
       render();
     } else if (!txt) render();
@@ -7541,6 +7560,31 @@ function ivParse(s) { /* European input: 3.146,2 → 3146.2; a lone comma or dot
   else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
   const v = parseFloat(s); return isFinite(v) && v >= 0 ? v : null;
 }
+/* ---- General rule (Michael, 17 December 2026): a number you type takes the number format of your profile settings (Your profile, Numbers & units).
+   Type 10000 and the field shows 10.000 when you leave it, or press Enter. The decimals you typed are kept: 28.5 becomes 28,5.
+   It holds for every field that takes a number (inputmode decimal or numeric, and the numeric values that are changed in place). Years are left alone, and so is anything with letters in it ("500 MJ").
+   The prototype shows the default setting, 9.999,00. NUM_LOCALE is the one place to read the setting from when it becomes live. */
+const NUM_LOCALE = () => 'da-DK';
+var NUM_QUIET = false;
+function numTyped(str) {
+  const t = String(str).trim(); if (!t || !/^[\d.,\s]+$/.test(t) || !/\d/.test(t)) return null;
+  const n = ivParse(t); if (n === null) return null;
+  const c = t.replace(/\s/g, ''), d = c.includes(',') ? c.length - c.lastIndexOf(',') - 1 : /^\d{1,3}(\.\d{3})+$/.test(c) || !c.includes('.') ? 0 : c.length - c.lastIndexOf('.') - 1;
+  return n.toLocaleString(NUM_LOCALE(), { minimumFractionDigits: Math.min(d, 7), maximumFractionDigits: Math.min(d, 7) });
+}
+function numTidy(ev) {
+  const el = ev.target; if (NUM_QUIET || !el || !el.matches || !el.isConnected) return; /* a field that is being taken off the page has nothing to tidy */
+  if (el.matches('input[inputmode="decimal"], input[inputmode="numeric"]')) {
+    if (el.maxLength === 4 || el.classList.contains('y')) return; /* a year */
+    const f = numTyped(el.value); if (f === null || f === el.value) return;
+    el.value = f; el.dispatchEvent(new Event('input', { bubbles: true })); /* what the page remembers follows the field */
+  } else if (el.matches('[contenteditable].num')) {
+    const t = el.textContent.trim(); if (/^(19|20)\d\d$/.test(t)) return;
+    const f = numTyped(t); if (f !== null && f !== t) el.textContent = f;
+  }
+}
+/* in the capture phase, so the field's own handlers for change and blur already read the tidy number */
+document.addEventListener('change', numTidy, true); document.addEventListener('blur', numTidy, true);
 /* V3.4 fix 4/5: an activity points to a factor record (fid); its factor, factor text and factor note are read from that record, so a factor
    changed on the Emission factors page reaches every activity that uses it. A version remembers each activity's amount and factor. */
 const ivFac = id => IV().factors.find(f => f.id === id);
@@ -8714,7 +8758,7 @@ function cxTick(s, k, o) {
   else l = (l.includes(o) ? l.filter(z => z !== o) : l.concat(o)).filter(z => !clear.includes(z));
   if (l.length) { st[k] = l.join(' · '); if (s === 'a') x.stay[k] = true; } else delete st[k];
   cxKeepRender(s, k);
-  if (s !== 'd' && tid && (cxGet(s, k) || '') !== was) savedAt(() => { const b = document.getElementById(tid); return b && b.closest('.fck'); });
+  if (s !== 'd' && tid && (cxGet(s, k) || '') !== was) savedAt(() => { const b = document.getElementById(tid), l = b && b.closest('.fck'); return l && (l.querySelector('i') || l); }, 'left');
 }
 function cxSpecM(s, k, t) { const x = CX(), p = x.pick[s + k]; if (!p) return; p.t = String(t).trim(); const l = cxList(cxGet(s, k)).filter(z => !z.startsWith(p.o)); if (p.t) l.push(`${p.o}: ${p.t}`); cxPut(s, k, l.join(' · '), true); }
 function cxCtlOpen(s, k) { const x = CX(); x.ctl = x.ctl === s + k ? null : s + k; x.grp = null; render(); }
@@ -8773,7 +8817,7 @@ const CX_ROWS = [['Responsible', ['resp']], ['Objective and sector', ['obj', 'se
   ['Expected effect per year', ['red', 'sav', 'gen']], ['Finance', ['fin']], ['Energy access or poverty objectives', ['ea']], ['In the climate action plan', ['inplan']]];
 function cxCarried(fields, pdf, grouped) {
   const c = ST.cap, has = fields.filter(f => f.v != null);
-  const meta = f => { const ed = c.ed[f.k]; return `${ed || CX().a[f.k] ? '<span class="pchip you">EDITED BY YOU</span>' : pdf ? '<span class="pchip you">AI-READ</span>' : ''}${ed ? `<em>Edited by you, ${ed}</em>` : pdf && f.pg ? `<em>p. ${f.pg} of your plan</em>` : ''}${f.warn && pdf ? '<span class="warnstrip" style="margin:6px 0 0;">Check this. The baseline was read as 310/yr (2023). Confirm against page 41 of your plan.</span>' : ''}`; };
+  const meta = f => { const ed = c.ed[f.k]; return `${ed || CX().a[f.k] ? '<span class="pchip you">EDITED BY YOU</span>' : pdf ? '<span class="pchip you">AI-READ</span>' : ''}${ed ? `<em>${ed}</em>` : pdf && f.pg ? `<em>p. ${f.pg} of your plan</em>` : ''}${f.warn && pdf ? '<span class="warnstrip" style="margin:6px 0 0;">Check this. The baseline was read as 310/yr (2023). Confirm against page 41 of your plan.</span>' : ''}`; };
   if (!grouped) return `<div class="cx-grid">${has.map(f => `<div class="cx-f"><span class="l">${f.l}</span><span class="v">${cxVal(f, pdf)}${meta(f)}</span></div>`).join('')}</div>`;
   const by = {}; has.forEach(f => { by[f.k.split(':').pop()] = f; });
   return `<div class="cx-grid">${CX_ROWS.map(([l, ks, join]) => { const fs = ks.map(k => by[k]).filter(Boolean); if (!fs.length) return '';
@@ -8955,7 +8999,7 @@ function geCount(M) {
 }
 const geMeta = () => { const n = geCount(); return n.st === 'todo' ? 'Questions to you · start with three answers' : n.st === 'done' ? 'Answered' : `${n.left} question${n.left === 1 ? '' : 's'} left, ${n.reqLeft} required`; };
 const geTag = r => r === 'r' ? qxChip('Required') : r === 'c' && GE_SHOW_TO_CONFIRM ? `<span class="qx-chip dash gtc" tabindex="0" role="note" data-help="C40 lead to confirm inclusion of this data point">To confirm</span>` : qxChip('Optional', true);
-function geOpen(id, blk) { const g = GE(); g.open = g.open === id && !blk ? null : id; if (blk) g.blk = blk; CX().ctl = null; g.link = null; render(); const b = document.getElementById('geb-' + id); if (b) { b.focus({ preventScroll: true }); if (g.open) b.scrollIntoView({ block: 'nearest' }); } }
+function geOpen(id, blk) { const g = GE(); g.open = g.open === id && !blk ? null : id; if (blk) g.blk = blk; CX().ctl = null; g.link = null; const b0 = document.getElementById('geb-' + id), t0 = b0 && !blk ? b0.getBoundingClientRect().top : null; render(); const b = document.getElementById('geb-' + id); if (b) { b.focus({ preventScroll: true }); if (t0 !== null) scrollBy(0, b.getBoundingClientRect().top - t0); else if (g.open) b.scrollIntoView({ block: 'nearest' }); } }
 function geBlk(id) { const g = GE(); g.blk = g.blk === id ? '-' : id; cxKeepRender(); }
 /* ---- the evidence row: a link or a file, and what is added shows as tags (section 5) */
 const geEvList = k => cxList(GE().a[k]);
@@ -9525,7 +9569,10 @@ function qxKey(ev) {
   if (o && o.value === '' && t.value !== '') o.focus(); else { QX_ENTER = true; t.blur(); QX_ENTER = false; }
 }
 let QX_ENTER = false; /* the answer is being saved with Enter: the cursor goes on to the next question's field */
-function qxGrow(t) { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight + 2, 6 * 24 + 26) + 'px'; }
+function qxGrow(t) { if (!t.offsetParent) return; t.style.height = 'auto'; t.style.height = (t.scrollHeight + 2) + 'px'; } /* 17 December 2026 (Michael): as high as its text, with no limit, so a long answer can be read */
+/* a text field that is written again with its saved text gets the height of that text at once, not one line */
+function qxGrowAll() { document.querySelectorAll('#view textarea').forEach(t => { if (t.value) qxGrow(t); }); }
+addEventListener('resize', () => { if (typeof qxGrowAll === 'function') qxGrowAll(); });
 /* an answer is saved when the field is left or an option is picked. A valid one folds to a row, the tab and Overview follow in the same render */
 function qxCommit(id, ev) {
   const x = QX(), q = QX_Q.concat(QX_OPT).find(z => z.id === id), to = ev && ev.relatedTarget && ev.relatedTarget.id;
@@ -9782,9 +9829,10 @@ document.addEventListener('change', e => {
 /* ---- The Saved sign beside the field (Michael, 16 December 2026)
    The Confirmation badge lights up for two seconds right beside the value that was just filled in, and nowhere else. It lies on top of the page, so nothing moves.
    It goes to the right of the value (after "Change" where the value has one), or after its last line when it runs over several. Where something else stands there, it goes to the left, and where there is no room on either side, just under or over the value.
+   For a tick box it always stands just to the left of the box.
    Question blocks keep the decision of 10 and 11 December: no sign, the check mark and the fold say it. */
 var SAVED_AT = null;
-function savedAt(find) { SAVED_AT = { find, until: Date.now() + SAVE_CHIP_MS }; savedPlace(); }
+function savedAt(find, side) { SAVED_AT = { find, side, until: Date.now() + SAVE_CHIP_MS }; savedPlace(); }
 const savedRange = a => { const g = document.createRange(); g.selectNodeContents(a); return g; };
 const savedBox = a => { if (a.matches('input, textarea, select, .lbx-t')) return a.getBoundingClientRect(); const r = savedRange(a).getBoundingClientRect(); return r.width || r.height ? r : a.getBoundingClientRect(); };
 /* where the value ends: its last line, or the last thing in it (the "Change" after a saved answer) */
@@ -9808,7 +9856,8 @@ function savedPlace() {
   const spots = [[r.right + 8, mid], [e.right + 8, e.top + (e.height - h) / 2], [r.left - w - 8, mid], under, [r.left, r.bottom + 4], [under[0], r.top - h - 4]];
   const box = (a.closest('tr, .cx-gap, .qx-q, .px-box, .ac-b') || a.parentElement).getBoundingClientRect(); /* never outside the row or the box the value is in */
   const fits = ([x, y]) => x >= Math.max(8, box.left) && x + w <= Math.min(vw - 8, box.right) && savedFree(a, { left: x, right: x + w, top: y, bottom: y + h });
-  const [x, y] = spots.find(fits) || under;
+  /* a tick box (Michael, 17 December 2026): the sign stands just to the left of the box, whatever stands there */
+  const [x, y] = s.side === 'left' ? [Math.max(8, r.left - w - 8), mid] : spots.find(fits) || under;
   chip.style.left = Math.round(x + scrollX) + 'px'; chip.style.top = Math.round(y + scrollY) + 'px';
   setTimeout(() => chip.classList.add('out'), Math.max(0, left - 300)); setTimeout(() => chip.remove(), left);
 }
@@ -10522,9 +10571,11 @@ function render(){
   const y = scrollY;
   const app = route.startsWith('#/inventory') ? 'inventory' : route.startsWith('#/monitor') ? 'monitor' : null;
   if ((route === '#/monitor/recognition' && !orgHas('monitor', 'recognition')) || (route === '#/monitor/council-report' && !cityHas('summary'))) { go('#/monitor'); return; }
-  document.getElementById('view').innerHTML = app && !cityHas(app) ? notPart(app) : route.startsWith('#/cities') ? pubOut(views[route]()) : cityOut(views[route]());
+  NUM_QUIET = true; /* a field that is taken off the page while it has the cursor must not be tidied */
+  try { document.getElementById('view').innerHTML = app && !cityHas(app) ? notPart(app) : route.startsWith('#/cities') ? pubOut(views[route]()) : cityOut(views[route]()); } finally { NUM_QUIET = false; }
   if (revOn()) revStrip();
   lbxMount(); /* at once, so code that puts the cursor in a field right after the render finds the Listbox's button */
+  qxGrowAll(); /* a long text that was entered is shown in full */
   frameMount(); /* Version 4: the flags for the stylesheet and the condensing top */
   /* keep your place on in-place updates (edits, toggles); only jump to top on a page change */
   if (route !== lastRoute) scrollTo(0, 0); else scrollTo(0, y);
