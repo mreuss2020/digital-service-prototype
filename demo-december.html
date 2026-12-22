@@ -3494,6 +3494,27 @@ body.v4 .lo .half.r .k, body.v4 .lo .half.r h1, body.v4 .lo .half.r .losub{color
 body.v4 .lo .losearch{background:#292828; color:#A5A3A1;}
 body.v4 .lo .losearch svg{opacity:1;}
 body.v4 .lo .lomap{color:#F7F5F2;}
+
+/* 22.12: Report / Risk Assessment (build instruction of 22 December 2026). The page reuses the Governance & Equity parts (.gepage) */
+body.v4 .rk-top{display:flex; align-items:center; justify-content:space-between; gap:16px;} body.v4 .rk-top .rk-chg{flex:none;}
+body.v4 .rk-ro .cx-ctl .v{font:400 16px/1.5 var(--sans); color:#1B1B1B; overflow-wrap:anywhere;}
+body.v4 table.rk-t td, body.v4 table.rk-t tbody th{white-space:normal; font:400 16px/1.5 var(--sans); color:#1B1B1B;}
+@media (max-width:699px){ body.v4 table.rk-c tbody th{white-space:normal;} }
+body.v4 table.rk-t td:nth-child(2), body.v4 table.rk-t td:nth-child(3){white-space:nowrap; width:1%;} body.v4 table.rk-t td:nth-child(4){width:24%;} body.v4 table.rk-t td:nth-child(5){width:38%;}
+body.v4 table.rk-c td:nth-child(2), body.v4 table.rk-c td:nth-child(4){white-space:nowrap; width:1%;} body.v4 table.rk-c td:nth-child(3), body.v4 table.rk-c td:nth-child(5){width:32%;}
+body.v4 .rk-ans{display:inline-flex; flex-wrap:nowrap; white-space:nowrap; align-items:baseline; gap:12px; min-height:28px; font:400 16px/1.5 var(--sans); color:#1B1B1B;} body.v4 .rk-ans .flink{font:400 14px/1.45 var(--sans); margin:0;}
+body.v4 .rk-prop{display:flex; align-items:center; gap:12px 16px; flex-wrap:wrap; padding:16px 0 4px; font:400 14px/1.45 var(--sans); color:#525251;} body.v4 .rk-prop > span:nth-child(2){flex:1 1 320px; min-width:0;}
+body.v4 .rkpage .cx-multi > .flink{white-space:normal; text-align:left;}
+body.v4 .rk-q{display:flex; align-items:flex-start; justify-content:space-between; gap:16px; padding-bottom:8px;} body.v4 .rk-q .dq-t{margin:0;}
+body.v4 .rk-list{display:flex; flex-direction:column;} body.v4 .rk-f{padding:12px 0; border-bottom:1px solid #DCDAD7;}
+/* the tick box that folds fields down (Michael, 22 December): blue with a white tick. A variant used here only. The Checkbox component itself is not changed */
+body.v4 .fck.fold i{border-color:#006DFF;} body.v4 .fck.fold input:checked + i{background:#006DFF;} body.v4 .fck.fold:hover i{box-shadow:0 0 0 1px #006DFF;}   /* #006DFF: the status icon's blue in the final design and in frame R2. The build's status icon is Report's navy */
+body.v4 .rk-fold{display:grid; grid-template-columns:minmax(220px, 300px) minmax(0, 1fr); gap:12px 32px; align-items:start; padding:12px 0 4px 32px;}
+body.v4 .rk-fold .lbx.dd{width:100%;} body.v4 .rk-fold .lbx.dd .lbx-t{width:100%; min-height:28px; height:auto; padding:0 0 3px; border:0; border-bottom:1px solid #1B1B1B; border-radius:0; background:none; box-shadow:none; gap:8px;}
+body.v4 .rk-fold .lbx.dd.open .lbx-t, body.v4 .rk-fold .lbx.dd .lbx-t:focus-visible{border-bottom:2px solid #006DFF; padding-bottom:2px;}
+body.v4 .rk-end{display:flex; align-items:center; gap:16px 24px; flex-wrap:wrap; padding-top:24px;} body.v4 .rk-note{font:400 14px/1.45 var(--sans); color:#525251;}
+body.v4 .rk-ovl{display:flex; flex-direction:column;} body.v4 .rk-ovl > div{display:flex; justify-content:space-between; gap:24px; padding:12px 0; border-bottom:1px solid rgba(247,245,242,.16); font-size:15px;} body.v4 .rk-ovl .micro{flex:none;}
+@media (max-width:699px){ body.v4 .rk-q{flex-direction:column-reverse; gap:8px;} body.v4 .rk-fold{grid-template-columns:1fr; padding-left:32px;} body.v4 .rk-top{align-items:flex-start;} body.v4 .rk-ovl > div{flex-direction:column; gap:2px;} }
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -3902,6 +3923,7 @@ function initState() {
            ne: { ippu: 'No significant industrial process emissions estimated.',
                  afolu: 'To be assessed in the next inventory.' },
            open: {} },
+    risk: { imported: r, a: {}, open: undefined, all: false, adone: false },   /* Risk Assessment: brought in from the Risk app where the scenario starts with work done */
     cap: { imported: r, via: r ? 'plan' : null, sel: r ? ['A1', 'A3', 'A6'] : [],
            added: [], removed: [], stat: {}, fin: {}, open: {}, menu: null,
            v: {}, ed: {}, af: {}, adding: null, addOpen: true },
@@ -4017,9 +4039,10 @@ function secList() {
         ? INV_SOURCES[i.src || 'app'].line + (Object.keys(i.edits).length && i.src !== 'typed'
             ? ` — ${Object.keys(i.edits).length} value${Object.keys(i.edits).length === 1 ? '' : 's'} edited by you` : '')
         : 'Emissions Inventory 2026 (Ready to Report) is ready to import' },
-    { id: 'risk', nm: 'Risk Assessment', route: null, who: r ? 'Maria Keller, 14 May' : '',
-      st: r ? 'done' : 'todo', pct: r ? 1 : 0,
-      meta: r ? 'Completed by Maria Keller, 14 May' : 'Import from the Risk app or enter directly' },
+    { id: 'risk', nm: 'Risk Assessment', route: '#/sec/risk', who: RK().imported && r ? 'Maria Keller, 14 May' : '',
+      st: rkCount().st, pct: !RK().imported ? 0 : rkCount().reqLeft ? .8 : 1,
+      label: RK().imported && rkCount().reqLeft ? rkMeta() : '',
+      meta: rkMeta() },   /* built from the state: "Import from the Risk app", "6 left, 2 required", "Answered" (build instruction 22.12, section 6) */
     { id: 'cap', nm: 'Climate Action Plan', route: '#/sec/cap', who: c.imported ? 'Elena Vidal, 18 May' : '',
       st: c.imported ? (cxCount().req ? 'prog' : 'done') : 'todo', pct: c.imported ? (cxCount().req ? .8 : 1) : 0,
       label: c.imported && cxCount().req ? cxCount().req + ' required left' : '',
@@ -4075,10 +4098,13 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.1.4';
+const PROTO_VERSION = 'V4.1.5';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.1.5', d: '22 December 2026', items: [
+    'Report has a page for Risk Assessment. Most of it comes with your risk assessment from the Risk app: the hazards and their levels. Report asks only for what is left.',
+    'The step Risk Assessment says how much is left, and Review and Submit waits until its required answers are given.' ] },
   { v: 'V4.1.4', d: '21 December 2026', items: [
     'The card "For everyone" on the front page follows the final design: its picture and its texts.' ] },
   { v: 'V4.1.3', d: '21 December 2026', items: [
@@ -4356,7 +4382,7 @@ views['#/report'] = () => {
         ${d.hasData ? `<div class="fdark">
           <div class="kf"><span class="lb">Total emissions 2026</span><span class="fg"><b class="num">${fmt(invTotal())}</b><em>tCO₂e</em></span><span class="cp">${pc(invTotal())} tCO₂e per capita · ${invSrc().line}</span></div>
           <div class="kf"><span class="lb">Against the 2019 baseline</span><span class="fg"><b class="num">−${cut}%</b></span><span class="cp">1.690.000 tCO₂e in 2019 · City Profile · Emissions Inventory</span></div>
-          <div class="kf"><span class="lb">Highest probability hazard</span><span class="fg"><b class="sf">River flooding</b></span><span class="cp">Riverside districts most affected · Risk Assessment · completed by Maria Keller</span></div>
+          <div class="kf"><span class="lb">Highest probability hazard</span><span class="fg"><b class="sf">River flooding</b></span><span class="cp">Riverside districts most affected · Risk Assessment · ${rkMeta().charAt(0).toLowerCase() + rkMeta().slice(1)}</span></div>
           ${D().mon && cityHas('monitor') ? `<div class="kf kmon"><span class="h">See what your report adds up to</span>
             <span class="cp">Monitor draws the report as it stands today: emissions, actions, adaptation and recognition.</span>
             <div class="rw"><button class="fbtn act s" onclick="go('#/monitor')">Open in Monitor <span aria-hidden="true">→</span></button>
@@ -5121,11 +5147,11 @@ views['#/review'] = () => {
   const rows = r
     ? [['City Profile', 'Confirmed by you, 17 May · population updated', '#/sec/profile'],
        ['Emissions Inventory', invSrc().line + (Object.keys(ST.inv.edits).length && ST.inv.src !== 'typed' ? ' · ' + repN(Object.keys(ST.inv.edits).length, 'value') + ' edited by you' : '') + repNewerTail(), '#/sec/inventory'],
-       ['Risk Assessment', 'Completed by Maria Keller, 14 May', ''],
+       ['Risk Assessment', rkMeta(), '#/sec/risk'],
        ['Climate Action Plan', `Imported from your plan · ${ST.cap.imported ? cxActs().length : 10} actions`, '#/sec/cap'],
        ['Progress & Outcomes', ST.cap.imported ? `Answered for ${pxSay()}` : 'Answered for every target, goal and action', '#/sec/progress'],
        ['Governance & Equity', orgHas('section', 'ge') ? geMeta() : '', '#/sec/ge']].filter(x => x[0] !== 'Governance & Equity' || orgHas('section', 'ge')).map(([nm, meta, route]) => ({
-         nm, meta, route, st: nm === 'Governance & Equity' ? ({ done: '✓ Complete', prog: 'In progress', todo: 'Not started' })[geCount().st] : '✓ Complete' }))
+         nm, meta, route, st: nm === 'Governance & Equity' ? ({ done: '✓ Complete', prog: 'In progress', todo: 'Not started' })[geCount().st] : nm === 'Risk Assessment' ? ({ done: '✓ Complete', prog: 'In progress', todo: 'Not started' })[rkCount().st] : '✓ Complete' }))
     : secList().map(s => ({ nm: s.nm, meta: s.meta + (s.id === 'inv' ? repNewerTail() : ''), route: s.route,
         st: s.st === 'done' ? '✓ Complete' : s.st === 'prog' ? 'In progress' : 'Not started' }));
   const list = rows.map(x => `
@@ -5168,8 +5194,8 @@ views['#/review'] = () => {
         <span class="kicker" style="font-size:11px; color:var(--grey);">Report sections — ${doneCount() + ' of ' + secList().length /* V3.2 fix 3: from Report's state, as Overview */} complete</span>
         ${list}
         <div style="display:flex; align-items:center; gap:18px; margin-top:12px;">
-          <button class="btn cta" ${orgHas('section', 'ge') && geCount().st !== 'done' ? 'disabled title="Governance &amp; Equity has required answers left"' : ''} onclick="openOv('submit')">Submit to GCoM</button>
-          <span class="micro" style="font-size:13px;">${orgHas('section', 'ge') && geCount().st !== 'done' ? `Governance &amp; Equity has ${geCount().st === 'todo' ? 'not been started' : geCount().reqLeft + ' required answer' + (geCount().reqLeft === 1 ? '' : 's') + ' left'}. It must be complete before you can submit. ` : ''}Draft → In review → Approved by GCoM · only a City Manager can submit — you are signed in as one</span>
+          <button class="btn cta" ${rkCount().st !== 'done' ? 'disabled title="Risk Assessment has required answers left"' : orgHas('section', 'ge') && geCount().st !== 'done' ? 'disabled title="Governance &amp; Equity has required answers left"' : ''} onclick="openOv('submit')">Submit to GCoM</button>
+          <span class="micro" style="font-size:13px;">${rkCount().st !== 'done' ? `Risk Assessment has ${rkCount().st === 'todo' ? 'not been brought in' : rkCount().reqLeft + ' required answer' + (rkCount().reqLeft === 1 ? '' : 's') + ' left'}. It must be complete before you can submit. ` : ''}${orgHas('section', 'ge') && geCount().st !== 'done' ? `Governance &amp; Equity has ${geCount().st === 'todo' ? 'not been started' : geCount().reqLeft + ' required answer' + (geCount().reqLeft === 1 ? '' : 's') + ' left'}. It must be complete before you can submit. ` : ''}Draft → In review → Approved by GCoM · only a City Manager can submit — you are signed in as one</span>
         </div>
       </div>
       <div style="display:flex; flex-direction:column; gap:16px;">
@@ -5315,6 +5341,7 @@ function ovBody() {
   if (OV.kind === 'ivcreate') return ivCreateOv();
   if (OV.kind === 'ivsec') return ivSecOv();
   if (OV.kind === 'cap') return capOv();
+  if (OV.kind === 'risk') return rkOv();
   if (OV.kind === 'qxfile') return `
     <div class="modal narrow" style="position:relative;"><button class="bxink" aria-label="Close" onclick="closeOv()">✕</button><div class="mbody" style="gap:16px;">
       <h2 style="padding-right:28px;">Add a file</h2>
@@ -8728,6 +8755,7 @@ const cxOwn = () => [`Mitigation: −${CITY().mon.t2035.pct}% by ${CITY().mon.t2
 function cxT(k) {
   const s = k.split(':').pop(), one = o => ({ t: 'one', o }), many = o => ({ t: 'many', o }), num = u => ({ t: 'num', u });
   if (GE_T[s]) return GE_T[s];
+  if (RK_T[s]) return RK_T[s];   /* 'k' = Risk Assessment */
   return ({ ambition: one(CX_OPTS.ambition), sbt: one(CX_OPTS.sbt), vuln: many(CX_OPTS.vuln), funding: many(SH.funding), authors: many(SH.authors), framework: one(SH.framework), credits: num('%'), sources: one(SH.sources),
     obj: one(SH.obj), sectors: many(SH.sectors), link: many(cxOwn()), hazard: many(SH.hazard), cob: { t: 'grp', g: SH.cob }, from: { t: 'year' }, to: { t: 'year' }, red: num('tCO₂e per year'), sav: Object.assign(num('MWh per year'), { none: 1 }),
     gen: Object.assign(num('MWh per year'), { none: 1 }), fin: one(CX_FIN), ea: one(CX_OPTS.ea), inplan: one(SH.inplan),
@@ -8737,7 +8765,7 @@ function cxT(k) {
 const cxSpecRe = /please (specify|explain)/i, CX_NOTALL = 'Not all emissions sources included in jurisdiction inventory are covered by target, please specify exclusions', CX_BASIC = 'All BASIC (GPC) emissions sources which are included in the jurisdiction inventory';
 const CX_SECT = ['Stationary energy', 'Transportation', 'Waste', 'IPPU', 'AFOLU'];
 /* two stores: 'a' = the answers of the page (CX().a), 'd' = the card being added or changed (CX().draft.v) */
-const cxStore = s => s === 'd' ? (CX().draft || { v: {} }).v : s === 'g' ? GE().a : CX().a;   /* 'g' = Governance & Equity */
+const cxStore = s => s === 'd' ? (CX().draft || { v: {} }).v : s === 'g' ? GE().a : s === 'k' ? RK().a : CX().a;   /* 'g' = Governance & Equity */
 const cxGet = (s, k) => cxStore(s)[k] || '';
 function cxPut(s, k, v, keep) {
   const x = CX(); v = String(v == null ? '' : v).trim();
@@ -9012,9 +9040,10 @@ const geTag = r => r === 'r' ? qxChip('Required') : r === 'c' && GE_SHOW_TO_CONF
 function geOpen(id, blk) { const g = GE(); g.open = g.open === id && !blk ? null : id; if (blk) g.blk = blk; CX().ctl = null; g.link = null; const b0 = document.getElementById('geb-' + id), t0 = b0 && !blk ? b0.getBoundingClientRect().top : null; render(); const b = document.getElementById('geb-' + id); if (b) { b.focus({ preventScroll: true }); if (t0 !== null) scrollBy(0, b.getBoundingClientRect().top - t0); else if (g.open) b.scrollIntoView({ block: 'nearest' }); } }
 function geBlk(id) { const g = GE(); g.blk = g.blk === id ? '-' : id; cxKeepRender(); }
 /* ---- the evidence row: a link or a file, and what is added shows as tags (section 5) */
-const geEvList = k => cxList(GE().a[k]);
-function geEvAdd(k, v) { v = String(v).trim(); if (!v) return; GE().a[k] = geEvList(k).concat(v).join(' · '); GE().link = null; render(); savedAt(() => { const b = document.getElementById('gea-' + k), ev = b && b.closest('.ge-ev'), t = ev && ev.querySelectorAll('.dq-tag'); return ev && (ev.closest('td') ? t[t.length - 1] : ev); }); }
-function geEvRm(k, i) { const l = geEvList(k); l.splice(i, 1); if (l.length) GE().a[k] = l.join(' · '); else { delete GE().a[k]; delete GE().a[k + ':pg']; } render(); }
+const geEvA = k => /^rk/.test(k) ? RK().a : GE().a;   /* the evidence row is also used on Risk Assessment */
+const geEvList = k => cxList(geEvA(k)[k]);
+function geEvAdd(k, v) { v = String(v).trim(); if (!v) return; geEvA(k)[k] = geEvList(k).concat(v).join(' · '); GE().link = null; render(); savedAt(() => { const b = document.getElementById('gea-' + k), ev = b && b.closest('.ge-ev'), t = ev && ev.querySelectorAll('.dq-tag'); return ev && (ev.closest('td') ? t[t.length - 1] : ev); }); }
+function geEvRm(k, i) { const l = geEvList(k); l.splice(i, 1); if (l.length) geEvA(k)[k] = l.join(' · '); else { delete geEvA(k)[k]; delete geEvA(k)[k + ':pg']; } render(); }
 function geLink(k, v) { v = String(v).trim(); if (!v) { GE().link = null; return render(); } if (!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+([\/?#]\S*)?$/i.test(v)) { GE().link = { k, bad: v }; render(); const el = document.getElementById('gel-' + k); if (el) el.focus(); return; } geEvAdd(k, v); }
 function geFile(k) { openOv('qxfile'); OV.ge = k; const d = document.getElementById('qx-drop'); if (d) d.focus(); }
 function geEv(it, ro, cell) {
@@ -9134,6 +9163,170 @@ views['#/sec/ge'] = () => {
   </div>
   ${botNav('ge')}`, foot: footer(true) });
 };
+/* ================================================================== [Report] Risk Assessment (build instruction of 22 December 2026)
+   Route #/sec/risk. Most of the tab comes with the city's risk assessment from the Risk app (the hazards and their levels are Monitor's record,
+   CITY().mon.hazards). Report asks for what is left. The Risk app itself is not designed yet: what is carried is what a basic app would hold at the least.
+   The sheet's wording and options are from "Data Point Master", section "2. CRVA". Sketch: Figma section 528:20737 (R1, R2, S1). */
+const RK_O = {
+  author: ['Local government', 'Consultant', 'International organization', 'Community group', 'Regional / state / provincial government', 'National / central government', 'Other'],
+  considered: ['Assessment considers vulnerable populations', 'Assessment considers the just transition', 'Assessment considers water security', 'Assessment considers nature', 'Assessment considers culture and heritage', 'Assessment considers transition risks', 'Assessment includes a high-emissions scenario (i.e., RCP 8.5, SSP5-8.5)', 'Assessment includes consultation with partners', 'Assessment includes sectors and/or urban systems', 'Assessment considers access to mobility and transport services or infrastructure', 'Assessment includes adaptive capacity', 'Identified hazards have been incorporated into the jurisdiction’s overall risk management framework', 'A process has been established for prioritizing identified hazards', 'None of the above', 'Other, please specify'],
+  factors: ['Access to basic services', 'Access to education', 'Access to healthcare', 'Access to mobility and transport services (e.g. walk paths, cycle infrastructure, roads, public transport)', 'Access to quality / relevant data', 'Budgetary capacity', 'Community engagement', 'Connectivity', 'Cost of living', 'Degradation, loss, and quality and quantity of green space and ecosystems', 'Economic diversity', 'Economic health', 'Environmental conditions', 'Environmental regularization of land', 'Geography', 'Legal/Institutional constraints', 'Housing', 'Inequality', 'Informal activities', 'Infrastructure capacity', 'Infrastructure conditions / maintenance', 'Land use planning', 'Migration', 'Political engagement / transparency', 'Political stability', 'Poverty', 'Public health', 'Rapid urbanization', 'Resource availability', 'Safety and security', 'Technical capacity', 'Underemployment', 'Unemployment', 'Water security', 'Other, please specify', 'Do not know'],
+  degree: ['Significantly challenges', 'Moderately challenges', 'Somewhat challenges', 'Significantly supports', 'Moderately supports', 'Somewhat supports'],
+  cimp: ['Evidence indicates increase in magnitude of impact of hazard', 'Evidence indicates no change in magnitude of impact of hazard', 'Evidence indicates decrease in magnitude of impact of hazard'],
+  cint: ['Evidence indicates increase in hazard intensity', 'Evidence indicates no change in hazard intensity', 'Evidence indicates decrease in hazard intensity'] };
+/* the hazard list where a hazard is chosen: the sheet's 14 options of RVA-202, then four ADDED BY US (the sheet has no heat, drought, water stress or wildfire. Michael, 22 December 2026. Feedback B16 to C40), then "Other" */
+const RK_HAZARDS_SHEET = ['River flooding', 'Coastal flooding (incl. sea level rise)', 'Other coastal events', 'Oceanic events', 'Hurricanes, cyclones, and/or typhoons', 'Extreme wind', 'Storm', 'Heavy precipitation', 'Mass movement', 'Biodiversity loss', 'Loss of green space/green cover', 'Soil degradation/erosion', 'Other forms of climate-induced landscape shift/degradation', 'Infectious disease'];
+const RK_HAZARDS_ADDED = ['Extreme heat', 'Drought', 'Water stress', 'Wildfire'];   /* added by us, not in the sheet */
+const RK_HAZARDS = RK_HAZARDS_SHEET.concat(RK_HAZARDS_ADDED, ['Other, please specify']);
+const RK_LEVELS = ['Low', 'Medium Low', 'Medium', 'Medium High', 'High'];           /* the sheet's words (Monitor writes them with a hyphen) */
+const RK_T = { author: { t: 'one', o: RK_O.author }, considered: { t: 'many', o: RK_O.considered, clear: ['None of the above'] }, deg: { t: 'one', o: RK_O.degree }, cimp: { t: 'one', o: RK_O.cimp }, cint: { t: 'one', o: RK_O.cint } };
+const RK = () => ST.risk || (ST.risk = { imported: DAY2(), a: {}, open: undefined, all: false, adone: false });
+const rkC40 = () => ORG() === ORGS.c40;
+const rkLow = s => s.charAt(0).toLowerCase() + s.slice(1);
+/* the assessment as the Risk app holds it: the city's own record, with the hazards and levels from Monitor's record */
+function rkData() { const c = CITY(), R = c.risk || { name: c.say.name + ' Climate Risk and Vulnerability Assessment', year: 2025, boundary: 'Same - covers entire jurisdiction and nothing else', hz: [] };
+  return Object.assign({}, R, { hz: c.mon.hazards.map((h, i) => Object.assign({ nm: h.nm, p: RK_LEVELS[h.p], m: RK_LEVELS[h.m] }, R.hz[i] || {})) }); }
+const rkSame = R => /^Same/.test(R.boundary);
+/* intensity, frequency and timeframe in one cell, written out */
+function rkChange(h) { if (!h.chg) return 'Not given';
+  const [i, f, t] = h.chg, w = (v, up, down) => v === 'Increasing' ? up : v === 'Decreasing' ? down : null, a = w(i, 'more intense', 'less intense'), b = w(f, 'more frequent', 'less frequent');
+  const s = a && b ? `${a} and ${b}` : b && i === 'None' ? `${b}, no change in intensity` : a && f === 'None' ? `${a}, no change in frequency` : a || b || 'No change expected';
+  const m = /\((.+)\)/.exec(t), when = m ? m[1].replace(/(\d+)-(\d+)/, '$1 to $2').replace('within', 'in') : '';
+  return s.charAt(0).toUpperCase() + s.slice(1) + (when ? ` · ${when}` : ''); }
+/* every answer the city gives on this tab. r = 'r' required, 'o' optional, 'c' C40 lead to confirm */
+function rkModel() {
+  const R = rkData(), c40 = rkC40(), a = RK().a, I = (k, l, r, kind) => ({ k, l, r, kind: kind || 'row' });
+  const about = [I('rkdoc', 'The assessment, as a file or a link', 'r', 'ev')].concat(c40 ? [I('considered', 'Factors considered', 'r')] : [I('author', 'Primary author of the assessment', 'r')], rkSame(R) ? [] : [I('bexp', 'What the boundary adds or leaves out', 'c', 'txt')]);
+  const hz = R.hz.map((h, i) => I(`hz:${i}:imp`, `Impacts of ${rkLow(h.nm)}`, c40 ? 'c' : 'o', 'txt'));
+  const ticked = cxList(a.af).filter(o => o !== 'Do not know').map(o => RK_O.factors.indexOf(o)).filter(i => i >= 0);
+  const adapt = [I('af', 'Factors that affect the ability to adapt', c40 ? 'r' : 'o', 'af')].concat(...ticked.map(i => [I(`fa:${i}:deg`, 'How it affects your ability to adapt', c40 ? 'c' : 'o'), I(`fa:${i}:how`, 'Add a short description', c40 ? 'c' : 'o', 'txt')]));
+  const chg = c40 ? [].concat(...R.hz.map((h, i) => [I(`ch:${i}:cimp`, 'Impact', 'r'), I(`ch:${i}:impm`, 'Measured by', 'r', 'txt'), I(`ch:${i}:cint`, 'Intensity', 'r'), I(`ch:${i}:intm`, 'Measured by', 'r', 'txt')])) : [];
+  return { R, c40, ticked, cards: [{ id: 'about', nm: 'About the assessment', items: about }, { id: 'hz', nm: 'Hazards', items: hz }, { id: 'adapt', nm: 'Ability to adapt', items: adapt }].concat(c40 ? [{ id: 'chg', nm: 'What has changed since last year', items: chg }] : []) };
+}
+const rkDone = it => !!RK().a[it.k];
+function rkCount(M) {
+  M = M || rkModel(); const t = {}, k = RK(); let all = 0, req = 0, left = 0, reqLeft = 0;
+  M.cards.forEach(C => { const c = { all: C.items.length, req: C.items.filter(i => i.r === 'r').length, left: C.items.filter(i => !rkDone(i)).length, reqLeft: C.items.filter(i => i.r === 'r' && !rkDone(i)).length };
+    c.st = C.id === 'about' || C.id === 'hz' ? (c.reqLeft ? 'part' : 'done') : C.id === 'adapt' ? (k.adone && !c.reqLeft ? 'done' : M.ticked.length || k.a.af ? 'part' : 'none') : c.left === c.all ? 'none' : c.reqLeft ? 'part' : 'done';
+    t[C.id] = c; all += c.all; req += c.req; left += c.left; reqLeft += c.reqLeft; });
+  const carried = 1 + 2 + 1 + 7 * M.R.hz.length;   /* there is an assessment + year, boundary + the hazards + 7 for each hazard */
+  return { t, all, req, left, reqLeft, carried, st: !k.imported ? 'todo' : reqLeft ? 'prog' : 'done' };
+}
+/* what the step and Review & Submit say, built from the state */
+const rkMeta = () => { if (!RK().imported) return 'Import from the Risk app'; const n = rkCount(); return n.reqLeft ? `${n.left} left, ${n.reqLeft} required` : 'Answered'; };
+function rkOpen(id) { const k = RK(); k.open = k.open === id ? null : id; CX().ctl = null; GE().link = null; const b0 = document.getElementById('rkb-' + id), t0 = b0 ? b0.getBoundingClientRect().top : null; render(); const b = document.getElementById('rkb-' + id); if (b) { b.focus({ preventScroll: true }); if (t0 !== null) scrollBy(0, b.getBoundingClientRect().top - t0); } }
+/* an answer that takes no Saved sign (the tick box that folds down, section 4) */
+function rkSet(k, v) { v = String(v == null ? '' : v).trim(); if (v) RK().a[k] = v; else delete RK().a[k]; cxKeepRender(); }
+function rkTick(o) { const a = RK().a; let l = cxList(a.af); l = o === 'Do not know' ? (l.includes(o) ? [] : [o]) : (l.includes(o) ? l.filter(z => z !== o) : l.concat(o)).filter(z => z !== 'Do not know');
+  l = RK_O.factors.filter(z => l.includes(z)); if (l.length) a.af = l.join(' · '); else delete a.af; cxKeepRender(); }   /* what was written under a factor is kept when it is unticked */
+function rkAdaptDone() { const k = RK(); k.adone = true; k.open = null; render(); const b = document.getElementById('rkb-adapt'); if (b) b.focus({ preventScroll: true }); }
+const rkTxt = (it, ro, ph) => `<textarea class="dq-in line" id="cxg-k-${it.k}" rows="1" aria-label="${esc(it.l)}" placeholder="${ph}"${ro ? ' disabled' : ''} oninput="qxGrow(this)" onkeydown="if (event.key === 'Enter' &amp;&amp; !event.shiftKey) { event.preventDefault(); this.blur(); }" onchange="cxPut('k', '${it.k}', this.value)">${esc(RK().a[it.k] || '')}</textarea>`;
+const rkRead = (l, v) => `<div class="cx-gap ge rk-ro"><span class="l">${l}</span><span class="cx-ctl"><span class="v">${esc(String(v))}</span></span><span></span><span></span></div>`;
+const rkRisk = () => `<button class="flink ul rk-chg" data-help="${NOT_IN_PROTO}" onclick="this.focus()">Change in Risk</button>`;
+/* ---- About the assessment */
+function rkAbout(M, ro) {
+  const a = RK().a, left = M.cards[0].items.filter(i => !rkDone(i)).length;
+  const row = it => it.kind === 'ev' ? `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl">${geEv(it, ro)}</span><span></span>${geTag(it.r)}</div>`
+    : it.kind === 'txt' ? `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl wide">${rkTxt(it, ro, 'Explain the additions or exclusions')}</span><span></span>${geTag(it.r)}</div>`
+    : cxRow({ k: it.k, l: it.l }, false, { s: 'k', tag: geTag(it.r), plain: true });
+  return `<div class="rk-top"><span class="cx-lab">Came with your risk assessment · 2 answers</span>${rkRisk()}</div>
+    <div class="cx-gaps qx-wrap">${rkRead('Name', M.R.name)}${rkRead('Year of publication or approval', M.R.year)}${rkRead('Boundary', M.R.boundary)}</div>
+    <span class="cx-lab ge-l2">Yours to answer · ${left || 'done'}</span><div class="cx-gaps qx-wrap">${M.cards[0].items.map(row).join('')}</div>`;
+}
+/* ---- Hazards: what came, as one table, and one text for each hazard */
+function rkHaz(M, ro) {
+  const a = RK().a, H = M.R.hz, its = M.cards[1].items;
+  return `<div class="rk-top"><span class="cx-lab">Came with your risk assessment · ${7 * H.length} answers</span>${rkRisk()}</div>
+    <div class="ge-tw"><table class="ge-t rk-t"><thead><tr><th>Hazard</th><th>Likelihood now</th><th>Magnitude of impact</th><th>Expected change</th><th>Most exposed</th></tr></thead><tbody>
+      ${H.map(h => `<tr><th scope="row">${esc(h.nm)}</th><td data-l="Likelihood now">${h.p}</td><td data-l="Magnitude of impact">${h.m}</td><td data-l="Expected change">${rkChange(h)}</td><td data-l="Most exposed">${h.sec ? esc(h.sec.join(', ') + ' · ' + h.grp.join(', ')) : 'Not given'}</td></tr>`).join('')}</tbody></table></div>
+    <span class="cx-lab ge-l2">Yours to answer · ${its.length}</span>
+    <div class="cx-gaps qx-wrap">${its.map(it => `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl wide">${rkTxt(it, ro, 'Describe the impacts')}</span><span></span>${geTag(it.r)}</div>`).join('')}</div>`;
+}
+/* ---- Ability to adapt: the tick box that folds its fields down in place (section 4). A variant used here only: .fck.fold */
+function rkAdapt(M, ro) {
+  const k = RK(), a = k.a, l = cxList(a.af), r = M.cards[2].items[0].r, dis = ro ? ' disabled' : '';
+  const show = RK_O.factors.map((o, i) => ({ o, i })).filter(z => k.all || z.i < 8 || l.includes(z.o));
+  const fold = i => `<div class="rk-fold"><span class="qx-f sel"><select data-lbx="dd" id="cxg-k-fa:${i}:deg" aria-label="How it affects your ability to adapt, ${esc(RK_O.factors[i])}"${dis} onchange="rkSet('fa:${i}:deg', this.value)"><option value="">How it affects your ability to adapt</option>${RK_O.degree.map(o => `<option${a[`fa:${i}:deg`] === o ? ' selected' : ''}>${o}</option>`).join('')}</select></span>
+      <textarea class="dq-in line" id="cxg-k-fa:${i}:how" rows="1" aria-label="Short description, ${esc(RK_O.factors[i])}" placeholder="Add a short description"${dis} oninput="qxGrow(this)" onkeydown="if (event.key === 'Enter' &amp;&amp; !event.shiftKey) { event.preventDefault(); this.blur(); }" onchange="rkSet('fa:${i}:how', this.value)">${esc(a[`fa:${i}:how`] || '')}</textarea></div>`;
+  return `<div class="rk-q"><p class="dq-t">Which factors affect your city’s ability to adapt? Tick all that apply.</p>${geTag(r)}</div>
+    <div class="rk-list">${show.map(z => { const on = l.includes(z.o);
+      return `<div class="rk-f${on ? ' on' : ''}"><label class="fck fold"><input type="checkbox" id="rkf-${z.i}"${on ? ' checked' : ''}${dis} onchange="rkTick(RK_O.factors[${z.i}])"><i aria-hidden="true"></i><span>${esc(z.o)}</span></label>${on && z.o !== 'Do not know' ? fold(z.i) : ''}</div>`; }).join('')}</div>
+    <div class="rk-end">${ro ? '' : `<button class="fbtn" id="rk-done" onclick="rkAdaptDone()">Done</button>`}<button class="flink ul" id="rk-all" aria-expanded="${!!k.all}" onclick="RK().all = !RK().all; cxKeepRender()">${k.all ? 'Show fewer factors' : 'Show all factors'}</button>${ro ? '' : `<span class="rk-note">Done marks this as finished and folds it up. You can open it again.</span>`}</div>`;
+}
+/* ---- What has changed since last year (C40): one table, a row for each hazard, and what the Risk app's record proposes */
+const rkShort = v => /no change/.test(v) ? 'No change' : /decrease/.test(v) ? 'Decrease' : 'Increase';
+function rkChg(M, ro) {
+  const a = RK().a, P = M.R.prop;
+  const dd = (i, f, l) => { const key = `ch:${i}:${f}`, v = a[key], id = `cxg-k-${key}`;
+    return v ? `<span class="rk-ans"><span>${rkShort(v)}</span>${ro ? '' : `<button class="flink ul" id="${id}" aria-label="Change ${l}" onclick="cxPut('k', '${key}', '')">Change</button>`}</span>`
+      : `<span class="ge-c"><span class="qx-f sel"><select data-lbx="dd" id="${id}" aria-label="${l}"${ro ? ' disabled' : ''} onchange="cxPut('k', '${key}', this.value)"><option value="">Select</option>${RK_O[f].map(o => `<option>${o}</option>`).join('')}</select></span></span>`; };
+  return `<p class="dq-intro">Asked every year, for each hazard in your assessment.</p>
+    <div class="ge-tw"><table class="ge-t rk-c"><thead><tr><th>Hazard</th><th>Impact</th><th>Measured by</th><th>Intensity</th><th>Measured by</th></tr></thead><tbody>
+      ${M.R.hz.map((h, i) => `<tr><th scope="row">${esc(h.nm)}</th><td data-l="Impact">${dd(i, 'cimp', 'Evidence of change in impact, ' + esc(h.nm))}</td><td data-l="Impact, measured by">${rkTxt({ k: `ch:${i}:impm`, l: 'Metric for the change in impact, ' + h.nm }, ro, 'Add the metric')}</td>
+        <td data-l="Intensity">${dd(i, 'cint', 'Evidence of change in intensity, ' + esc(h.nm))}</td><td data-l="Intensity, measured by">${rkTxt({ k: `ch:${i}:intm`, l: 'Metric for the change in intensity, ' + h.nm }, ro, 'Add the metric')}</td></tr>`).join('')}</tbody></table></div>
+    ${P && !a[`ch:${P.hz}:cint`] ? `<div class="rk-prop">${dqTag('Proposed from your Risk app', 'outline')}<span>${esc(P.text)}</span>${ro ? '' : `<button class="flink ul" id="rk-use" onclick="cxPut('k', 'ch:${P.hz}:cint', RK_O.cint[0])">Use this</button>`}</div>` : ''}`;
+}
+function rkBar(C, c, line, right, body) {
+  const on = RK().open === C.id;
+  return `<div class="invwrap cx-wrap ge-w" id="rk-${C.id}"><div class="invbar ${on ? 'open' : ''}"><button class="l1" id="rkb-${C.id}" aria-expanded="${on}" onclick="rkOpen('${C.id}')">
+      ${DQ_ICON[c.st]}<span class="nm"><span class="tr">${C.nm}</span><span class="dev" style="display:block;">${line}</span></span>
+      ${right ? `<span class="v num">${right[0]}<span class="un">${right[1]}</span></span>` : '<span class="v"></span>'}<span class="chev">⌄</span></button></div>
+    ${on ? `<div class="invpanel qx-panel ge-p">${body()}</div>` : ''}</div>`;
+}
+views['#/sec/risk'] = () => {
+  const k = RK(), ro = ST.submitted, intro = 'Your city’s climate risk and vulnerability assessment, brought in from the Risk app. The hazards and their levels come with it. A few things are left for you.';
+  if (!k.imported) return frame({ top: topBar('Report'), tabs: stepBar('risk', 'down'), body: `
+  <div class="content sec"><div class="seclayout"><div class="seccol">
+    ${secHead('Risk Assessment', intro, `<button class="importcta" id="rk-import" onclick="openOv('risk')">Import your risk assessment <span aria-hidden="true">→</span></button>`)}
+    <div class="softcard" style="cursor:pointer;" onclick="openOv('risk')"><span style="font-size:14px; color:var(--grey);">Nothing imported yet. Import your risk assessment from the Risk app. You review everything before it applies.</span></div>
+  </div></div></div>
+  ${botNav('risk')}`, foot: footer(true) });
+  const M = rkModel(), n = rkCount(M), c = id => n.t[id], C = id => M.cards.find(z => z.id === id), H = M.R.hz.length;
+  if (k.open === undefined) k.open = (M.cards.find(z => n.t[z.id].left) || {}).id || null;
+  const miss = c('about').left, lft = id => c(id).left ? [c(id).left, 'LEFT'] : null;
+  const line = n.left ? `${n.carried} answers came with your risk assessment. ${n.left} ${n.left === 1 ? 'is' : 'are'} left for you, ${n.reqLeft ? `${n.reqLeft} of them required` : 'none of them required'}.` : `${n.carried} answers came with your risk assessment. Nothing is left for you.`;
+  return frame({ top: topBar('Report'), tabs: stepBar('risk', 'down'), body: `
+  <div class="content sec gepage rkpage">
+    ${secHead('Risk Assessment', intro)}
+    <div class="seccol">
+      <div class="qx-saving fnote" id="rk-line">${qxChip('Carried from Risk')}<span>${line}</span></div>
+      <div style="display:flex; flex-direction:column; gap:16px;">
+        ${rkBar(C('about'), c('about'), `${esc(M.R.name)} · ${M.R.year} · ${rkSame(M.R) ? 'same boundary as the city' : 'its own boundary'}${miss ? ` · ${miss} thing${miss === 1 ? ' is' : 's are'} missing` : ''}`, lft('about'), () => rkAbout(M, ro))}
+        ${rkBar(C('hz'), c('hz'), `${H} hazard${H === 1 ? '' : 's'} · their levels came with your risk assessment`, [H, H === 1 ? 'HAZARD' : 'HAZARDS'], () => rkHaz(M, ro))}
+        ${rkBar(C('adapt'), c('adapt'), `Which factors help your city adapt, and which hold it back · ${M.c40 ? 'required' : 'optional'}`, lft('adapt'), () => rkAdapt(M, ro))}
+        ${M.c40 ? rkBar(C('chg'), c('chg'), `Evidence of change in impact and in intensity, for each hazard · ${c('chg').all} answers, all required`, lft('chg'), () => rkChg(M, ro)) : ''}
+      </div>
+    </div>
+  </div>
+  ${botNav('risk')}`, foot: footer(true) });
+};
+/* ---- the way in: import from the Risk app (the pattern of the plan's import from the Plan app). The way in by an uploaded document is not built */
+function rkOv() {
+  const R = rkData(), H = R.hz, n = rkCount(), names = ivList(H.map(h => rkLow(h.nm)));
+  const about = `<aside class="ovabout"><strong style="font-size:16px;">About: your assessment in the Risk app</strong>${[['Title', R.name], ['Published', R.year], ['Boundary', rkSame(R) ? 'The same as the city' : R.boundary], ['Hazards', H.length]].map(([l, v]) => `<div><span class="k3">${l}</span><span class="v3 num">${esc(String(v))}</span></div>`).join('')}</aside>`;
+  if (OV.step === 1) return twoPane(`<span class="bandtag">${chip('risk')}Risk</span> You’re looking at your assessments in the Risk app. Nothing leaves it until you apply`, 'Step 1 of 2', `
+      <div><h2>Choose your risk assessment</h2><span class="sub" style="display:block; margin-top:4px;">Your assessments from the Risk app</span></div>
+      <strong style="font-size:14px;">Assessments to choose from</strong>
+      <button class="secrow3 on"><span class="radio"></span><div style="display:flex; flex-direction:column; gap:1px;">
+        <span style="font-size:15px; font-weight:700;">${esc(R.name)}</span><span class="micro" style="font-size:12px;">Published ${R.year} · ${H.length} hazards · covers the whole city</span></div></button>`,
+    `<button style="color:var(--grey); font-size:14px;" onclick="closeOv()">Back</button><span></span><button class="btn" id="rk-next" onclick="ovStep(2)">Next: Review what comes</button>`, about);
+  return twoPane(`<span class="bandtag">${chip('risk')}Risk</span> Review what comes with your assessment. Nothing enters your report until you apply`, 'Step 2 of 2', `
+      <div><h2>This comes with your assessment</h2><span class="sub" style="display:block; margin-top:4px;">${n.carried} answers in your report are filled in from the Risk app. You can still change them there.</span></div>
+      <div class="rk-ovl">${[['That your city has an up-to-date assessment', '1 answer'], ['Its year and its boundary', '2 answers'], [`The hazards: ${names}`, '1 answer'], ['For each hazard: how likely it is now, the magnitude of its impact, the expected change, and who and what is most exposed', `${7 * H.length} answers`]].map(([t, c]) => `<div><span>${t}</span><span class="micro">${c}</span></div>`).join('')}</div>
+      <span class="micro" style="font-size:13px;">Left for you in Report after this: ${n.left} answers, ${n.reqLeft} of them required.</span>`,
+    `<button style="color:var(--grey); font-size:14px;" onclick="ovStep(1)">Back</button><span></span><button class="btn" id="rk-apply" onclick="rkApply()">Apply to report</button>`, about);
+}
+function rkApply() { const k = RK(); k.imported = true; k.open = undefined; closeOv(); location.hash === '#/sec/risk' ? render() : go('#/sec/risk'); }
+/* the cities' assessments as the Risk app holds them. The hazards and their levels are Monitor's. The proposal for Puerto Sonrisa is fiction for the prototype */
+CITIES.riverton.risk = { name: 'Riverton Climate Risk and Vulnerability Assessment', year: 2025, boundary: 'Same - covers entire jurisdiction and nothing else', hz: [
+  { chg: ['Increasing', 'Increasing', 'Short-term (in the next 1-5 years)'], sec: ['Mobility and people transportation services and infrastructure', 'Real estate activities', 'Water supply'], grp: ['Elderly', 'Low-income households'] },
+  { chg: ['Increasing', 'Increasing', 'Medium-term (in the next 6-25 years)'], sec: ['Human health and social work activities', 'Electricity, gas, steam and air conditioning supply'], grp: ['Elderly', 'Children and youth', 'Outdoor workers'] },
+  { chg: ['None', 'Increasing', 'Medium-term (in the next 6-25 years)'], sec: ['Water supply', 'Agriculture'], grp: ['Low-income households'] }] };
+CITIES.sonrisa.risk = { name: 'Evaluación de Riesgo Climático de Puerto Sonrisa', year: 2025, boundary: 'Same - covers entire jurisdiction and nothing else', hz: [
+  { chg: ['Increasing', 'Increasing', 'Short-term (in the next 1-5 years)'], sec: ['Mobility and people transportation services and infrastructure', 'Real estate activities', 'Fishing'], grp: ['Residents of informal housing/informal settlements', 'Low-income households'] },
+  { chg: ['Increasing', 'Increasing', 'Medium-term (in the next 6-25 years)'], sec: ['Human health and social work activities', 'Electricity, gas, steam and air conditioning supply'], grp: ['Elderly', 'Children and youth', 'Outdoor workers'] },
+  { chg: ['None', 'Increasing', 'Medium-term (in the next 6-25 years)'], sec: ['Water supply'], grp: ['Low-income households'] }],
+  prop: { hz: 0, text: 'Coastal flooding: likelihood went from Medium High to High since last year. That points to an increase in intensity.' } };
 /* the example of the build instruction's section 7 ("the later state"). The scenario starts untouched. Call geExample() to stand in the later state */
 function geExample() {
   const g = GE(), a = g.a = {}, O = GEO;
