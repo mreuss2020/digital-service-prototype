@@ -3515,6 +3515,8 @@ body.v4 .rk-fold .lbx.dd.open .lbx-t, body.v4 .rk-fold .lbx.dd .lbx-t:focus-visi
 body.v4 .rk-end{display:flex; align-items:center; gap:16px 24px; flex-wrap:wrap; padding-top:24px;} body.v4 .rk-note{font:400 14px/1.45 var(--sans); color:#525251;}
 body.v4 .rk-ovl{display:flex; flex-direction:column;} body.v4 .rk-ovl > div{display:flex; justify-content:space-between; gap:24px; padding:12px 0; border-bottom:1px solid rgba(247,245,242,.16); font-size:15px;} body.v4 .rk-ovl .micro{flex:none;}
 @media (max-width:699px){ body.v4 .rk-q{flex-direction:column-reverse; gap:8px;} body.v4 .rk-fold{grid-template-columns:1fr; padding-left:32px;} body.v4 .rk-top{align-items:flex-start;} body.v4 .rk-ovl > div{flex-direction:column; gap:2px;} }
+body.v4 .rk-src .micro, body.v4 .modal .ovabout .v3{overflow-wrap:anywhere;} body.v4 .rk-src{display:flex; gap:24px; align-items:stretch;} body.v4 .rk-src .dropzone{width:286px; flex:none; justify-content:center; background:var(--soft);}
+@media (max-width:699px){ body.v4 .rk-src{flex-direction:column;} body.v4 .rk-src .dropzone{width:auto;} }
 </style>
 
 <div id="stage"><div id="view"></div></div>
@@ -3923,7 +3925,7 @@ function initState() {
            ne: { ippu: 'No significant industrial process emissions estimated.',
                  afolu: 'To be assessed in the next inventory.' },
            open: {} },
-    risk: { imported: r, a: {}, open: undefined, all: false, adone: false },   /* Risk Assessment: brought in from the Risk app where the scenario starts with work done */
+    risk: { imported: r, via: r ? 'risk' : null, a: {}, open: undefined, all: false, adone: false },   /* Risk Assessment: brought in from the Risk app where the scenario starts with work done */
     cap: { imported: r, via: r ? 'plan' : null, sel: r ? ['A1', 'A3', 'A6'] : [],
            added: [], removed: [], stat: {}, fin: {}, open: {}, menu: null,
            v: {}, ed: {}, af: {}, adding: null, addOpen: true },
@@ -4098,10 +4100,12 @@ function topBar(app, home = '#/report') { /* V3: Monitor's logo leads to Monitor
   </header>`;
 }
 
-const PROTO_VERSION = 'V4.1.5';
+const PROTO_VERSION = 'V4.1.6';
 /* The version log behind the link after the version number in the front page's footer (Michael, 11 December 2026).
    In simple words, for everyone: what was added or corrected in each version. Newest first. ADD AN ENTRY AT EVERY PUSH. */
 const VERSION_LOG = [
+  { v: 'V4.1.6', d: '22 December 2026', items: [
+    'Risk Assessment in Report: the button to import your risk assessment stays on the page. You can bring it in from the Risk app or upload it as a PDF.' ] },
   { v: 'V4.1.5', d: '22 December 2026', items: [
     'Report has a page for Risk Assessment. Most of it comes with your risk assessment from the Risk app: the hazards and their levels. Report asks only for what is left.',
     'The step Risk Assessment says how much is left, and Review and Submit waits until its required answers are given.' ] },
@@ -5245,9 +5249,9 @@ function openOv(kind) {
 function closeOv() { const back = OV && OV.inv ? OV.back : null; ovTimers.forEach(clearTimeout); ovTimers = []; OV = null; renderOv(); nudgeNext(); if (back) invOvFocus(back); /* V3.5 §18.4: over Inventory, focus returns to where it was */ }
 function ovPath(p) {
   OV.path = p; OV.step = 2; renderOv();
-  if (OV.kind === 'cap' && p === 'pdf') runStages();
+  if ((OV.kind === 'cap' || OV.kind === 'risk') && p === 'pdf') runStages();
 }
-function ovStep(n) { ovTimers.forEach(clearTimeout); ovTimers = []; OV.step = n; renderOv(); if (OV.kind === 'cap' && OV.path === 'pdf' && n === 2) runStages(); }
+function ovStep(n) { ovTimers.forEach(clearTimeout); ovTimers = []; OV.step = n; renderOv(); if ((OV.kind === 'cap' || OV.kind === 'risk') && OV.path === 'pdf' && n === 2) runStages(); }
 function ovPick(i) { OV.pick = i; renderOv(); }
 function ovPub(k) { OV.pub[k] = !OV.pub[k]; renderOv(); }
 function ovSec(id) { OV.secs[id] = !OV.secs[id]; renderOv(); }
@@ -5260,7 +5264,7 @@ function runStages() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { OV.step = 3; renderOv(); return; }
   let i = 0;
   const tick = () => {
-    if (!OV || OV.kind !== 'cap' || OV.step !== 2) return;
+    if (!OV || (OV.kind !== 'cap' && OV.kind !== 'risk') || OV.step !== 2) return;
     const steps = document.querySelectorAll('#stages li');
     if (i > 0 && steps[i - 1]) { steps[i - 1].classList.add('on'); steps[i - 1].querySelector('.dot').textContent = '✓'; }
     if (i < steps.length) {
@@ -9180,7 +9184,7 @@ const RK_HAZARDS_ADDED = ['Extreme heat', 'Drought', 'Water stress', 'Wildfire']
 const RK_HAZARDS = RK_HAZARDS_SHEET.concat(RK_HAZARDS_ADDED, ['Other, please specify']);
 const RK_LEVELS = ['Low', 'Medium Low', 'Medium', 'Medium High', 'High'];           /* the sheet's words (Monitor writes them with a hyphen) */
 const RK_T = { author: { t: 'one', o: RK_O.author }, considered: { t: 'many', o: RK_O.considered, clear: ['None of the above'] }, deg: { t: 'one', o: RK_O.degree }, cimp: { t: 'one', o: RK_O.cimp }, cint: { t: 'one', o: RK_O.cint } };
-const RK = () => ST.risk || (ST.risk = { imported: DAY2(), a: {}, open: undefined, all: false, adone: false });
+const RK = () => ST.risk || (ST.risk = { imported: DAY2(), via: DAY2() ? 'risk' : null, a: {}, open: undefined, all: false, adone: false });
 const rkC40 = () => ORG() === ORGS.c40;
 const rkLow = s => s.charAt(0).toLowerCase() + s.slice(1);
 /* the assessment as the Risk app holds it: the city's own record, with the hazards and levels from Monitor's record */
@@ -9213,7 +9217,7 @@ function rkCount(M) {
   return { t, all, req, left, reqLeft, carried, st: !k.imported ? 'todo' : reqLeft ? 'prog' : 'done' };
 }
 /* what the step and Review & Submit say, built from the state */
-const rkMeta = () => { if (!RK().imported) return 'Import from the Risk app'; const n = rkCount(); return n.reqLeft ? `${n.left} left, ${n.reqLeft} required` : 'Answered'; };
+const rkMeta = () => { if (!RK().imported) return 'Import from the Risk app or upload'; const n = rkCount(); return n.reqLeft ? `${n.left} left, ${n.reqLeft} required` : 'Answered'; };
 function rkOpen(id) { const k = RK(); k.open = k.open === id ? null : id; CX().ctl = null; GE().link = null; const b0 = document.getElementById('rkb-' + id), t0 = b0 ? b0.getBoundingClientRect().top : null; render(); const b = document.getElementById('rkb-' + id); if (b) { b.focus({ preventScroll: true }); if (t0 !== null) scrollBy(0, b.getBoundingClientRect().top - t0); } }
 /* an answer that takes no Saved sign (the tick box that folds down, section 4) */
 function rkSet(k, v) { v = String(v == null ? '' : v).trim(); if (v) RK().a[k] = v; else delete RK().a[k]; cxKeepRender(); }
@@ -9222,21 +9226,21 @@ function rkTick(o) { const a = RK().a; let l = cxList(a.af); l = o === 'Do not k
 function rkAdaptDone() { const k = RK(); k.adone = true; k.open = null; render(); const b = document.getElementById('rkb-adapt'); if (b) b.focus({ preventScroll: true }); }
 const rkTxt = (it, ro, ph) => `<textarea class="dq-in line" id="cxg-k-${it.k}" rows="1" aria-label="${esc(it.l)}" placeholder="${ph}"${ro ? ' disabled' : ''} oninput="qxGrow(this)" onkeydown="if (event.key === 'Enter' &amp;&amp; !event.shiftKey) { event.preventDefault(); this.blur(); }" onchange="cxPut('k', '${it.k}', this.value)">${esc(RK().a[it.k] || '')}</textarea>`;
 const rkRead = (l, v) => `<div class="cx-gap ge rk-ro"><span class="l">${l}</span><span class="cx-ctl"><span class="v">${esc(String(v))}</span></span><span></span><span></span></div>`;
-const rkRisk = () => `<button class="flink ul rk-chg" data-help="${NOT_IN_PROTO}" onclick="this.focus()">Change in Risk</button>`;
+const rkRisk = () => RK().via === 'pdf' ? '' : `<button class="flink ul rk-chg" data-help="${NOT_IN_PROTO}" onclick="this.focus()">Change in Risk</button>`;
 /* ---- About the assessment */
 function rkAbout(M, ro) {
   const a = RK().a, left = M.cards[0].items.filter(i => !rkDone(i)).length;
   const row = it => it.kind === 'ev' ? `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl">${geEv(it, ro)}</span><span></span>${geTag(it.r)}</div>`
     : it.kind === 'txt' ? `<div class="cx-gap ge${a[it.k] ? ' ok' : ''}"><span class="l">${it.l}</span><span class="cx-ctl wide">${rkTxt(it, ro, 'Explain the additions or exclusions')}</span><span></span>${geTag(it.r)}</div>`
     : cxRow({ k: it.k, l: it.l }, false, { s: 'k', tag: geTag(it.r), plain: true });
-  return `<div class="rk-top"><span class="cx-lab">Came with your risk assessment · 2 answers</span>${rkRisk()}</div>
+  return `<div class="rk-top"><span class="cx-lab">${RK().via === 'pdf' ? 'Read from your document' : 'Came with your risk assessment'} · 2 answers</span>${rkRisk()}</div>
     <div class="cx-gaps qx-wrap">${rkRead('Name', M.R.name)}${rkRead('Year of publication or approval', M.R.year)}${rkRead('Boundary', M.R.boundary)}</div>
     <span class="cx-lab ge-l2">Yours to answer · ${left || 'done'}</span><div class="cx-gaps qx-wrap">${M.cards[0].items.map(row).join('')}</div>`;
 }
 /* ---- Hazards: what came, as one table, and one text for each hazard */
 function rkHaz(M, ro) {
   const a = RK().a, H = M.R.hz, its = M.cards[1].items;
-  return `<div class="rk-top"><span class="cx-lab">Came with your risk assessment · ${7 * H.length} answers</span>${rkRisk()}</div>
+  return `<div class="rk-top"><span class="cx-lab">${RK().via === 'pdf' ? 'Read from your document' : 'Came with your risk assessment'} · ${7 * H.length} answers</span>${rkRisk()}</div>
     <div class="ge-tw"><table class="ge-t rk-t"><thead><tr><th>Hazard</th><th>Likelihood now</th><th>Magnitude of impact</th><th>Expected change</th><th>Most exposed</th></tr></thead><tbody>
       ${H.map(h => `<tr><th scope="row">${esc(h.nm)}</th><td data-l="Likelihood now">${h.p}</td><td data-l="Magnitude of impact">${h.m}</td><td data-l="Expected change">${rkChange(h)}</td><td data-l="Most exposed">${h.sec ? esc(h.sec.join(', ') + ' · ' + h.grp.join(', ')) : 'Not given'}</td></tr>`).join('')}</tbody></table></div>
     <span class="cx-lab ge-l2">Yours to answer · ${its.length}</span>
@@ -9274,11 +9278,12 @@ function rkBar(C, c, line, right, body) {
     ${on ? `<div class="invpanel qx-panel ge-p">${body()}</div>` : ''}</div>`;
 }
 views['#/sec/risk'] = () => {
-  const k = RK(), ro = ST.submitted, intro = 'Your city’s climate risk and vulnerability assessment, brought in from the Risk app. The hazards and their levels come with it. A few things are left for you.';
+  const k = RK(), ro = ST.submitted, pdf = k.imported && k.via === 'pdf', intro = `Your city’s climate risk and vulnerability assessment, ${pdf ? 'read from the document you uploaded' : 'brought in from the Risk app'}. The hazards and their levels come with it. A few things are left for you.`;
+  const cta = ro ? '' : `<button class="importcta" id="rk-import" onclick="openOv('risk')">Import your risk assessment <span aria-hidden="true">→</span></button>`;   /* Michael, 22 December: the way in stays on the page, from the Risk app or by upload, as on Climate Action Plan */
   if (!k.imported) return frame({ top: topBar('Report'), tabs: stepBar('risk', 'down'), body: `
   <div class="content sec"><div class="seclayout"><div class="seccol">
-    ${secHead('Risk Assessment', intro, `<button class="importcta" id="rk-import" onclick="openOv('risk')">Import your risk assessment <span aria-hidden="true">→</span></button>`)}
-    <div class="softcard" style="cursor:pointer;" onclick="openOv('risk')"><span style="font-size:14px; color:var(--grey);">Nothing imported yet. Import your risk assessment from the Risk app. You review everything before it applies.</span></div>
+    ${secHead('Risk Assessment', intro, cta)}
+    <div class="softcard" style="cursor:pointer;" onclick="openOv('risk')"><span style="font-size:14px; color:var(--grey);">Nothing imported yet. Import your risk assessment from the Risk app, or upload it as a PDF. You review everything before it applies.</span></div>
   </div></div></div>
   ${botNav('risk')}`, foot: footer(true) });
   const M = rkModel(), n = rkCount(M), c = id => n.t[id], C = id => M.cards.find(z => z.id === id), H = M.R.hz.length;
@@ -9287,9 +9292,9 @@ views['#/sec/risk'] = () => {
   const line = n.left ? `${n.carried} answers came with your risk assessment. ${n.left} ${n.left === 1 ? 'is' : 'are'} left for you, ${n.reqLeft ? `${n.reqLeft} of them required` : 'none of them required'}.` : `${n.carried} answers came with your risk assessment. Nothing is left for you.`;
   return frame({ top: topBar('Report'), tabs: stepBar('risk', 'down'), body: `
   <div class="content sec gepage rkpage">
-    ${secHead('Risk Assessment', intro)}
+    ${secHead('Risk Assessment', intro, cta)}
     <div class="seccol">
-      <div class="qx-saving fnote" id="rk-line">${qxChip('Carried from Risk')}<span>${line}</span></div>
+      <div class="qx-saving fnote" id="rk-line">${qxChip(pdf ? 'Read from your document' : 'Carried from Risk')}<span>${pdf ? line.replace('came with your risk assessment', 'were read from your document') : line}</span></div>
       <div style="display:flex; flex-direction:column; gap:16px;">
         ${rkBar(C('about'), c('about'), `${esc(M.R.name)} · ${M.R.year} · ${rkSame(M.R) ? 'same boundary as the city' : 'its own boundary'}${miss ? ` · ${miss} thing${miss === 1 ? ' is' : 's are'} missing` : ''}`, lft('about'), () => rkAbout(M, ro))}
         ${rkBar(C('hz'), c('hz'), `${H} hazard${H === 1 ? '' : 's'} · their levels came with your risk assessment`, [H, H === 1 ? 'HAZARD' : 'HAZARDS'], () => rkHaz(M, ro))}
@@ -9301,22 +9306,68 @@ views['#/sec/risk'] = () => {
   ${botNav('risk')}`, foot: footer(true) });
 };
 /* ---- the way in: import from the Risk app (the pattern of the plan's import from the Plan app). The way in by an uploaded document is not built */
+const rkFile = R => R.name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '_') + '_' + R.year + '.pdf';
 function rkOv() {
-  const R = rkData(), H = R.hz, n = rkCount(), names = ivList(H.map(h => rkLow(h.nm)));
-  const about = `<aside class="ovabout"><strong style="font-size:16px;">About: your assessment in the Risk app</strong>${[['Title', R.name], ['Published', R.year], ['Boundary', rkSame(R) ? 'The same as the city' : R.boundary], ['Hazards', H.length]].map(([l, v]) => `<div><span class="k3">${l}</span><span class="v3 num">${esc(String(v))}</span></div>`).join('')}</aside>`;
-  if (OV.step === 1) return twoPane(`<span class="bandtag">${chip('risk')}Risk</span> You’re looking at your assessments in the Risk app. Nothing leaves it until you apply`, 'Step 1 of 2', `
+  const R = rkData(), H = R.hz, n = rkCount(), names = ivList(H.map(h => rkLow(h.nm))), pdf = OV.path === 'pdf', file = rkFile(R);
+  const doc = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 3.5h7l4.5 4.5V19a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5Z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M14 3.5V8h4.5" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg>`;
+  const about = `<aside class="ovabout"><strong style="font-size:16px;">About: ${pdf ? 'your uploaded assessment' : 'your assessment in the Risk app'}</strong>${[['Title', R.name], ['Published', R.year], ['Boundary', rkSame(R) ? 'The same as the city' : R.boundary], ['Hazards', H.length]].concat(pdf ? [['File', file]] : []).map(([l, v]) => `<div><span class="k3">${l}</span><span class="v3 num">${esc(String(v))}</span></div>`).join('')}</aside>`;
+  /* step 1: where the assessment comes from. The same two ways as the plan's import */
+  if (OV.step === 1) return `<div class="modal wide">
+    <div class="band"><span style="display:flex; align-items:center; gap:12px;"><span class="bandtag">${chip('report')}Report</span>
+      You’re still in Report. Nothing is imported until you apply in step 3</span><span class="bwrap"><span class="micro">Step 1 of 3</span><button class="bx" aria-label="Close" onclick="closeOv()">✕</button></span></div>
+    <div class="mbody">
+      <div><h2>Import your risk assessment</h2>
+        <span class="sub" style="display:block; margin-top:4px;">Choose where your assessment comes from</span></div>
+      <div class="rk-src">
+        <button class="dropzone live" id="rk-up" onclick="ovPath('pdf')">
+          <span style="font-size:20px; color:var(--grey);">↥</span>
+          <strong style="font-size:14px;">…or upload your assessment as PDF</strong>
+          <span class="micro">A built-in AI reads the document and drafts your entries. You review everything before it applies</span>
+          <span class="micro" style="margin-top:6px;">Prototype: click to use ${file}</span>
+        </button>
+        <div style="flex:1; display:flex; flex-direction:column; gap:12px;">
+          <strong style="font-size:15px;">Import from an app</strong>
+          <button class="srcrow on" id="rk-app" onclick="ovPath('risk')">
+            <span class="t2">The Risk app (part of Digital Service)</span>
+            <span class="micro">Your assessment is already here: ${esc(R.name)} (${R.year})</span></button>
+          <div class="srcrow dim3" title="Not connected for ${CITY().say.name}"><span class="t2">CityCatalyst</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="mfoot"><button style="color:var(--grey); font-size:14px;" onclick="closeOv()">Back</button><span></span>
+      <span class="micro">Choose a source to continue</span></div>
+  </div>`;
+  if (OV.step === 2 && pdf) return `<div class="modal wide">
+    <div class="band"><span style="display:flex; align-items:center; gap:12px;"><span class="bandtag">${doc}Your assessment (PDF)</span>
+      AI is reading your uploaded assessment. Nothing enters your report until you review and apply</span><span class="bwrap"><span class="micro">Step 2 of 3</span><button class="bx" aria-label="Close" onclick="closeOv()">✕</button></span></div>
+    <div class="mbody">
+      <span class="num" style="font-size:14px;"><strong>${file}</strong> · 3,1 MB · 64 pages</span>
+      <ul class="stages" id="stages">
+        <li><span class="dot">○</span>Reading the document</li>
+        <li><span class="dot">○</span>Identifying the year and the boundary</li>
+        <li><span class="dot">○</span>Extracting the hazards and their levels</li>
+        <li><span class="dot">○</span>Preparing your summary</li>
+      </ul>
+      <span class="micro">Nothing enters your report until you approve the summary.</span>
+    </div>
+    <div class="mfoot"><button style="color:var(--grey); font-size:14px;" onclick="closeOv()">Cancel</button><span></span><span></span></div>
+  </div>`;
+  if (OV.step === 2) return twoPane(`<span class="bandtag">${chip('risk')}Risk</span> You’re looking at your assessments in the Risk app. Nothing leaves it until you apply`, 'Step 2 of 3', `
       <div><h2>Choose your risk assessment</h2><span class="sub" style="display:block; margin-top:4px;">Your assessments from the Risk app</span></div>
       <strong style="font-size:14px;">Assessments to choose from</strong>
       <button class="secrow3 on"><span class="radio"></span><div style="display:flex; flex-direction:column; gap:1px;">
         <span style="font-size:15px; font-weight:700;">${esc(R.name)}</span><span class="micro" style="font-size:12px;">Published ${R.year} · ${H.length} hazards · covers the whole city</span></div></button>`,
-    `<button style="color:var(--grey); font-size:14px;" onclick="closeOv()">Back</button><span></span><button class="btn" id="rk-next" onclick="ovStep(2)">Next: Review what comes</button>`, about);
-  return twoPane(`<span class="bandtag">${chip('risk')}Risk</span> Review what comes with your assessment. Nothing enters your report until you apply`, 'Step 2 of 2', `
-      <div><h2>This comes with your assessment</h2><span class="sub" style="display:block; margin-top:4px;">${n.carried} answers in your report are filled in from the Risk app. You can still change them there.</span></div>
-      <div class="rk-ovl">${[['That your city has an up-to-date assessment', '1 answer'], ['Its year and its boundary', '2 answers'], [`The hazards: ${names}`, '1 answer'], ['For each hazard: how likely it is now, the magnitude of its impact, the expected change, and who and what is most exposed', `${7 * H.length} answers`]].map(([t, c]) => `<div><span>${t}</span><span class="micro">${c}</span></div>`).join('')}</div>
-      <span class="micro" style="font-size:13px;">Left for you in Report after this: ${n.left} answers, ${n.reqLeft} of them required.</span>`,
+    `<button style="color:var(--grey); font-size:14px;" onclick="ovStep(1)">Back</button><span></span><button class="btn" id="rk-next" onclick="ovStep(3)">Next: Review what comes</button>`, about);
+  const left = n.left - (pdf && !RK().a.rkdoc ? 1 : 0), reqLeft = n.reqLeft - (pdf && !RK().a.rkdoc ? 1 : 0);
+  return twoPane(pdf ? `<span class="bandtag">${doc}Your assessment (PDF)</span> AI drafted this from your document. Check it, then apply` : `<span class="bandtag">${chip('risk')}Risk</span> Review what comes with your assessment. Nothing enters your report until you apply`, 'Step 3 of 3', `
+      <div><h2>${pdf ? 'This was read from your document' : 'This comes with your assessment'}</h2><span class="sub" style="display:block; margin-top:4px;">${n.carried} answers in your report are filled in ${pdf ? 'from the document' : 'from the Risk app. You can still change them there'}.</span></div>
+      <div class="rk-ovl">${[['That your city has an up-to-date assessment', '1 answer'], ['Its year and its boundary', '2 answers'], [`The hazards: ${names}`, '1 answer'], ['For each hazard: how likely it is now, the magnitude of its impact, the expected change, and who and what is most exposed', `${7 * H.length} answers`]].concat(pdf ? [['The document itself, as the file you uploaded', '1 answer']] : []).map(([t, c]) => `<div><span>${t}</span><span class="micro">${c}</span></div>`).join('')}</div>
+      <span class="micro" style="font-size:13px;">Left for you in Report after this: ${left} answers, ${reqLeft} of them required.</span>`,
     `<button style="color:var(--grey); font-size:14px;" onclick="ovStep(1)">Back</button><span></span><button class="btn" id="rk-apply" onclick="rkApply()">Apply to report</button>`, about);
 }
-function rkApply() { const k = RK(); k.imported = true; k.open = undefined; closeOv(); location.hash === '#/sec/risk' ? render() : go('#/sec/risk'); }
+function rkApply() { const k = RK(), pdf = OV.path === 'pdf'; k.imported = true; k.via = pdf ? 'pdf' : 'risk'; k.open = undefined;
+  if (pdf && !k.a.rkdoc) k.a.rkdoc = rkFile(rkData());   /* the uploaded document answers "the assessment as a file or a link" */
+  closeOv(); location.hash === '#/sec/risk' ? render() : go('#/sec/risk'); }
 /* the cities' assessments as the Risk app holds them. The hazards and their levels are Monitor's. The proposal for Puerto Sonrisa is fiction for the prototype */
 CITIES.riverton.risk = { name: 'Riverton Climate Risk and Vulnerability Assessment', year: 2025, boundary: 'Same - covers entire jurisdiction and nothing else', hz: [
   { chg: ['Increasing', 'Increasing', 'Short-term (in the next 1-5 years)'], sec: ['Mobility and people transportation services and infrastructure', 'Real estate activities', 'Water supply'], grp: ['Elderly', 'Low-income households'] },
